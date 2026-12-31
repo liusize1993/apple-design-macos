@@ -3,6 +3,6 @@
 ```tsx
 import { SegmentedControl } from "@liusize1993/apple-design-macos";
 export default () => (
-  <SegmentedControl options={[{ label: "点金" }, { label: "自选" }, { label: "交易" }]} />
+  <SegmentedControl options={[{ label: "Label" }, { label: "Label" }, { label: "Label" }]} />
 );
 ```

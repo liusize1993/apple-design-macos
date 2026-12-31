@@ -213,11 +213,11 @@
   --ad-mac-button-height: 24px;
   --ad-mac-checkbox-size: 16px;
   --ad-mac-checkbox-radius: 5.5px; /* 解锁本体读数；Sizes 变量 4 冲突，两处保留，实现用本体值 */
-  --ad-mac-colorwell-width: 32px;
+  --ad-mac-colorwell-width: 48px;
   --ad-mac-colorwell-height: 24px;
   --ad-mac-combo-height: 24px;
   --ad-mac-combo-radius: 6px;
-  --ad-mac-combo-inset: 8px;
+  --ad-mac-combo-inset: 6px;
   --ad-mac-menu-height: 24px;
   --ad-mac-popup-inset-left: 12px;
   --ad-mac-segmented-margins: 10px;
@@ -228,14 +228,14 @@
   --ad-mac-slider-knob-pressed-height: 20px;
   --ad-mac-stepper-width: 20px;
   --ad-mac-stepper-radius: 6px;
-  --ad-mac-stepper-font-size: 12px;
+  --ad-mac-stepper-font-size: 13px;
   --ad-mac-toggle-track-width: 54px;
   --ad-mac-toggle-track-height: 24px;
   --ad-mac-toggle-knob-width: 32px;
   --ad-mac-toggle-knob-height: 20px;
   --ad-mac-toggle-knob-pressed-width: 50px;
   --ad-mac-toggle-knob-pressed-height: 31px;
-  --ad-mac-field-inset: 8px;
+  --ad-mac-field-inset: 6px;
   /* Sketch macOS size tiers: 1 Mn / 2 Sm / 3 Rg / 4 Lg / 5 XL. */
   --ad-mac-height-mini: 16px;
   --ad-mac-height-small: 20px;
@@ -283,38 +283,38 @@
   --ad-mac-vibrant-fill-quinary: #00000005;
   /* macOS 逐页读数（2026-12-25 晚云浏览器，figma-27-readings.md） */
   --ad-mac-window-radius: 16px;
-  --ad-mac-titlebar-height: 31px;
-  --ad-mac-titlebar-inset-x: 8px;
+  --ad-mac-titlebar-height: 33px;
+  --ad-mac-titlebar-inset-x: 9px;
   --ad-mac-titlebar-gap: 16px;
   --ad-mac-sidebar-width-small: 240px;
   --ad-mac-sidebar-item-height-small: 24px;
   --ad-mac-sidebar-item-height: 32px; /* Medium Item */
-  --ad-mac-sidebar-item-radius: 5px;
-  --ad-mac-sidebar-bg-active: #dae6f2;
-  --ad-mac-sidebar-bg-inactive: #edf4fa;
+  --ad-mac-sidebar-item-radius: 8px;
+  --ad-mac-sidebar-bg-active: rgb(0 0 0 / 0.055);
+  --ad-mac-sidebar-bg-inactive: transparent;
   --ad-mac-notification-width: 344px;
-  --ad-mac-notification-height: 77px;
-  --ad-mac-sheet-radius: 16px;
-  --ad-mac-dialog-radius: 16px;
-  --ad-mac-segmented-fill: rgb(0 0 0 / 0.02); /* Quinary 黑2% */
+  --ad-mac-notification-height: 78px;
+  --ad-mac-sheet-radius: 26px;
+  --ad-mac-dialog-radius: 26px;
+  --ad-mac-segmented-fill: rgb(0 0 0 / 0.08); /* Segmented track black8% */
   --ad-mac-progress-height: 10px;
   --ad-mac-progress-border: rgb(0 0 0 / 0.07);
-  --ad-mac-popup-width: 100px;
+  --ad-mac-popup-width: 120px;
   --ad-mac-form-radius: 12px;
   --ad-mac-form-fill: rgb(0 0 0 / 0.03);
   --ad-mac-form-inset-x: 10px;
-  --ad-mac-combo-width: 100px;
-  --ad-mac-stepper-inside-width: 62px; /* Stepper Inside 组合件 62×24，非步进器本体宽 */
-  --ad-mac-slider-width: 100px;
+  --ad-mac-combo-width: 120px;
+  --ad-mac-stepper-inside-width: 84px; /* Stepper Inside 组合件 62×24，非步进器本体宽 */
+  --ad-mac-slider-width: 140px;
   --ad-mac-tooltip-padding: 6px 6px 3px 2px; /* 顺序照读数 6/6/3/2，待核 */
   --ad-mac-scrollbar-width: 12px;
   --ad-mac-scrollbar-thumb: rgb(0 0 0 / 0.5);
   --ad-mac-material-blur: 60px; /* Materials Background Blur */
   --ad-mac-menu-width: 244px; /* Menu Medium */
-  --ad-mac-menu-inset-x: 12px;
-  --ad-mac-menu-inset-y: 5px;
+  --ad-mac-menu-inset-x: 16px;
+  --ad-mac-menu-inset-y: 6px;
   --ad-mac-table-selected: #0165e2;
-  --ad-mac-brown: #a98d72;
+  --ad-mac-brown: #ac7f5e;
   --ad-mac-gray: #8e8e93;
   --ad-mac-radio-size: 16px;
   /* macOS 解锁读数（2026-12-25 晚，Liu 批准副本解锁，只解锁未改数值） */
@@ -326,8 +326,8 @@
   --ad-mac-combo-toggle-radius: 4.5px;
   --ad-mac-combo-toggle-fill: #00000014; /* Sketch Light alpha 0.08; Dark override below */
   --ad-mac-combo-menu-radius: 12px;
-  --ad-mac-shadow-window: 0 18px 54px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.8);
-  --ad-mac-shadow-menu: 0 8px 48px rgb(0 0 0 / 0.25);
+  --ad-mac-shadow-window: 0 36px 100px rgb(0 0 0 / 0.4), 0 0 1px rgb(0 0 0 / 0.8);
+  --ad-mac-shadow-menu: 0 4px 24px rgb(0 0 0 / 0.3), 0 0 0.5px rgb(0 0 0 / 0.2);
   --ad-mac-menu-border: #dbdbdb; /* Figma edge color; Sketch edge is shadow spread 0.5, see readings */
   --ad-mac-popover-radius: 20px; /* 阴影同 Menu bottom */
   --ad-mac-toolbar-height: 52px;
@@ -356,27 +356,27 @@
      Emphasized font names supply weights below. Sketch sizes differ for
      Title2/Title3/Caption2 and are retained in readings, not merged. */
   --ad-mac-text-large-title: 700 26px/32px var(--ad-font);
-  --ad-mac-text-title1: 700 22px/28px var(--ad-font);
-  --ad-mac-text-title2: 700 20px/25px var(--ad-font);
-  --ad-mac-text-title3: 600 17px/22px var(--ad-font);
-  --ad-mac-text-headline: 600 13px/16px var(--ad-font);
+  --ad-mac-text-title1: 700 22px/26px var(--ad-font);
+  --ad-mac-text-title2: 700 17px/22px var(--ad-font);
+  --ad-mac-text-title3: 600 15px/20px var(--ad-font);
+  --ad-mac-text-headline: 700 13px/16px var(--ad-font);
   --ad-mac-text-body: 400 13px/16px var(--ad-font);
   --ad-mac-text-callout: 400 12px/15px var(--ad-font);
   --ad-mac-text-subhead: 400 11px/14px var(--ad-font);
   --ad-mac-text-footnote: 400 10px/13px var(--ad-font);
   --ad-mac-text-caption1: 400 10px/13px var(--ad-font);
-  --ad-mac-text-caption2: 400 9px/11px var(--ad-font);
+  --ad-mac-text-caption2: 400 10px/13px var(--ad-font);
   --ad-mac-text-large-title-emphasized: 700 26px/32px var(--ad-font); /* SFPro-Bold */
-  --ad-mac-text-title1-emphasized: 700 22px/28px var(--ad-font); /* SFPro-Bold */
-  --ad-mac-text-title2-emphasized: 700 20px/25px var(--ad-font); /* SFPro-Bold */
-  --ad-mac-text-title3-emphasized: 600 17px/22px var(--ad-font); /* SFPro-Semibold */
+  --ad-mac-text-title1-emphasized: 700 22px/26px var(--ad-font); /* SFPro-Bold */
+  --ad-mac-text-title2-emphasized: 700 17px/22px var(--ad-font); /* SFPro-Bold */
+  --ad-mac-text-title3-emphasized: 600 15px/20px var(--ad-font); /* SFPro-Semibold */
   --ad-mac-text-headline-emphasized: 800 13px/16px var(--ad-font); /* SFPro-Heavy */
   --ad-mac-text-body-emphasized: 600 13px/16px var(--ad-font);
   --ad-mac-text-callout-emphasized: 600 12px/15px var(--ad-font);
   --ad-mac-text-subhead-emphasized: 600 11px/14px var(--ad-font);
   --ad-mac-text-footnote-emphasized: 600 10px/13px var(--ad-font);
   --ad-mac-text-caption1-emphasized: 600 10px/13px var(--ad-font);
-  --ad-mac-text-caption2-emphasized: 600 9px/11px var(--ad-font);
+  --ad-mac-text-caption2-emphasized: 600 10px/13px var(--ad-font);
 }
 
 /* Dark appearance (Figma Colors, Dark mode) */
@@ -427,10 +427,10 @@
   --ad-toggle-knob: #ffffff;
     --ad-sidebar-selection: #ffffff1a;
   --ad-sidebar-icon: #0091ff;
-  --ad-mac-sidebar-bg-active: #141517;
-  --ad-mac-sidebar-bg-inactive: #131414;
+  --ad-mac-sidebar-bg-active: rgb(255 255 255 / 0.055);
+  --ad-mac-sidebar-bg-inactive: transparent;
   --ad-mac-table-selected: #0158d2;
-  --ad-mac-brown: #b38f6e;
+  --ad-mac-brown: #b78a66;
   --ad-mac-gray: #98989d;
   --ad-mac-scrollbar-thumb: rgb(255 255 255 / 0.55);
   --ad-glass-regular-small: linear-gradient(#9999992b, #9999992b), linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55));
@@ -525,10 +525,10 @@
   --ad-toggle-knob: #ffffff;
     --ad-sidebar-selection: #ffffff1a;
   --ad-sidebar-icon: #0091ff;
-  --ad-mac-sidebar-bg-active: #141517;
-  --ad-mac-sidebar-bg-inactive: #131414;
+  --ad-mac-sidebar-bg-active: rgb(255 255 255 / 0.055);
+  --ad-mac-sidebar-bg-inactive: transparent;
   --ad-mac-table-selected: #0158d2;
-  --ad-mac-brown: #b38f6e;
+  --ad-mac-brown: #b78a66;
   --ad-mac-gray: #98989d;
   --ad-mac-scrollbar-thumb: rgb(255 255 255 / 0.55);
     --ad-glass-regular-small: linear-gradient(#9999992b, #9999992b), linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55));

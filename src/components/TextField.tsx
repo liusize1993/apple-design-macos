@@ -129,7 +129,7 @@ export function TextField({
         <button
           type="button"
           className="ad-text-field__clear"
-          aria-label="清除"
+          aria-label="Clear"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             setText("");

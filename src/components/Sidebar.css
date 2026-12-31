@@ -161,3 +161,22 @@
 
 .ad-sidebar-section-header { padding: 8px 12px 4px; line-height: 16px; }
 .ad-sidebar-row-badge { font-size: var(--ad-mac-font-size); line-height: 16px; }
+
+/* ===== macOS 27 kit audit (Sidebars page) =====
+   Container 256, padding 0/14/16/14; Medium item h32, label Regular
+   13/16 vibrant primary, icon slot 20, gap 4, row inset-left 14;
+   Small item h24 label Medium 11/14; selected radius 8 fill
+   black11% at opacity 0.5; Section Heading Bold 11/14 tertiary,
+   h18 pad 2/0; section bottom padding 14. */
+.ad-sidebar { width: 256px; padding: 0 14px 16px; background: transparent; }
+.ad-sidebar-scroll { padding: 0; }
+.ad-sidebar-section { margin-bottom: 14px; }
+.ad-sidebar-section-header { min-height: 18px; padding: 2px 0; font-size: 11px; line-height: 14px; font-weight: 700; color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-sidebar-row { height: 32px; padding: 0 6px 0 18px; gap: 4px; border-radius: 8px; margin: 0 -4px; width: calc(100% + 8px); }
+.ad-sidebar--small .ad-sidebar-row { height: 24px; }
+.ad-sidebar-row-icon { width: 20px; flex: none; }
+.ad-sidebar-row-label { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--ad-mac-vibrant-label-primary); }
+.ad-sidebar--small .ad-sidebar-row-label { font-size: 11px; line-height: 14px; font-weight: 500; }
+.ad-sidebar-row-selected { background: var(--ad-mac-sidebar-selected); }
+.ad-sidebar-row-selected:hover { background: var(--ad-mac-sidebar-selected); }
+.ad-sidebar-row-badge { font-size: 13px; line-height: 16px; color: var(--ad-secondary-label); }

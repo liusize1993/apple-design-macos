@@ -113,3 +113,13 @@
 
 .ad-notification { width: min(var(--ad-mac-notification-width), 100%); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
 
+/* ===== macOS 27 kit audit (Notifications page, Single) =====
+   344x78, padding 12/14/12/10, radius 20, shadow 0 4px 16px
+   black10%; app icon 32x32; title Bold 13/16 vibrant primary,
+   message Regular 13/16 vibrant primary, timestamp Regular 11/14
+   secondary. */
+.ad-notification { width: min(344px, 100%); min-height: 78px; padding: 12px 14px 12px 10px; gap: 8px; border-radius: 20px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.1); }
+.ad-notification-icon { width: 32px; height: 32px; border-radius: 7px; }
+.ad-notification-title { font-size: 13px; line-height: 16px; font-weight: 700; color: var(--ad-mac-vibrant-label-primary); }
+.ad-notification-message { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--ad-mac-vibrant-label-primary); }
+.ad-notification-time { font-size: 11px; line-height: 14px; font-weight: 400; color: var(--ad-mac-vibrant-label-secondary); }

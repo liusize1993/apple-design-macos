@@ -118,3 +118,19 @@ Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
 @media (prefers-color-scheme: dark) {
   [data-ad-appearance="auto"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
 }
+
+/* ===== macOS 27 kit audit (Toggles-Switches, 3 Rg) =====
+   Track 54x24, knob 32x20 inset 2, travel 18. Off black10%, On tint
+   #0088ff (not green); knob shadow 0 3px 36px black5%; pressed knob
+   50x31 (scale 1.5625/1.55); Disabled identical to Idle. */
+.ad-toggle { background: var(--ad-mac-track-off); }
+.ad-toggle--on { background: var(--ad-tint); }
+.ad-toggle__thumb { background: #ffffff; box-shadow: 0 3px 36px rgb(0 0 0 / 0.05); }
+.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: scale(1.5625, 1.55); }
+.ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: translateX(var(--ad-toggle-travel)) scale(1.5625, 1.55); }
+[data-ad-appearance="dark"] .ad-toggle:not(.ad-toggle--on) { background: rgb(255 255 255 / 0.1); }
+[data-ad-appearance="dark"] .ad-toggle__thumb { background: rgb(255 255 255 / 0.85); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-toggle:not(.ad-toggle--on) { background: rgb(255 255 255 / 0.1); }
+  [data-ad-appearance="auto"] .ad-toggle__thumb { background: rgb(255 255 255 / 0.85); }
+}

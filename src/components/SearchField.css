@@ -130,4 +130,15 @@ Global 高24 字号13、Fields Inset 左右8。 */
 .ad-search-field__input, .ad-search-field__cancel { font-size: var(--ad-mac-font-size); line-height: 18px; }
 .ad-search-field__clear { width: 14px; height: 14px; }
 
-
+/* ===== macOS 27 kit audit (Search Fields, 3 Rg) =====
+   120x24 capsule, fill white (dark #1e1e1e), border 1px black5%
+   (dark white4%), padding-left 8 right 4, magnifier slot 21, text
+   Medium 13 vibrant primary, placeholder Medium 13 #737373,
+   clear 16x15. Cancel button is not in kit (API retained). */
+.ad-search-field__capsule { height: 24px; padding: 0 4px 0 8px; gap: 3px; border-radius: var(--ad-radius-capsule); background: var(--ad-mac-field-bg); border: 1px solid var(--ad-mac-field-border); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ad-search-field__capsule:focus-within { box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--ad-tint) 50%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ad-tint) 50%, transparent); }
+.ad-search-field__icon { width: 21px; flex: none; color: var(--ad-mac-vibrant-label-secondary); }
+.ad-search-field__input { font-size: 13px; line-height: 15px; font-weight: 500; color: var(--ad-mac-vibrant-label-primary); caret-color: var(--ad-tint); }
+.ad-search-field__input::placeholder { color: #737373; font-weight: 500; }
+.ad-search-field__clear { width: 16px; height: 15px; }
+.ad-search-field__cancel { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ad-tint); }

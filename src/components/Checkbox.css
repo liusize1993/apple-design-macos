@@ -37,4 +37,14 @@
 .ad-checkbox:disabled { cursor: default; opacity: 0.4; pointer-events: none; }
 .ad-checkbox__label { font: var(--ad-mac-text-body); }
 
-
+/* ===== macOS 27 kit audit (Toggles-Checkboxes, 3 Rg) =====
+   Box 16 radius 5.5, master h24, label Medium 13/15 vibrant primary,
+   gap 5; unchecked black10%, clicked black19%, disabled unchecked
+   black5% + label tertiary; checked tint, disabled tint at 0.45. */
+.ad-checkbox { min-height: 24px; gap: 5px; }
+.ad-checkbox__label { font-size: 13px; line-height: 15px; font-weight: 500; color: var(--ad-mac-vibrant-label-primary); }
+.ad-checkbox:active:not(:disabled) .ad-checkbox__box:not(.ad-checkbox__box--on) { background: rgb(0 0 0 / 0.19); }
+.ad-checkbox:disabled { opacity: 1; }
+.ad-checkbox:disabled .ad-checkbox__box:not(.ad-checkbox__box--on) { background: rgb(0 0 0 / 0.05); }
+.ad-checkbox:disabled .ad-checkbox__box--on { opacity: 0.45; }
+.ad-checkbox:disabled .ad-checkbox__label { color: var(--ad-mac-vibrant-label-tertiary); }

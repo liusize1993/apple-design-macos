@@ -17,7 +17,7 @@ export interface ColorPickerProps {
   onOpacityChange?: (opacity: number) => void;
   /** 初始页签，默认 grid（kit 示例）。 */
   defaultMode?: "grid" | "spectrum" | "sliders";
-  /** 标题，默认 kit 的 Colors。 */
+  /** 标题，默认 kit Color Wells 页文字 "Color Picker"。 */
   title?: string;
   /** 右上角关闭按钮回调。 */
   onClose?: () => void;
@@ -94,7 +94,7 @@ export function ColorPicker({
   defaultOpacity = 100,
   onOpacityChange,
   defaultMode = "grid",
-  title = "Colors",
+  title = "Color Picker",
   onClose,
   onEyedropper,
   className,

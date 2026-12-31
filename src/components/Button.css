@@ -215,4 +215,37 @@
 .ad-button--small.ad-button--icon-only, .ad-button--regular.ad-button--icon-only, .ad-button--large.ad-button--icon-only { padding: 0; }
 .ad-button::after { height: 100%; }
 
-
+/* ===== macOS 27 kit audit (Buttons page, Content Area) =====
+   Label SFPro-Medium all variants. gray = Bordered (black8% fill,
+   vibrant primary label); prominent = Bordered Default; plain =
+   Borderless; glass = Over-glass Bordered; destructive prominent/gray
+   = Bordered Destructive (red20% fill, red label). Kit has no hover
+   state (Idle/Clicked/Disabled only). */
+.ad-button { font-weight: 500; transition: none; }
+@media (hover: hover) { .ad-button:hover:not(:disabled):not(:active) { opacity: 1; } }
+.ad-button:active:not(:disabled) { opacity: 1; }
+.ad-button--prominent { background: var(--ad-button-tint); color: #ffffff; }
+.ad-button--prominent:active:not(:disabled) { background: color-mix(in srgb, var(--ad-button-tint) 90%, black); }
+.ad-button--gray { background: var(--ad-mac-bordered-fill); color: var(--ad-mac-vibrant-label-primary); }
+.ad-button--gray:active:not(:disabled) { background: var(--ad-mac-bordered-clicked); }
+.ad-button--plain { background: transparent; color: var(--ad-button-tint); }
+.ad-button--plain:active:not(:disabled) { color: color-mix(in srgb, var(--ad-button-tint) 82%, black); }
+.ad-button--glass { background: rgb(0 0 0 / 0.12); color: var(--ad-label); box-shadow: none; }
+.ad-button--glass:active:not(:disabled) { background: rgb(0 0 0 / 0.19); }
+.ad-button.ad-button--glass-tinted { background: var(--ad-button-tint); color: #ffffff; box-shadow: none; }
+.ad-button--glass.ad-button--large:not(.ad-button--glass-tinted) { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); }
+.ad-button--destructive.ad-button--prominent,
+.ad-button--destructive.ad-button--gray { background: var(--ad-mac-destructive-fill); color: var(--ad-red); }
+.ad-button--destructive.ad-button--plain,
+.ad-button--destructive.ad-button--glass { color: var(--ad-red); }
+.ad-button--prominent:disabled { background: var(--ad-button-tint); color: rgb(255 255 255 / 0.5); opacity: 0.4; }
+.ad-button--gray:disabled { background: var(--ad-mac-bordered-disabled); color: rgb(0 0 0 / 0.25); opacity: 1; }
+.ad-button--plain:disabled { color: color-mix(in srgb, var(--ad-button-tint) 50%, transparent); opacity: 1; }
+.ad-button--glass:disabled { background: var(--ad-mac-bordered-disabled); color: rgb(0 0 0 / 0.25); box-shadow: none; opacity: 1; }
+.ad-button--destructive:disabled { opacity: 0.4; }
+[data-ad-appearance="dark"] .ad-button--gray:disabled,
+[data-ad-appearance="dark"] .ad-button--glass:disabled { color: rgb(255 255 255 / 0.25); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-button--gray:disabled,
+  [data-ad-appearance="auto"] .ad-button--glass:disabled { color: rgb(255 255 255 / 0.25); }
+}

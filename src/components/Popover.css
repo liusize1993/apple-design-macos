@@ -75,3 +75,10 @@
 /* 桌面档：macOS 解锁读数 Popover 阴影同 Menu bottom，圆角20。 */
 .ad-popover { border-radius: var(--ad-mac-popover-radius); box-shadow: var(--ad-mac-shadow-menu); }
 .ad-popover { box-shadow: 0 10px 100px rgb(0 0 0 / 0.3); } /* kit Shadow group: black 30% blur 100 y10, no inset */
+
+/* ===== macOS 27 kit audit (Popovers page) =====
+   Body radius 20, shadow 0 18px 46px black25% (same glass stack as
+   Alerts), cartouche 46x10.5. Content padding/font have no kit
+   content master and are retained. */
+.ad-popover { border-radius: 20px; box-shadow: 0 18px 46px rgb(0 0 0 / 0.25); }
+.ad-popover-arrow { width: 46px; height: 10.5px; }

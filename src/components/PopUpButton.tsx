@@ -26,7 +26,7 @@ export interface PopUpButtonProps<T extends string | number = string> {
   onChange: (value: T) => void;
   /**
    * Optional prefix shown before the selected label on the button,
-   * e.g. `label="排序"` renders “排序 最新”.
+   * e.g. `label="Label"` renders “Label McIntosh” (kit Pop-up text).
    */
   label?: string;
   /** Which edge the menu aligns to. Default `"start"`. */

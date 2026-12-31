@@ -64,7 +64,7 @@ export interface MenuProps {
   onClose?: () => void;
   /** Anchor rect for controlled use without a trigger. */
   anchorRect?: MenuAnchorRect;
-  /** Card width. Default 250 (iPhone kit), 238 at iPad widths. */
+  /** Card width. Default 244 (macOS kit Menus Regular). */
   width?: number;
   /** Extra class on the card. */
   className?: string;
@@ -88,7 +88,7 @@ export function Menu({
 }: MenuProps) {
   const baseWidth =
     widthProp ??
-    (typeof window !== "undefined" && window.innerWidth >= 768 ? 238 : 250);
+    244; // macOS kit Menus Regular container width
   const width =
     typeof window !== "undefined"
       ? Math.min(baseWidth, window.innerWidth - 16)

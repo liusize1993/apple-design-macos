@@ -94,4 +94,12 @@ Sketch Regular stepper 20x24 (two 20x12 buttons), radius 6. */
 .ad-stepper__button::after { top: 0; bottom: 0; }
 .ad-stepper__divider { width: auto; height: 0.5px; align-self: stretch; }
 
-
+/* ===== macOS 27 kit audit (Steppers, 3 Rg) =====
+   20x24, two 20x12 buttons, outer radius 6, idle black8%, clicked
+   black16%, disabled black4% glyph black25%, glyph Medium 13
+   black85; no divider layer in kit. */
+.ad-stepper { width: 20px; height: 24px; border-radius: 6px; }
+.ad-stepper__button { background: var(--ad-mac-bordered-fill); color: var(--ad-label); font-size: 13px; font-weight: 500; }
+.ad-stepper__button:active:not(:disabled) { background: var(--ad-mac-bordered-clicked); }
+.ad-stepper__button:disabled { background: var(--ad-mac-bordered-disabled); color: rgb(0 0 0 / 0.25); }
+.ad-stepper__divider { display: none; }

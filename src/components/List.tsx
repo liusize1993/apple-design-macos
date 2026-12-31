@@ -28,8 +28,8 @@ export interface ListProps {
  * @example
  * ```tsx
  * <List>
- *   <ListSection header="通用" footer="说明文字">
- *     <ListRow title="关于本机" accessory="chevron" onClick={open} />
+ *   <ListSection header="Section Heading" footer="Subtitle">
+ *     <ListRow title="Title" accessory="chevron" onClick={open} />
  *   </ListSection>
  * </List>
  * ```
@@ -105,7 +105,7 @@ export interface ListRowProps {
   height?: ListRowHeight;
   /**
    * `"value"` (default) is a normal row; `"button"` centers tint-colored
-   * text like an iOS action row (e.g. 立即备份）.
+   * text like an action row (kit Forms text: "Button").
    */
   type?: ListRowVariant;
   /** Renders the title in red for destructive actions. */

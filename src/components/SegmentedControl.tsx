@@ -19,7 +19,7 @@ export interface SegmentedControlProps {
   defaultValue?: number;
   /** 选中变化回调，参数为新下标。 */
   onChange?: (index: number) => void;
-  /** 尺寸档（Sketch iOS 27 读数）：large 高 48，small 高 32。默认 small。 */
+  /** 尺寸档（macOS 27 kit）：small = 3 Rg 高 24，large = 4 Lg 高 28。默认 small。 */
   size?: "large" | "small";
   /** 是否整体禁用。 */
   disabled?: boolean;
@@ -81,9 +81,10 @@ export function SegmentedControl({
     .join(" ");
 
   const thumbStyle: CSSProperties = {
-    // Track pad 2 + segment gap 4 (kit Small/Large masters).
-    width: `calc((100% - 4px - ${(count - 1) * 4}px) / ${count})`,
-    transform: `translateX(calc(${current} * (100% + 4px)))`,
+    // macOS kit: no track padding, no segment gap; thumb is one
+    // full segment (solid tint) flush with the track.
+    width: `calc(100% / ${count})`,
+    transform: `translateX(${current * 100}%)`,
   };
 
   return (

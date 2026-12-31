@@ -22,7 +22,7 @@ export interface SearchFieldProps {
   autoFocus?: boolean;
   /** Shows the trailing 取消 button (typically while focused). */
   showCancel?: boolean;
-  /** Label of the cancel button. Defaults to `"取消"`. */
+  /** Label of the cancel button. Defaults to `"Cancel"` (kit Alerts text). */
   cancelLabel?: string;
   /**
    * Called when 取消 is tapped. The field clears its text and blurs first;
@@ -50,7 +50,7 @@ export function SearchField({
   placeholder = "Search",
   autoFocus = false,
   showCancel = false,
-  cancelLabel = "取消",
+  cancelLabel = "Cancel",
   onCancel,
   onFocus,
   onBlur,
@@ -122,7 +122,7 @@ export function SearchField({
           <button
             type="button"
             className="ad-search-field__clear"
-            aria-label="清除"
+            aria-label="Clear"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               setText("");

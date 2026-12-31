@@ -158,3 +158,20 @@
 
 .ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
 
+/* ===== macOS 27 kit audit (Menus page, Regular) =====
+   Container 244 radius 12 fill #e6e6e6 at 55% (dark #5a5a5a at 50%),
+   padding 6/16/5/16, shadow 0 4px 24px black30% + 0 0 0.5px
+   black20%; item h24 label Medium 13/15 kern -0.2 vibrant primary,
+   symbol slot 11x16 gap 8, check slot 4; hover fill #0069f9 radius 8
+   white text; disabled tertiary; header Bold 13 secondary h24;
+   separator h11 line 1px black7% (dark white8%). */
+.ad-menu { width: 244px; border-radius: 12px; padding: 6px 16px 5px; background: var(--ad-mac-menu-fill); border: none; box-shadow: var(--ad-mac-shadow-menu); }
+.ad-menu-item { min-height: 24px; height: 24px; padding: 0; margin: 0; width: 100%; gap: 8px; font-size: 13px; line-height: 15px; font-weight: 500; letter-spacing: -0.2px; color: var(--ad-mac-vibrant-label-primary); border-radius: 8px; }
+.ad-menu-item:hover:not(:disabled), .ad-menu-item:active:not(:disabled) { background: var(--ad-mac-menu-hover); color: #ffffff; }
+.ad-menu-item:disabled { color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-menu-icon { width: 11px; height: 16px; flex: none; }
+.ad-menu-check { width: 4px; flex: none; }
+.ad-menu-section { height: 24px; padding: 5.5px 0 3.5px; font-size: 13px; line-height: 15px; font-weight: 700; letter-spacing: -0.2px; color: var(--ad-mac-vibrant-label-secondary); }
+.ad-menu-separator { height: 11px; margin: 0; background: linear-gradient(rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.07)) center / 100% 1px no-repeat; }
+[data-ad-appearance="dark"] .ad-menu-separator { background: linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.08)) center / 100% 1px no-repeat; }
+@media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-menu-separator { background: linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.08)) center / 100% 1px no-repeat; } }

@@ -22,7 +22,7 @@ export interface ProgressIndicatorProps {
 }
 
 /** 菊花 8 根辐条（kit 读数）：辐条尺寸随档位，透明度绕圈递增。 */
-const SPOKE_OPACITY = [1, 0.15, 0.27, 0.39, 0.51, 0.63, 0.75, 0.87];
+const SPOKE_OPACITY = [0.55, 0.06, 0.13, 0.2, 0.27, 0.34, 0.41, 0.48]; // macOS kit circular 3 Rg alpha ramp
 
 function SpinnerSpokes({ size }: { size: number }) {
   // Spoke w×l per kit tier, as fractions of the spinner size:
@@ -32,7 +32,7 @@ function SpinnerSpokes({ size }: { size: number }) {
       ? { w: 2 / 14, l: 4 / 14 }
       : size >= 35
         ? { w: 5 / 35, l: 13 / 35 }
-        : { w: 2.67 / 20, l: 6.67 / 20 };
+        : { w: 4 / 32, l: 10 / 32 }; // macOS kit spoke 4x10 at 32
   const w = tier.w * 100;
   const l = tier.l * 100;
   return (
@@ -64,7 +64,7 @@ function SpinnerSpokes({ size }: { size: number }) {
 export function ProgressIndicator({
   type,
   value,
-  size = 20,
+  size = 32, // macOS kit circular 3 Rg
   tint,
   className,
   style,

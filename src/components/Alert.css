@@ -125,3 +125,25 @@
 .ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
 .ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
 .ad-alert { border: none; } /* row buttons flex 1 1 0: 132 each at 300 wide, shrink fluidly below */
+
+/* ===== macOS 27 kit audit (Alerts page) =====
+   260 wide, radius 26, padding 20/16/16/16, text inset 6, title
+   Bold 13/16 black85, description Regular 13/16 vibrant primary,
+   gap 10; buttons h28 capsule pad 0/8 Medium 13/16, side-by-side
+   gap 8, stacked gap 6; Cancel black7%, Preferred tint white,
+   Destructive #f52f32 at 23% fill + #f52f32 label. */
+.ad-alert { width: min(260px, 100%); border-radius: 26px; padding: 20px 16px 16px; box-shadow: 0 18px 46px rgb(0 0 0 / 0.25); }
+.ad-alert-text { padding: 0 6px; }
+.ad-alert-title { font-size: 13px; line-height: 16px; font-weight: 700; color: var(--ad-label); }
+.ad-alert-message { margin-top: 10px; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--ad-mac-vibrant-label-primary); }
+.ad-alert-actions { margin-top: 16px; padding: 0; gap: 6px; }
+.ad-alert-actions-row { gap: 8px; }
+.ad-alert-button { min-height: 28px; height: 28px; padding: 0 8px; border-radius: var(--ad-radius-capsule); font-size: 13px; line-height: 16px; font-weight: 500; background: rgb(0 0 0 / 0.07); color: var(--ad-label); }
+.ad-alert-button-emphasis { background: var(--ad-tint); color: #ffffff; }
+.ad-alert-button-destructive { background: rgb(245 47 50 / 0.23); color: #f52f32; }
+[data-ad-appearance="dark"] .ad-alert-button { background: rgb(255 255 255 / 0.08); color: #ffffff; }
+[data-ad-appearance="dark"] .ad-alert-button-destructive { background: rgb(255 71 71 / 0.25); color: #ff4747; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-alert-button { background: rgb(255 255 255 / 0.08); color: #ffffff; }
+  [data-ad-appearance="auto"] .ad-alert-button-destructive { background: rgb(255 71 71 / 0.25); color: #ff4747; }
+}

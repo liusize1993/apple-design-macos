@@ -134,3 +134,34 @@
 .ad-window { border-radius: var(--ad-mac-window-radius); }
 .ad-window-titlebar { height: var(--ad-mac-titlebar-height); padding: 0 var(--ad-mac-titlebar-inset-x); gap: var(--ad-mac-titlebar-gap); }
 .ad-window-title { font: var(--ad-mac-text-headline); }
+
+/* ===== macOS 27 kit audit (Windows + Titlebars pages) =====
+   Radius 16; shadow 0 36px 100px black40% + 0 0 1px black80%;
+   titlebar h33 pad-x 9; lights 14x14 gap 9 (total 60); title Bold
+   13/15 vibrant primary; inactive lights #6c7680 at 5% (dark #3a3a3a),
+   inactive title tertiary. Light base fills are kit values; the kit
+   colored shadow stacks that saturate them are approximated with
+   inset shadows. */
+.ad-window { border-radius: 16px; background: var(--ad-background); box-shadow: var(--ad-mac-shadow-window); }
+.ad-window-titlebar { height: 33px; padding: 0 9px; gap: 16px; box-shadow: none; background: transparent; }
+.ad-window-lights { gap: 9px; width: 60px; }
+.ad-window-titlebar-spacer { width: 60px; }
+.ad-window-light { width: 14px; height: 14px; border: none; }
+.ad-window-light-close { background: #fa9891; box-shadow: inset 0 0 6px rgb(255 59 48 / 0.55); }
+.ad-window-light-minimize { background: #ffda66; box-shadow: inset 0 0 6px rgb(255 204 0 / 0.6); }
+.ad-window-light-zoom { background: #ade392; box-shadow: inset 0 0 6px rgb(52 199 89 / 0.55); }
+.ad-window-title { font-size: 13px; line-height: 15px; font-weight: 700; color: var(--ad-mac-vibrant-label-primary); }
+.ad-window-inactive .ad-window-light { background: rgb(108 118 128 / 0.05); box-shadow: none; }
+.ad-window-inactive .ad-window-title { color: var(--ad-mac-vibrant-label-tertiary); }
+[data-ad-appearance="dark"] .ad-window { box-shadow: 0 16px 33px rgb(0 0 0 / 0.4), 0 0 1px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.2); }
+[data-ad-appearance="dark"] .ad-window-light-close { background: #f06e6a; }
+[data-ad-appearance="dark"] .ad-window-light-minimize { background: #ffcd30; }
+[data-ad-appearance="dark"] .ad-window-light-zoom { background: #58c73b; }
+[data-ad-appearance="dark"] .ad-window-inactive .ad-window-light { background: #3a3a3a; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-window { box-shadow: 0 16px 33px rgb(0 0 0 / 0.4), 0 0 1px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.2); }
+  [data-ad-appearance="auto"] .ad-window-light-close { background: #f06e6a; }
+  [data-ad-appearance="auto"] .ad-window-light-minimize { background: #ffcd30; }
+  [data-ad-appearance="auto"] .ad-window-light-zoom { background: #58c73b; }
+  [data-ad-appearance="auto"] .ad-window-inactive .ad-window-light { background: #3a3a3a; }
+}

@@ -33,4 +33,14 @@
 .ad-radio:disabled { cursor: default; opacity: 0.4; pointer-events: none; }
 .ad-radio__label { font: var(--ad-mac-text-body); }
 
-
+/* ===== macOS 27 kit audit (Toggles-Radio Buttons, 3 Rg) =====
+   Circle 16, master h24, label Medium 13/15 vibrant primary, gap 3;
+   unchecked black10%, clicked black19%, disabled unchecked black5%
+   + label tertiary; checked tint, disabled tint at 0.45. */
+.ad-radio { min-height: 24px; gap: 3px; }
+.ad-radio__label { font-size: 13px; line-height: 15px; font-weight: 500; color: var(--ad-mac-vibrant-label-primary); }
+.ad-radio:active:not(:disabled) .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(0 0 0 / 0.19); }
+.ad-radio:disabled { opacity: 1; }
+.ad-radio:disabled .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(0 0 0 / 0.05); }
+.ad-radio:disabled .ad-radio__circle--on { opacity: 0.45; }
+.ad-radio:disabled .ad-radio__label { color: var(--ad-mac-vibrant-label-tertiary); }

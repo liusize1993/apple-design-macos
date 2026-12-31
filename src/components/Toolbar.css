@@ -146,3 +146,19 @@
 /* 桌面档：macOS 解锁读数 Toolbar 高52，内边距上8右8下8左18。 */
 .ad-toolbar { min-height: var(--ad-mac-toolbar-height); padding: var(--ad-mac-toolbar-padding); margin-inline: 0; justify-content: flex-start; }
 .ad-toolbar-bottom { min-height: 56px; } /* kit Bottom/Controls 402x56, buttons y4 */
+
+/* ===== macOS 27 kit audit (Titlebars and Toolbars, Medium) =====
+   Unified toolbar h52 padding 8/8/8/18; button group capsule h24
+   padding 2, items 20x20 pitch 24 (gap 4), symbol Semibold 10
+   vibrant primary, selected fill black7% radius 12, disabled
+   tertiary; separator 2x22 in XL example. */
+.ad-toolbar { min-height: 52px; padding: 8px 8px 8px 18px; }
+.ad-toolbar-capsule { height: 24px; padding: 2px; gap: 4px; border-radius: var(--ad-radius-capsule); }
+.ad-toolbar-item { min-width: 20px; height: 20px; padding: 0; border-radius: 12px; color: var(--ad-mac-vibrant-label-primary); }
+.ad-toolbar-item-label { font-size: 13px; line-height: 16px; font-weight: 500; }
+.ad-toolbar-item-icon svg { width: 16px; height: 16px; }
+.ad-toolbar-item:active:not(:disabled) { background: rgb(0 0 0 / 0.07); }
+.ad-toolbar-item:disabled { color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-toolbar-separator { width: 2px; height: 22px; margin: 0 4px; }
+.ad-toolbar-top .ad-toolbar-capsule { height: 24px; }
+.ad-toolbar-top .ad-toolbar-item { height: 20px; }

@@ -86,7 +86,7 @@ export function ComboBox({
           type="button"
           className="ad-combo-box__toggle"
           disabled={disabled}
-          aria-label="展开候选"
+          aria-label="Combo Box"
           onClick={() => setOpen((o) => !o)}
         >
           <svg width="9" height="12" viewBox="0 0 11 14" fill="none" aria-hidden="true">

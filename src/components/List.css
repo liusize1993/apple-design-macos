@@ -258,3 +258,29 @@
 @media (prefers-color-scheme: dark) {
   [data-ad-appearance="auto"] .ad-list-row::after { background: rgb(255 255 255 / 0.12); }
 }
+
+/* ===== macOS 27 kit audit (Forms page; kit has no List page) =====
+   Form card radius 12, fill black3%, content inset 10; row padding
+   12/0, heights 40 text / 56 subtitle; separator 1px black5%;
+   Title Medium 13/16 black85, Subtitle Medium 11/14 black50,
+   value Medium 13 black50; icon 24, gap 8. Header/footer have no
+   Forms source: styled as Sidebar Section Heading (Bold 11/14). */
+.ad-list { gap: 14px; padding: 0; background: transparent; }
+.ad-list--grouped, .ad-list--insetGrouped, .ad-list--plain { background: transparent; }
+.ad-list--grouped .ad-list-section, .ad-list--insetGrouped .ad-list-section { margin: 0; }
+.ad-list-section__card, .ad-list--grouped .ad-list-section__card, .ad-list--insetGrouped .ad-list-section__card { border-radius: 12px; background: var(--ad-mac-form-fill); padding: 0 10px; margin: 0; }
+.ad-list--plain .ad-list-section__card { background: transparent; border-radius: 0; }
+.ad-list-row { min-height: 40px; padding: 12px 0; gap: 8px; }
+.ad-list-row--regular { min-height: 40px; }
+.ad-list-row--tall { min-height: 56px; }
+.ad-list-row::after { left: 0; right: 0; height: 1px; background: var(--ad-mac-form-separator); }
+.ad-list-row--has-icon::after { left: 32px; }
+.ad-list-row__title { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ad-label); }
+.ad-list-row__subtitle { font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ad-secondary-label); }
+.ad-list-row__value { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ad-secondary-label); }
+.ad-list-row__icon { width: 24px; height: 24px; border-radius: 6px; }
+.ad-list-row__accessory { color: var(--ad-secondary-label); }
+.ad-list-section__header { min-height: 18px; padding: 2px 10px; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0; color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-list-section__footer { padding: 2px 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ad-secondary-label); }
+.ad-list-row--button .ad-list-row__button-title { font-size: 13px; line-height: 16px; font-weight: 500; }
+.ad-list-row--interactive:active { background: var(--ad-mac-bordered-fill); }

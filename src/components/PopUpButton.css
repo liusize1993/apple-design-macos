@@ -139,4 +139,17 @@ Global 高24 字号13 圆角6、Popup Inset-Left 12；菜单项 Menu 高24 字�
 /* macOS 逐页读数：PopUp 100×24 圆角6 左内边距12（桌面档最小宽100）。 */
 .ad-pop-up-button__button { min-width: var(--ad-mac-popup-width); }
 
-
+/* ===== macOS 27 kit audit (Pop-up Buttons, 3 Rg) =====
+   120x24, padding-left 12, radius 6, fill black8%, clicked black16%,
+   disabled black4% label black25%; label Medium 13/16 black85,
+   glyph slot 24; menu follows Menus page values. */
+.ad-pop-up-button__button { min-width: 120px; height: 24px; padding: 0 0 0 12px; gap: 0; border-radius: 6px; background: var(--ad-mac-bordered-fill); color: var(--ad-label); }
+.ad-pop-up-button__button:active:not(:disabled) { background: var(--ad-mac-bordered-clicked); }
+.ad-pop-up-button__button:disabled { background: var(--ad-mac-bordered-disabled); color: rgb(0 0 0 / 0.25); }
+.ad-pop-up-button__label { font-size: 13px; line-height: 16px; font-weight: 500; color: inherit; }
+.ad-pop-up-button__glyph { width: 24px; flex: none; }
+.ad-pop-up-button__menu { border-radius: 12px; padding: 6px 16px 5px; background: var(--ad-mac-menu-fill); border: none; box-shadow: var(--ad-mac-shadow-menu); }
+.ad-pop-up-button__item { height: 24px; min-height: 24px; padding: 0; font-size: 13px; line-height: 15px; font-weight: 500; letter-spacing: -0.2px; color: var(--ad-mac-vibrant-label-primary); border-radius: 8px; }
+.ad-pop-up-button__item:hover, .ad-pop-up-button__item:active { background: var(--ad-mac-menu-hover); color: #ffffff; }
+.ad-pop-up-button__item:disabled { color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-pop-up-button__check { color: inherit; }

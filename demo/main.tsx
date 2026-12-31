@@ -3,17 +3,22 @@ import { createRoot } from "react-dom/client";
 import { Button, Sidebar, Table, Toolbar, Window } from "../src";
 import "./demo.css";
 
-/** macOS 库最小演示：窗口 + 侧边栏 + 表格，桌面密度。 */
+/** macOS 库最小演示：窗口 + 侧边栏 + 表格。文字全部取自
+ * Apple macOS 27 UI Kit 文字层（Window Title / Label / Section
+ * Heading / Title）；kit 无 Table 组件，表头用 Kit 页标题 "Tables"。 */
 function Demo() {
   return (
     <div className="ad-root">
-      <Window title="macOS 组件库">
-        <Toolbar items={[{ label: "新建" }]} />
+      <Window title="Window Title">
+        <Toolbar items={[{ label: "Label" }]} />
         <div className="ad-mac-split">
-          <Sidebar sections={[{ items: [{ id: "all", label: "全部" }] }]} selectedId="all" />
-          <Table columns={[{ id: "name", label: "名称", render: (row) => row.name }]} rows={[{ name: "示例行" }]} rowKey={(row) => row.name} />
+          <Sidebar
+            sections={[{ header: "Section Heading", items: [{ id: "all", label: "Title" }] }]}
+            selectedId="all"
+          />
+          <Table columns={[{ id: "name", label: "Tables", render: (row) => row.name }]} rows={[{ name: "Label" }]} rowKey={(row) => row.name} />
         </div>
-        <Button>按钮</Button>
+        <Button>Label</Button>
       </Window>
     </div>
   );

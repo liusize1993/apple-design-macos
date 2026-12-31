@@ -4,8 +4,8 @@
  * 不再需要 data-ad-form-factor 开关。
  * 样式只引一次：`import "@liusize1993/apple-design-macos/style.css"`。
  */
-import "./macos.css";
 import "./base.css";
+import "./macos.css";
 
 export { Button } from "./components/Button";
 export type { ButtonProps } from "./components/Button";

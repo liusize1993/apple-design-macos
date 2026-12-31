@@ -234,7 +234,7 @@ export function Sheet({
                 <button
                   type="button"
                   className="ad-sheet-action"
-                  aria-label="关闭"
+                  aria-label="Close"
                   onClick={onClose}
                 >
                   <svg viewBox="0 0 23 22" aria-hidden="true">
