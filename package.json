@@ -8,6 +8,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "dumi": "^2.4.59",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -20,7 +21,127 @@
       "import": "./dist-lib/apple-design-macos.js",
       "types": "./dist-lib/types/index.d.ts"
     },
-    "./style.css": "./dist-lib/style.css"
+    "./style.css": "./dist-lib/style.css",
+    "./alert": {
+      "types": "./dist-lib/types/components/Alert.d.ts",
+      "import": "./dist-lib/alert.js"
+    },
+    "./badge": {
+      "types": "./dist-lib/types/components/Badge.d.ts",
+      "import": "./dist-lib/badge.js"
+    },
+    "./button": {
+      "types": "./dist-lib/types/components/Button.d.ts",
+      "import": "./dist-lib/button.js"
+    },
+    "./checkbox": {
+      "types": "./dist-lib/types/components/Checkbox.d.ts",
+      "import": "./dist-lib/checkbox.js"
+    },
+    "./color-picker": {
+      "types": "./dist-lib/types/components/ColorPicker.d.ts",
+      "import": "./dist-lib/color-picker.js"
+    },
+    "./combo-box": {
+      "types": "./dist-lib/types/components/ComboBox.d.ts",
+      "import": "./dist-lib/combo-box.js"
+    },
+    "./date-time-picker": {
+      "types": "./dist-lib/types/components/DateTimePicker.d.ts",
+      "import": "./dist-lib/date-time-picker.js"
+    },
+    "./empty-state": {
+      "types": "./dist-lib/types/components/EmptyState.d.ts",
+      "import": "./dist-lib/empty-state.js"
+    },
+    "./layout": {
+      "types": "./dist-lib/types/components/Layout.d.ts",
+      "import": "./dist-lib/layout.js"
+    },
+    "./list": {
+      "types": "./dist-lib/types/components/List.d.ts",
+      "import": "./dist-lib/list.js"
+    },
+    "./menu": {
+      "types": "./dist-lib/types/components/Menu.d.ts",
+      "import": "./dist-lib/menu.js"
+    },
+    "./notification": {
+      "types": "./dist-lib/types/components/Notification.d.ts",
+      "import": "./dist-lib/notification.js"
+    },
+    "./picker": {
+      "types": "./dist-lib/types/components/Picker.d.ts",
+      "import": "./dist-lib/picker.js"
+    },
+    "./pop-up-button": {
+      "types": "./dist-lib/types/components/PopUpButton.d.ts",
+      "import": "./dist-lib/pop-up-button.js"
+    },
+    "./popover": {
+      "types": "./dist-lib/types/components/Popover.d.ts",
+      "import": "./dist-lib/popover.js"
+    },
+    "./progress-indicator": {
+      "types": "./dist-lib/types/components/ProgressIndicator.d.ts",
+      "import": "./dist-lib/progress-indicator.js"
+    },
+    "./radio": {
+      "types": "./dist-lib/types/components/Radio.d.ts",
+      "import": "./dist-lib/radio.js"
+    },
+    "./search-field": {
+      "types": "./dist-lib/types/components/SearchField.d.ts",
+      "import": "./dist-lib/search-field.js"
+    },
+    "./segmented-control": {
+      "types": "./dist-lib/types/components/SegmentedControl.d.ts",
+      "import": "./dist-lib/segmented-control.js"
+    },
+    "./sheet": {
+      "types": "./dist-lib/types/components/Sheet.d.ts",
+      "import": "./dist-lib/sheet.js"
+    },
+    "./sidebar": {
+      "types": "./dist-lib/types/components/Sidebar.d.ts",
+      "import": "./dist-lib/sidebar.js"
+    },
+    "./slider": {
+      "types": "./dist-lib/types/components/Slider.d.ts",
+      "import": "./dist-lib/slider.js"
+    },
+    "./stepper": {
+      "types": "./dist-lib/types/components/Stepper.d.ts",
+      "import": "./dist-lib/stepper.js"
+    },
+    "./table": {
+      "types": "./dist-lib/types/components/Table.d.ts",
+      "import": "./dist-lib/table.js"
+    },
+    "./text-field": {
+      "types": "./dist-lib/types/components/TextField.d.ts",
+      "import": "./dist-lib/text-field.js"
+    },
+    "./toast": {
+      "types": "./dist-lib/types/components/Toast.d.ts",
+      "import": "./dist-lib/toast.js"
+    },
+    "./toggle": {
+      "types": "./dist-lib/types/components/Toggle.d.ts",
+      "import": "./dist-lib/toggle.js"
+    },
+    "./toolbar": {
+      "types": "./dist-lib/types/components/Toolbar.d.ts",
+      "import": "./dist-lib/toolbar.js"
+    },
+    "./window": {
+      "types": "./dist-lib/types/components/Window.d.ts",
+      "import": "./dist-lib/window.js"
+    },
+    "./overlay": {
+      "types": "./dist-lib/types/overlay/show.d.ts",
+      "import": "./dist-lib/overlay.js"
+    }
   },
   "files": [
     "dist-lib",
@@ -48,7 +169,9 @@
     "contract": "node contract/check.mjs",
     "tokens": "node scripts/generate-tokens.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "tokens:check": "node scripts/generate-tokens.mjs --check"
   },
   "type": "module",
   "types": "./dist-lib/types/index.d.ts",
