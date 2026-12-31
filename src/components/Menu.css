@@ -189,3 +189,6 @@
 .ad-menu-quick-action-icon { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; }
 .ad-menu-quick-action-icon > svg { width: 16px; height: 16px; }
 .ad-menu-quick-action:disabled { color: var(--ad-mac-vibrant-label-tertiary); cursor: default; }
+
+/* 点击后不留浏览器默认黑框（macOS 菜单只有蓝底高亮） */
+.ad-menu-item, .ad-menu-quick-action { outline: none; }
