@@ -17,7 +17,7 @@ const [iosRoot, macosRoot] = [
 
 // 平台独有导出（有意差异）：iOS 移动形态 / macOS 桌面形态
 const PLATFORM_ONLY = {
-  ios: ["ActionSheet", "ActivityView", "FaceID", "Keyboard", "NavigationBar", "PageControl", "ProductBezel", "TabBar", "showActionSheet", "showActivityView"],
+  ios: ["ActionSheet", "ActivityView", "FaceID", "NavigationBar", "PageControl", "ProductBezel", "TabBar", "showActionSheet", "showActivityView"],
   macos: ["ComboBox", "PopUpButton", "Table", "Window"],
 };
 
