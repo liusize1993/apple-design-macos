@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
+import { t } from "../i18n";
 import "./ColorPicker.css";
 
 export interface ColorPickerProps {
@@ -50,9 +51,9 @@ const SWATCH_ROWS: string[][] = [
 ];
 
 const MODES = [
-  { id: "grid", label: "Grid" },
-  { id: "spectrum", label: "Spectrum" },
-  { id: "ranges", label: "Sliders" },
+  { id: "grid", labelKey: "grid" },
+  { id: "spectrum", labelKey: "spectrum" },
+  { id: "ranges", labelKey: "ranges" },
 ] as const;
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -92,7 +93,7 @@ export function ColorPicker({
   defaultOpacity = 100,
   onOpacityChange,
   variant = "grid",
-  title = "Color Picker",
+  title,
   onClose,
   onEyedropper,
   className,
@@ -141,7 +142,7 @@ export function ColorPicker({
             />
           </svg>
         </button>
-        <span className="ad-colorpicker__title">{title}</span>
+        <span className="ad-colorpicker__title">{title ?? t("colors")}</span>
         <button type="button" className="ad-colorpicker__nav-button" onClick={onClose}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
             <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.14" />
@@ -158,7 +159,7 @@ export function ColorPicker({
             className={mode === m.id ? "ad-colorpicker__segment--active" : ""}
             onClick={() => setMode(m.id)}
           >
-            {m.label}
+            {t(m.labelKey)}
           </button>
         ))}
       </div>
@@ -211,7 +212,7 @@ export function ColorPicker({
       )}
 
       <div className="ad-colorpicker__opacity">
-        <span className="ad-colorpicker__opacity-label">Opacity</span>
+        <span className="ad-colorpicker__opacity-label">{t("opacity")}</span>
         <div className="ad-colorpicker__opacity-row">
           <div
             className="ad-colorpicker__opacity-track"

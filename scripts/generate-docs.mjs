@@ -12,12 +12,22 @@ const META = {
   Badge: ["徽标", "展示", "出现在图标或文字旁的数字或红点标记。", [["基本用法", `<div style={{ display: "flex", gap: 16 }}><Badge count={3} /><Badge count={128} /><Badge variant="dot" /></div>`]]],
   Layout: ["布局", "布局", "页面级布局容器，处理安全区与背景。", [["基本用法", `<Layout><p>Label</p></Layout>`]]],
   List: ["列表", "展示", "分组列表行，支持左滑操作与全滑删除。", [["基本用法", `<List>\n    <ListGroup title="Header">\n      <ListItem title="Title" value="Value" accessory="chevron" />\n      <ListItem title="Title" value="Value" />\n    </ListGroup>\n  </List>`]]],
-  Panel: ["侧边栏", "导航", "悬浮侧边栏导航，分组与选中态照套件。", [["基本用法", `<Panel><PanelSection title="Header"><PanelItem title="Title" selected /><PanelItem title="Title" /></PanelSection></Panel>`]]],
+  Drawer: ["侧边栏", "导航", "侧边栏导航，按钮弹出滑入，点遮罩或 Esc 关闭。", [["基本用法", `const [open, setOpen] = useState(false);
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Play</Button>
+    <Drawer open={open} onChange={setOpen}>
+      <DrawerSection title="Header">
+        <DrawerItem title="Title" selected />
+        <DrawerItem title="Title" />
+      </DrawerSection>
+    </Drawer>
+  </>
+);`, "body"]]],
   Navbar: ["导航栏", "导航", "顶部导航栏，支持大标题滚动折叠。", [["大标题", `<Navbar title="Title" size="large" />`], ["普通标题", `<Navbar title="Title" />`]]],
-  Tabbar: ["标签栏", "导航", "底部标签栏，玻璃胶囊选中态。", [["基本用法", `<Tabbar value={0} onChange={() => {}} tabs={[{ label: "Label" }, { label: "Label" }]} />`]]],
+  Tabbar: ["标签栏", "导航", "底部标签栏，玻璃胶囊选中态。", [["基本用法", `<Tabbar defaultValue={0} tabs={[{ label: "Label" }, { label: "Label" }]} />`]]],
   Toolbar: ["工具栏", "导航", "底部或顶部工具栏，玻璃按钮组。", [["基本用法", `<Toolbar items={[{ label: "Label" }, { label: "Label" }]} />`]]],
   Segmented: ["分段选择器", "导航", "在几个互斥选项之间切换。", [["基本用法", `<Segmented options={[{ label: "Label" }, { label: "Label" }]} />`]]],
-  PageControl: ["页面指示器", "导航", "小圆点指示当前页位置。", [["基本用法", `<PageControl count={5} value={0} background />`]]],
   Menu: ["菜单", "导航", "长按或点击弹出的上下文菜单，函数式与组件式两种调法。", [["基本用法", `return (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
     {/* 函数式调用 */}
@@ -27,7 +37,7 @@ const META = {
   </div>
 );`, "body"]]],
   Input: ["文本输入框", "数据录入", "单行文本输入，键盘避让与清除按钮。", [["基本用法", `<Input placeholder="Label" />`]]],
-  Searchbar: ["搜索框", "数据录入", "搜索输入，清除保留焦点、取消失焦。", [["基本用法", `<Searchbar placeholder="Search" />`]]],
+  Searchbar: ["搜索框", "数据录入", "搜索输入，清除保留焦点、取消失焦。", [["基本用法", `<Searchbar cancel={{ show: true }} />`]]],
   Toggle: ["开关", "数据录入", "在开与关两种状态之间切换。", [["基本用法", `<Toggle defaultChecked />`]]],
   Checkbox: ["复选框", "数据录入", "iOS 打勾圈样式的多选框。", [["基本用法", `<Checkbox defaultChecked>Label</Checkbox>`]]],
   Radio: ["单选框", "数据录入", "iOS 打勾圈样式的单选框。", [["基本用法", `<Radio defaultChecked>Label</Radio>`]]],
@@ -37,7 +47,7 @@ const META = {
   DateTimePicker: ["日期时间选择器", "数据录入", "日期与时间滚轮选择。", [["基本用法", `<DateTimePicker />`]]],
   ColorPicker: ["颜色选择器", "数据录入", "色板、光谱与滑杆选色。", [["基本用法", `<ColorPicker />`]]],
   ComboBox: ["组合框", "数据录入", "可编辑输入加候选菜单。", [["基本用法", `<ComboBox options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} placeholder="Label" />`]]],
-  PopUpButton: ["弹出按钮", "数据录入", "点击弹出单选菜单的胶囊按钮。", [["基本用法", `<PopUpButton options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} value="a" onChange={() => {}} />`]]],
+  PopUpButton: ["弹出按钮", "数据录入", "点击弹出单选菜单的胶囊按钮。", [["基本用法", `<PopUpButton options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} defaultValue="a" />`]]],
   Dialog: ["对话框", "反馈", "模态对话框，函数式与组件式两种调法，函数式返回选中结果。", [["基本用法", `const [open, setOpen] = useState(false);
 return (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
@@ -114,8 +124,8 @@ const OVERLAY_NOTES = `## 两种调法
 `;
 const OVERLAY_COMPS = new Set(["Dialog", "Actions", "Sheet", "Menu", "Popover", "Notification", "Toast"]);
 const GROUP_ORDER = { 通用: 1, 布局: 2, 导航: 3, 数据录入: 4, 反馈: 5, 展示: 6 };
-const EXTRA_IMPORTS = { Toast: ", toast", Dialog: ", showDialog", Actions: ", showActions", Sheet: ", showSheet", Menu: ", showMenu", Popover: ", showPopover", Notification: ", notify", Panel: ", PanelSection, PanelItem", List: ", ListGroup, ListItem" };
-const NEED_BUTTON = new Set(["Dialog", "Actions", "Sheet", "Menu", "Popover", "Notification", "Toast"]);
+const EXTRA_IMPORTS = { Toast: ", toast", Dialog: ", showDialog", Actions: ", showActions", Sheet: ", showSheet", Menu: ", showMenu", Popover: ", showPopover", Notification: ", notify", Drawer: ", DrawerSection, DrawerItem", List: ", ListGroup, ListItem" };
+const NEED_BUTTON = new Set(["Dialog", "Actions", "Sheet", "Menu", "Popover", "Notification", "Toast", "Drawer"]);
 
 // 备注: 解析全部 Props 接口（含子接口）生成属性表
 function apiTables(src) {

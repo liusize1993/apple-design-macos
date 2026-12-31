@@ -103,9 +103,9 @@
       "types": "./dist-lib/types/components/Sheet.d.ts",
       "import": "./dist-lib/sheet.js"
     },
-    "./panel": {
-      "types": "./dist-lib/types/components/Panel.d.ts",
-      "import": "./dist-lib/panel.js"
+    "./drawer": {
+      "types": "./dist-lib/types/components/Drawer.d.ts",
+      "import": "./dist-lib/drawer.js"
     },
     "./range": {
       "types": "./dist-lib/types/components/Range.d.ts",

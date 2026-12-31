@@ -1,18 +1,29 @@
 /**
- * Panel — macOS 源列表侧边栏（组合式 API，与 iOS 同口径）。
+ * Drawer — macOS 源列表侧边栏（组合式 API，与 iOS 同口径）。
  *
- * 量值走 Panel.css 的 macOS 27 kit 读数：容器 256、行高 Medium 32 /
+ * 量值走 Drawer.css 的 macOS 27 kit 读数：容器 256、行高 Medium 32 /
  * Small 24、选中底 black11% 50% 不透明、13px 标签。旧数据式 API
- * （sections/selectedId/onChange）已删除，改 Panel + PanelSection
- * + PanelItem 组合；嵌套只一层（Item 的 children 为子行）。
+ * （sections/selectedId/onChange）已删除，改 Drawer + DrawerSection
+ * + DrawerItem 组合；嵌套只一层（Item 的 children 为子行）。
  */
-import { useState, type CSSProperties, type ReactNode } from "react";
-import "./Panel.css";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import "./Drawer.css";
 
-/** Panel 属性。 */
-export interface PanelProps {
+/** Drawer 属性。 */
+export interface DrawerProps {
   /** 形态：kit BG Fullscreen / Floating Window。默认 fullscreen。 */
   variant?: "fullscreen" | "floating";
+  /** 弹出模式开关：传 open/defaultOpen 才启用浮层滑入，不传为静态侧边栏。 */
+  open?: boolean;
+  /** 非受控初始开关（弹出模式）。 */
+  defaultOpen?: boolean;
+  /** 开关变化回调 onChange(open)：遮罩/Esc 关闭时触发。 */
+  onChange?: (open: boolean) => void;
+  /** 弹出侧：默认 left。 */
+  side?: "left" | "right";
+  /** 点遮罩是否关闭，默认 true。 */
+  maskClosable?: boolean;
   /** 顶部固定内容（如标题或搜索）。 */
   header?: ReactNode;
   /** 底部固定内容（如账号行）。 */
@@ -21,7 +32,7 @@ export interface PanelProps {
   search?: { placeholder?: string; onChange?: (value: string) => void };
   /** 行尺寸：macOS Item Small 24 / Medium 32。默认 "medium"（桌面独有）。 */
   size?: "small" | "medium";
-  /** PanelSection 组合内容。 */
+  /** DrawerSection 组合内容。 */
   children?: ReactNode;
   /** 附加 className，只落在根元素。 */
   className?: string;
@@ -29,11 +40,11 @@ export interface PanelProps {
   style?: CSSProperties;
 }
 
-/** PanelSection 属性。 */
-export interface PanelSectionProps {
+/** DrawerSection 属性。 */
+export interface DrawerSectionProps {
   /** 分组标题，Bold 11/14 tertiary。 */
   title?: string;
-  /** PanelItem 组合内容。 */
+  /** DrawerItem 组合内容。 */
   children?: ReactNode;
   /** 附加 className，只落在根元素。 */
   className?: string;
@@ -41,8 +52,8 @@ export interface PanelSectionProps {
   style?: CSSProperties;
 }
 
-/** PanelItem 尾侧指示形态。 */
-export type PanelTrailing =
+/** DrawerItem 尾侧指示形态。 */
+export type DrawerTrailing =
   | "toggle"
   | "symbol"
   | "info"
@@ -50,8 +61,8 @@ export type PanelTrailing =
   | "checkmark"
   | "detail";
 
-/** PanelItem 属性。 */
-export interface PanelItemProps {
+/** DrawerItem 属性。 */
+export interface DrawerItemProps {
   /** 行标题，Regular 13/16。 */
   title: string;
   /** 左侧图标节点（20 宽槽位）。 */
@@ -63,7 +74,7 @@ export interface PanelItemProps {
   /** 缩进层级 0/1/2。 */
   level?: 0 | 1 | 2;
   /** 尾侧指示形态。 */
-  trailing?: PanelTrailing;
+  trailing?: DrawerTrailing;
   /** 点击回调（有 children 时同时展开/收起子行）。 */
   onClick?: () => void;
   /** 子行（只一层嵌套）。 */
@@ -75,8 +86,13 @@ export interface PanelItemProps {
 }
 
 /** macOS 侧边栏容器。 */
-export function Panel({
+export function Drawer({
   variant = "fullscreen",
+  open,
+  defaultOpen,
+  onChange,
+  side = "left",
+  maskClosable = true,
   header,
   footer,
   search,
@@ -84,24 +100,40 @@ export function Panel({
   children,
   className,
   style,
-}: PanelProps) {
+}: DrawerProps) {
   const [query, setQuery] = useState("");
+  // 备注: 弹出模式受控/非受控一对，不传 open/defaultOpen 时静态渲染
+  const overlayMode = open !== undefined || defaultOpen !== undefined;
+  const [innerOpen, setInnerOpen] = useState(defaultOpen ?? false);
+  const isOpen = open ?? innerOpen;
+  const close = () => {
+    if (open === undefined) setInnerOpen(false);
+    onChange?.(false);
+  };
+  useEffect(() => {
+    if (!overlayMode || !isOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   const showSearch = search !== undefined;
   const rootClass = [
-    "ad-panel",
-    `ad-panel--${variant}`,
-    size === "small" ? "ad-panel--small" : "",
+    "ad-drawer",
+    `ad-drawer--${variant}`,
+    size === "small" ? "ad-drawer--small" : "",
     className ?? "",
   ]
     .filter(Boolean)
     .join(" ");
-  return (
-    <aside className={rootClass} style={style}>
-      {header != null && <div className="ad-panel-header">{header}</div>}
+  const inner = (
+    <>
+      {header != null && <div className="ad-drawer-header">{header}</div>}
       {showSearch ? (
-        <div className="ad-panel-search">
+        <div className="ad-drawer-search">
           <input
-            className="ad-panel-search-input"
+            className="ad-drawer-search-input"
             type="search"
             value={query}
             placeholder={search?.placeholder ?? "搜索"}
@@ -112,32 +144,41 @@ export function Panel({
           />
         </div>
       ) : null}
-      <div className="ad-panel-scroll">{children}</div>
-      {footer != null && <div className="ad-panel-footer">{footer}</div>}
-    </aside>
+      <div className="ad-drawer-scroll">{children}</div>
+      {footer != null && <div className="ad-drawer-footer">{footer}</div>}
+    </>
+  );
+  if (!overlayMode) return <aside className={rootClass} style={style}>{inner}</aside>;
+  if (!isOpen) return null;
+  return createPortal(
+    <div className="ad-drawer-overlay">
+      <div className="ad-drawer__mask" onClick={() => maskClosable && close()} />
+      <aside className={`${rootClass} ad-drawer--overlay ad-drawer--side-${side}`} style={style}>{inner}</aside>
+    </div>,
+    document.body,
   );
 }
 
 /** 侧边栏分组。 */
-export function PanelSection({
+export function DrawerSection({
   title,
   children,
   className,
   style,
-}: PanelSectionProps) {
-  const rootClass = ["ad-panel-section", className ?? ""]
+}: DrawerSectionProps) {
+  const rootClass = ["ad-drawer-section", className ?? ""]
     .filter(Boolean)
     .join(" ");
   return (
     <div className={rootClass} style={style}>
-      {title != null && <h2 className="ad-panel-section-header">{title}</h2>}
+      {title != null && <h2 className="ad-drawer-section-header">{title}</h2>}
       {children}
     </div>
   );
 }
 
 /** 侧边栏行。 */
-export function PanelItem({
+export function DrawerItem({
   title,
   icon,
   selected = false,
@@ -148,15 +189,15 @@ export function PanelItem({
   children,
   className,
   style,
-}: PanelItemProps) {
+}: DrawerItemProps) {
   const [expanded, setExpanded] = useState(true);
   const [toggleOn, setToggleOn] = useState(false);
   const hasChildren = children != null;
   const rowClass = [
-    "ad-panel-row",
-    `ad-panel-row--level-${level}`,
-    selected ? "ad-panel-row-selected" : "",
-    disabled ? "ad-panel-row--disabled" : "",
+    "ad-drawer-row",
+    `ad-drawer-row--level-${level}`,
+    selected ? "ad-drawer-row-selected" : "",
+    disabled ? "ad-drawer-row--disabled" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -173,43 +214,43 @@ export function PanelItem({
         disabled={disabled}
         onClick={handleClick}
       >
-        {icon != null && <span className="ad-panel-row-icon">{icon}</span>}
-        <span className="ad-panel-row-label">{title}</span>
+        {icon != null && <span className="ad-drawer-row-icon">{icon}</span>}
+        <span className="ad-drawer-row-label">{title}</span>
         {trailing === "toggle" ? (
           <span
-            className={`ad-panel-switch${toggleOn ? " is-on" : ""}`}
+            className={`ad-drawer-switch${toggleOn ? " is-on" : ""}`}
             onClick={(event) => {
               event.stopPropagation();
               if (!disabled) setToggleOn((prev) => !prev);
             }}
           >
-            <span className="ad-panel-switch__track">
-              <span className="ad-panel-switch__knob" />
+            <span className="ad-drawer-switch__track">
+              <span className="ad-drawer-switch__knob" />
             </span>
           </span>
         ) : null}
         {trailing === "symbol" ? (
-          <span className="ad-panel-row-badge">◆</span>
+          <span className="ad-drawer-row-badge">◆</span>
         ) : null}
         {trailing === "info" ? (
-          <span className="ad-panel-row-badge">ⓘ</span>
+          <span className="ad-drawer-row-badge">ⓘ</span>
         ) : null}
         {trailing === "checkmark" ? (
-          <span className="ad-panel-row-badge">✓</span>
+          <span className="ad-drawer-row-badge">✓</span>
         ) : null}
         {trailing === "detail" ? (
-          <span className="ad-panel-row-badge">›</span>
+          <span className="ad-drawer-row-badge">›</span>
         ) : null}
         {trailing === "submenu" || hasChildren ? (
           <span
-            className={`ad-panel-row-badge ad-panel-row-chevron${expanded ? " is-open" : ""}`}
+            className={`ad-drawer-row-badge ad-drawer-row-chevron${expanded ? " is-open" : ""}`}
           >
             ›
           </span>
         ) : null}
       </button>
       {hasChildren && expanded ? (
-        <div className="ad-panel-row-sub">{children}</div>
+        <div className="ad-drawer-row-sub">{children}</div>
       ) : null}
     </div>
   );

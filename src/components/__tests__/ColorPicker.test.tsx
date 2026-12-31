@@ -14,12 +14,12 @@ function clickButtonsUntil(container: HTMLElement, done: () => boolean) {
 }
 
 describe("ColorPicker", () => {
-  it("默认标题为 Colors，可通过 title 覆盖", () => {
+  it("默认标题为颜色，可通过 title 覆盖", () => {
     const def = render(<ColorPicker />);
-    expect(def.container.textContent).toContain("Color Picker");
+    expect(def.container.textContent).toContain("颜色");
 
-    const custom = render(<ColorPicker title="颜色" />);
-    expect(custom.container.textContent).toContain("颜色");
+    const custom = render(<ColorPicker title="自定义" />);
+    expect(custom.container.textContent).toContain("自定义");
   });
 
   it("variant 切换 grid / spectrum / ranges 渲染不同内容", () => {

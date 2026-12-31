@@ -21,7 +21,7 @@ group:
 import { PopUpButton } from "@apple-design/macos";
 
 export default () => (
-  <PopUpButton options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} value="a" onChange={() => {}} />
+  <PopUpButton options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} defaultValue="a" />
 );
 ```
 
@@ -32,8 +32,9 @@ export default () => (
 | 属性 | 必填 | 类型 |
 |---|---|---|
 | options | 是 | `PopUpButtonOption<T>[]` |
-| value | 是 | `T` |
-| onChange | 是 | `(value: T) => void` |
+| value | 否 | `T` |
+| defaultValue | 否 | `T` |
+| onChange | 否 | `(value: T) => void` |
 | label | 否 | `string` |
 | align | 否 | `"start" \| "end"` |
 | disabled | 否 | `boolean` |

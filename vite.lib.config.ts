@@ -24,7 +24,7 @@ const componentEntries: Record<string, string> = {
   "searchbar": "src/components/Searchbar.tsx",
   "segmented": "src/components/Segmented.tsx",
   "sheet": "src/components/Sheet.tsx",
-  "panel": "src/components/Panel.tsx",
+  "drawer": "src/components/Drawer.tsx",
   "range": "src/components/Range.tsx",
   "stepper": "src/components/Stepper.tsx",
   "table": "src/components/Table.tsx",

@@ -52,8 +52,8 @@ export type { EmptyStateProps } from "./components/EmptyState";
 
 export { Toolbar } from "./components/Toolbar";
 export type { ToolbarProps, ToolbarItem, ToolbarSize } from "./components/Toolbar";
-export { Panel, PanelSection, PanelItem } from "./components/Panel";
-export type { PanelProps, PanelSectionProps, PanelItemProps, PanelTrailing } from "./components/Panel";
+export { Drawer, DrawerSection, DrawerItem } from "./components/Drawer";
+export type { DrawerProps, DrawerSectionProps, DrawerItemProps, DrawerTrailing } from "./components/Drawer";
 export { Badge } from "./components/Badge";
 export type { BadgeProps, BadgeVariant } from "./components/Badge";
 export { Toast } from "./components/Toast";

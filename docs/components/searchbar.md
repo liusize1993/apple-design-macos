@@ -21,7 +21,7 @@ group:
 import { Searchbar } from "@apple-design/macos";
 
 export default () => (
-  <Searchbar placeholder="Search" />
+  <Searchbar cancel={{ show: true }} />
 );
 ```
 

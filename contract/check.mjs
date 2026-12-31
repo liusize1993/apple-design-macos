@@ -17,7 +17,7 @@ const [iosRoot, macosRoot] = [
 
 // 平台独有导出（有意差异）：iOS 移动形态 / macOS 桌面形态
 const PLATFORM_ONLY = {
-  ios: ["Actions", "Navbar", "PageControl", "Tabbar", "showActions"],
+  ios: ["Actions", "Navbar", "Tabbar", "showActions"],
   macos: ["ComboBox", "PopUpButton", "Table", "Window"],
 };
 
@@ -26,11 +26,11 @@ const PLATFORM_ONLY = {
 const PROP_EXCEPTIONS = {
   CheckboxProps: { iosOnly: [], macosOnly: ["indeterminate"], 理由: "平台差异：macOS 半选状态，iOS 无此形态" },
   ListItemProps: { iosOnly: ["swipe"], macosOnly: [], 理由: "平台差异：触摸滑动操作组，桌面不用" },
-  PanelProps: { iosOnly: [], macosOnly: ["size"], 理由: "平台差异：macOS 桌面行高档 Small 24 / Medium 32" },
+  DrawerProps: { iosOnly: [], macosOnly: ["size"], 理由: "平台差异：macOS 桌面行高档 Small 24 / Medium 32" },
 };
 
 // prop 上限 12 的声明超限：Button 13 个，loading 为独立状态（Liu 2026-12-31 要求示例含加载按钮）
-const PROP_LIMIT_EXCEPTIONS = { ButtonProps: "loading 独立加载状态" };
+const PROP_LIMIT_EXCEPTIONS = { ButtonProps: "loading 独立加载状态", DrawerProps: "弹出模式 open/defaultOpen/onChange/side/maskClosable" };
 
 function exportsOf(root) {
   const text = readFileSync(join(root, "src/index.ts"), "utf8");

@@ -3,29 +3,29 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { DateTimePicker } from "../DateTimePicker";
 
 describe("DateTimePicker", () => {
-  it("默认 inline 形态展示默认 Time 时间标签", () => {
+  it("默认 inline 形态展示默认时间标签", () => {
     const { container } = render(<DateTimePicker />);
-    // 备注：mode 默认 date-time，timeLabel 默认 Time
-    expect(container.textContent).toContain("Time");
+    // 备注：mode 默认 date-time，timeLabel 默认时间
+    expect(container.textContent).toContain("时间");
   });
 
   it("timeLabel 可自定义覆盖默认文案", () => {
     const { container } = render(
-      <DateTimePicker timeLabel="时间" defaultValue={new Date(2026, 3, 1, 8, 0)} />,
+      <DateTimePicker timeLabel="时刻" defaultValue={new Date(2026, 3, 1, 8, 0)} />,
     );
-    expect(container.textContent).toContain("时间");
-    expect(container.textContent).not.toContain("Time");
+    expect(container.textContent).toContain("时刻");
+    expect(container.textContent).not.toContain("时间");
   });
 
   it("mode 控制时间行显示：date 不显示，time 与 date-time 显示", () => {
     const dateOnly = render(<DateTimePicker mode="date" />);
-    expect(dateOnly.container.textContent).not.toContain("Time");
+    expect(dateOnly.container.textContent).not.toContain("时间");
 
     const timeOnly = render(<DateTimePicker mode="time" />);
-    expect(timeOnly.container.textContent).toContain("Time");
+    expect(timeOnly.container.textContent).toContain("时间");
 
     const dateTime = render(<DateTimePicker mode="date-time" />);
-    expect(dateTime.container.textContent).toContain("Time");
+    expect(dateTime.container.textContent).toContain("时间");
   });
 
   it("compact 形态初始收起，点击后展开内容", () => {
@@ -49,7 +49,7 @@ describe("DateTimePicker", () => {
     const uncontrolled = render(
       <DateTimePicker defaultValue={new Date(2026, 3, 1, 8, 0)} />,
     );
-    expect(uncontrolled.container.textContent).toContain("Time");
+    expect(uncontrolled.container.textContent).toContain("时间");
   });
 
   it("className 与 style 合并到根节点", () => {

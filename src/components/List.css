@@ -264,7 +264,7 @@
    12/0, heights 40 text / 56 subtitle; separator 1px black5%;
    Title Medium 13/16 black85, Subtitle Medium 11/14 black50,
    value Medium 13 black50; icon 24, gap 8. Header/footer have no
-   Forms source: styled as Panel Section Heading (Bold 11/14). */
+   Forms source: styled as Drawer Section Heading (Bold 11/14). */
 .ad-list { gap: 14px; padding: 0; background: transparent; }
 .ad-list--grouped, .ad-list--insetGrouped, .ad-list--plain { background: transparent; }
 .ad-list--grouped .ad-list-group, .ad-list--insetGrouped .ad-list-group { margin: 0; }

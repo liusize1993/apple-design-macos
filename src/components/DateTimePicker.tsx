@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
+import { dateLabel, monthYearLabel, t, weekdayNames } from "../i18n";
 import "./DateTimePicker.css";
 
 export interface DateTimePickerProps {
@@ -21,11 +22,6 @@ export interface DateTimePickerProps {
   style?: CSSProperties;
 }
 
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
 function Chevron({ dir, size = 20 }: { dir: "left" | "right" | "down"; size?: number }) {
   const d =
@@ -56,7 +52,7 @@ export function DateTimePicker({
   onChange,
   mode = "date-time",
   variant = "inline",
-  timeLabel = "Time",
+  timeLabel,
   className,
   style,
   ...rest
@@ -100,14 +96,14 @@ export function DateTimePicker({
     commit(next);
   };
 
-  const dateText = `${MONTHS[current.getMonth()]} ${current.getDate()}, ${current.getFullYear()}`;
-  const timeText = `${hour12}:${String(current.getMinutes()).padStart(2, "0")} ${isPM ? "PM" : "AM"}`;
+  const dateText = dateLabel(current);
+  const timeText = `${hour12}:${String(current.getMinutes()).padStart(2, "0")} ${isPM ? t("pm") : t("am")}`;
 
   const calendar = (
     <>
       <div className="ad-datetime__header">
         <button type="button" className="ad-datetime__title">
-          {MONTHS[viewMonth]} {viewYear}
+          {monthYearLabel(viewYear, viewMonth)}
           <span className="ad-datetime__title-chevron">
             <Chevron dir="down" size={13} />
           </span>
@@ -123,7 +119,7 @@ export function DateTimePicker({
       </div>
       <div className="ad-datetime__month">
         <div className="ad-datetime__weekdays">
-          {WEEKDAYS.map((d) => (
+          {weekdayNames().map((d) => (
             <span key={d}>{d}</span>
           ))}
         </div>
@@ -161,7 +157,7 @@ export function DateTimePicker({
 
   const timeRow = (
     <div className="ad-datetime__time">
-      <span className="ad-datetime__time-label">{timeLabel}</span>
+      <span className="ad-datetime__time-label">{timeLabel ?? t("time")}</span>
       <div className="ad-datetime__time-controls">
         <div className="ad-datetime__time-field">
           <input
@@ -196,7 +192,7 @@ export function DateTimePicker({
                 className={active ? "ad-datetime__ampm--active" : ""}
                 onClick={() => setHour12(hour12, label === "PM")}
               >
-                {label}
+                {label === "PM" ? t("pm") : t("am")}
               </button>
             );
           })}

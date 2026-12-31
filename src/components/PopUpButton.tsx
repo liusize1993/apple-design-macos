@@ -20,10 +20,12 @@ export interface PopUpButtonOption<T extends string | number = string> {
 export interface PopUpButtonProps<T extends string | number = string> {
   /** Entries in the pop-up menu, top to bottom. */
   options: PopUpButtonOption<T>[];
-  /** Currently selected value, shown on the button. */
-  value: T;
+  /** Currently selected value (controlled), shown on the button. */
+  value?: T;
+  /** 非受控初始值，不传取第一项。 */
+  defaultValue?: T;
   /** Called with the new value when an entry is chosen. */
-  onChange: (value: T) => void;
+  onChange?: (value: T) => void;
   /**
    * Optional prefix shown before the selected label on the button,
    * e.g. `label="Label"` renders “Label McIntosh” (kit Pop-up text).
@@ -40,7 +42,8 @@ export interface PopUpButtonProps<T extends string | number = string> {
 /** A tinted capsule button that pops up a single-choice menu. */
 export function PopUpButton<T extends string | number = string>({
   options,
-  value,
+  value: valueProp,
+  defaultValue,
   onChange,
   label,
   align = "start",
@@ -48,6 +51,13 @@ export function PopUpButton<T extends string | number = string>({
   className,
 }: PopUpButtonProps<T>) {
   const [open, setOpen] = useState(false);
+  // 备注: 受控/非受控一对，不传 value 时内部状态切换
+  const [innerValue, setInnerValue] = useState<T | undefined>(defaultValue ?? options[0]?.value);
+  const value = valueProp ?? innerValue;
+  const select = (next: T) => {
+    if (valueProp === undefined) setInnerValue(next);
+    onChange?.(next);
+  };
   const rootRef = useRef<HTMLDivElement>(null);
   const selected = options.find((option) => option.value === value);
 
@@ -115,7 +125,7 @@ export function PopUpButton<T extends string | number = string>({
                   .join(" ")}
                 onClick={() => {
                   setOpen(false);
-                  if (!isSelected) onChange(option.value);
+                  if (!isSelected) select(option.value);
                 }}
               >
                 <span className="ad-pop-up-button__check">

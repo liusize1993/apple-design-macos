@@ -27,6 +27,8 @@ const en = {
   amOrPm: "AM or PM",
   dateAndTimePicker: "Date and time picker",
   time: "Time",
+  am: "AM",
+  pm: "PM",
   keyboard: "Keyboard",
   shift: "Shift",
   deleteKey: "Delete",
@@ -71,6 +73,8 @@ const zh: Record<StringKey, string> = {
   amOrPm: "上午或下午",
   dateAndTimePicker: "日期和时间选择器",
   time: "时间",
+  am: "上午",
+  pm: "下午",
   keyboard: "键盘",
   shift: "Shift",
   deleteKey: "删除",
@@ -86,12 +90,35 @@ const zh: Record<StringKey, string> = {
 const monthFormatterCache = new Map<string, Intl.DateTimeFormat>();
 const weekdayFormatterCache = new Map<string, Intl.DateTimeFormat>();
 
-/** 读取当前文档语言，SSR 环境或未设置时回退为 "en"。 */
+/** 读取当前文档语言，未设置时默认中文（Liu 2026-12-31 定）。 */
 function currentLang(): string {
   if (typeof document === "undefined") {
-    return "en";
+    return "zh-CN";
   }
-  return document.documentElement.lang.trim() || "en";
+  return document.documentElement.lang.trim() || "zh-CN";
+}
+
+/** 是否中文环境。 */
+export function isZh(): boolean {
+  return currentLang().toLowerCase().startsWith("zh");
+}
+
+/** 年月标题：中文 2026年4月，英文 April 2026。 */
+export function monthYearLabel(year: number, monthIndex: number): string {
+  return new Intl.DateTimeFormat(currentLang(), {
+    year: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, monthIndex, 15)));
+}
+
+/** 日期文本：中文 2026年4月1日，英文 April 1, 2026。 */
+export function dateLabel(date: Date): string {
+  return new Intl.DateTimeFormat(currentLang(), {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(date);
 }
 
 /** 按当前文档语言获取本地化文案，并替换 {name} 占位符。 */
@@ -132,7 +159,8 @@ export function weekdayNames(): string[] {
   let formatter = weekdayFormatterCache.get(lang);
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(lang, {
-      weekday: "short",
+      // 中文用窄式：日一二三四五六；英文 SUN–SAT
+      weekday: lang.toLowerCase().startsWith("zh") ? "narrow" : "short",
       timeZone: "UTC",
     });
     weekdayFormatterCache.set(lang, formatter);

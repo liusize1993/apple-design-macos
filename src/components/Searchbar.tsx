@@ -141,7 +141,11 @@ export function Searchbar({
             cancel?.onClick?.();
           }}
         >
-          {cancel?.label ?? t("cancel")}
+          {cancel?.label ?? (
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          )}
         </button>
       )}
     </form>

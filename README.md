@@ -11,7 +11,7 @@ npm install @apple-design/macos
 ```
 
 ```tsx
-import { Button, Panel, Table, Window } from "@apple-design/macos";
+import { Button, Drawer, Table, Window } from "@apple-design/macos";
 import "@apple-design/macos/style.css";
 ```
 
@@ -21,7 +21,7 @@ import "@apple-design/macos/style.css";
 通用（与 iOS 库同 API 口径）：Dialog、Badge、Button、Checkbox、
 ColorPicker、DateTimePicker、EmptyState、Layout、List、Menu、
 Notification、Picker、Popover、Progressbar、Radio、Searchbar、
-Segmented、Sheet、Panel、Range、Stepper、Input、Toast、
+Segmented、Sheet、Drawer、Range、Stepper、Input、Toast、
 Toggle、Toolbar。另含数据层 `useResource` / `mutateResource`。
 
 弹窗默认函数式调用，无 Provider：`showDialog` / `showSheet` /

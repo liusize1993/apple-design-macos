@@ -62,8 +62,8 @@
   /* Miscellaneous (Figma Colors / Miscellaneous, Light) */
   --ad-buttons-tinted: #0088ff26;
   --ad-toggle-knob: #ffffff;
-  --ad-panel-selection: #00000014;
-  --ad-panel-icon: #0088ff;
+  --ad-drawer-selection: #00000014;
+  --ad-drawer-icon: #0088ff;
 
   /* Tint: system blue is the default accent */
   --ad-tint: var(--ad-blue);
@@ -182,7 +182,7 @@
      symbol is 370 wide. Distinct from Layout Margin 20. */
   --ad-list-margin: 16px;
   --ad-readable-width: 672px;
-  --ad-panel-width: 320px;
+  --ad-drawer-width: 320px;
   --ad-tabbar-height: 62px;
   --ad-toolbar-height: 54px;
   --ad-navbar-height: 54px;
@@ -425,8 +425,8 @@
 
   --ad-buttons-tinted: #0091ff33;
   --ad-toggle-knob: #ffffff;
-    --ad-panel-selection: #ffffff1a;
-  --ad-panel-icon: #0091ff;
+    --ad-drawer-selection: #ffffff1a;
+  --ad-drawer-icon: #0091ff;
   --ad-mac-panel-bg-active: rgb(255 255 255 / 0.055);
   --ad-mac-panel-bg-inactive: transparent;
   --ad-mac-table-selected: #0158d2;
@@ -523,8 +523,8 @@
     --ad-tertiary-grouped-background: #2c2c2e;
     --ad-buttons-tinted: #0091ff33;
   --ad-toggle-knob: #ffffff;
-    --ad-panel-selection: #ffffff1a;
-  --ad-panel-icon: #0091ff;
+    --ad-drawer-selection: #ffffff1a;
+  --ad-drawer-icon: #0091ff;
   --ad-mac-panel-bg-active: rgb(255 255 255 / 0.055);
   --ad-mac-panel-bg-inactive: transparent;
   --ad-mac-table-selected: #0158d2;
