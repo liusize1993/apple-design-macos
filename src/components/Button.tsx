@@ -38,6 +38,8 @@ export interface ButtonProps {
   icon?: ReactNode;
   /** 是否禁用。 */
   disabled?: boolean;
+  /** 是否加载中：显示转圈、禁用点击，与异步 onClick 的 pending 同一形态。 */
+  loading?: boolean;
   /** 点击回调；返回 Promise 时按钮会进入 pending 加载状态并在结束后恢复。 */
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void | Promise<void>;
   /** 原生 button type（type 归原生，视觉样式用 variant），默认 "button"。 */
@@ -72,13 +74,15 @@ export function Button({
   tint,
   icon,
   disabled = false,
+  loading = false,
   onClick,
   type = "button",
   fullWidth = false,
   className,
   style,
 }: ButtonProps) {
-  const { pending, run } = useAsyncAction();
+  const { pending: asyncPending, run } = useAsyncAction();
+  const pending = asyncPending || loading;
   // 同一 tick 内的连续点击可能发生在 React 重渲染之前，用 ref 同步拦截重入。
   const inFlightRef = useRef(false);
 

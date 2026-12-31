@@ -29,8 +29,8 @@ const PROP_EXCEPTIONS = {
   PanelProps: { iosOnly: [], macosOnly: ["size"], 理由: "平台差异：macOS 桌面行高档 Small 24 / Medium 32" },
 };
 
-// prop 上限 12 的既有超限（2026-12-31 同步后无超限，保留空表）
-const PROP_LIMIT_EXCEPTIONS = {};
+// prop 上限 12 的声明超限：Button 13 个，loading 为独立状态（Liu 2026-12-31 要求示例含加载按钮）
+const PROP_LIMIT_EXCEPTIONS = { ButtonProps: "loading 独立加载状态" };
 
 function exportsOf(root) {
   const text = readFileSync(join(root, "src/index.ts"), "utf8");

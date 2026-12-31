@@ -27,11 +27,14 @@ export default () => (
     <Button variant="plain">Play</Button>
     <Button variant="glass">Label</Button>
     <Button variant="glassProminent">Label</Button>
+    <Button role="destructive">Label</Button>
+    <Button loading>Label</Button>
+    <Button disabled>Label</Button>
   </div>
 );
 ```
 
-### 尺寸与破坏性
+### 尺寸
 
 ```tsx
 import { Button } from "@apple-design/macos";
@@ -40,7 +43,6 @@ export default () => (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
     <Button size="small">Play</Button>
     <Button size="large">Play</Button>
-    <Button role="destructive">Label</Button>
   </div>
 );
 ```
@@ -58,6 +60,7 @@ export default () => (
 | tint | 否 | `string` |
 | icon | 否 | `ReactNode` |
 | disabled | 否 | `boolean` |
+| loading | 否 | `boolean` |
 | onClick | 否 | `(event: MouseEvent<HTMLButtonElement>) => void \| Promise<void>` |
 | type | 否 | `"button" \| "submit" \| "reset"` |
 | fullWidth | 否 | `boolean` |

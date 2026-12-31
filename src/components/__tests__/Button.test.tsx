@@ -31,6 +31,16 @@ describe("Button", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it("loading 时禁用并标记 pending", () => {
+    const onClick = vi.fn();
+    render(<Button loading onClick={onClick}>提交</Button>);
+    const button = screen.getByRole("button", { name: "提交" });
+    expect(button).toBeDisabled();
+    expect(button.hasAttribute("data-pending")).toBe(true);
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("supports native button type and full width", () => {
     render(<Button type="submit" fullWidth>提交</Button>);
     const button = screen.getByRole("button", { name: "提交" });
