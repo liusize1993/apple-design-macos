@@ -21,37 +21,51 @@ export type CloseablePromise<T> = Promise<T> & {
   close: (result?: T) => void;
 };
 
+// 关闭守卫：返回 false 时阻止一切关闭路径（与 iOS 库一致）。
+export type CanDismiss = () => boolean | Promise<boolean>;
+
+// 浮层关闭回调与守卫（will 在真正开始关闭时、did 在卸载后各触发一次）。
+export interface OverlayDismissOptions<T = unknown> {
+  canDismiss?: CanDismiss;
+  onWillDismiss?: (result: T) => void;
+  onDidDismiss?: (result: T) => void;
+}
+
 // Alert 配置。
 export type ShowAlertOptions = Omit<
   AlertProps,
   "open" | "onClose" | "container"
-> & {
-  anchor?: Element | null;
-};
+> &
+  OverlayDismissOptions & {
+    anchor?: Element | null;
+  };
 
 // Sheet 配置。
 export type ShowSheetOptions = Omit<
   SheetProps,
   "open" | "onClose" | "container"
-> & {
-  anchor?: Element | null;
-};
+> &
+  OverlayDismissOptions & {
+    anchor?: Element | null;
+  };
 
 // Notification 配置。
 export type NotifyOptions = Omit<
   NotificationProps,
   "open" | "onClose" | "container"
-> & {
-  anchor?: Element | null;
-};
+> &
+  OverlayDismissOptions & {
+    anchor?: Element | null;
+  };
 
 // Toast 配置。
 export type ToastOptions = Omit<
   ToastProps,
   "open" | "children" | "onClose" | "container"
-> & {
-  anchor?: Element | null;
-};
+> &
+  OverlayDismissOptions & {
+    anchor?: Element | null;
+  };
 
 // 将 DOM 元素或矩形转换为普通矩形对象。
 function resolveRect(
@@ -100,7 +114,7 @@ export function showAlert(
 ): CloseablePromise<OverlayResult<AlertAction>> {
   let chosen: AlertAction | null = null;
 
-  const { anchor, ...rest } = options;
+  const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
   const handle = mountOverlay<OverlayResult<AlertAction>>(
     (close, container) => {
       const actions = rest.actions.map((action) => ({
@@ -128,6 +142,9 @@ export function showAlert(
     },
     {
       anchor,
+      canDismiss,
+      onWillDismiss,
+      onDidDismiss,
       escapeClosable: true,
       escapeResult: { action: null, reason: "escape" },
     },
@@ -143,7 +160,7 @@ export function showAlert(
 export function showSheet(
   options: ShowSheetOptions,
 ): OverlayHandle<void> {
-  const { anchor, ...rest } = options;
+  const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
   return mountOverlay<void>(
     (close, container) => (
       <Sheet
@@ -155,6 +172,9 @@ export function showSheet(
     ),
     {
       anchor,
+      canDismiss,
+      onWillDismiss,
+      onDidDismiss,
       escapeClosable: true,
     },
   );
@@ -164,7 +184,7 @@ export function showSheet(
 export function notify(
   options: NotifyOptions,
 ): OverlayHandle<void> {
-  const { anchor, ...rest } = options;
+  const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
   return mountOverlay<void>(
     (close, container) => (
       <Notification
@@ -176,6 +196,9 @@ export function notify(
     ),
     {
       anchor,
+      canDismiss,
+      onWillDismiss,
+      onDidDismiss,
       escapeClosable: false,
     },
   );

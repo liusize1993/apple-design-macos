@@ -40,3 +40,15 @@ npm install
 npm run typecheck
 npm run build:lib
 ```
+
+## 测试
+
+```bash
+npm test            # 标准 test 文件（Vitest + jsdom）：每组件 src/components/__tests__/*.test.tsx + 双库契约 contract/contract.test.ts
+npm run test:overlay  # 真浏览器运行时验收（浮层/手势，jsdom 测不了的部分）
+npm run tokens:check
+npm run check:bundle
+```
+
+test 文件只测逻辑与 API 一致性（渲染、variant/状态、回调、受控/非受控、弹窗 {action, reason}）；
+像素量值与手势不在 jsdom 覆盖内，仍靠截图与真浏览器验收。

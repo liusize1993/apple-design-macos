@@ -18,7 +18,7 @@ export interface OverlayHandle<T> {
 }
 
 /** mountOverlay 选项。 */
-export interface MountOverlayOptions {
+export interface MountOverlayOptions<T = unknown> {
   /** 调用锚定/起源元素，用于外观检测。 */
   anchor?: Element | null;
   /** 位于栈顶时 Escape 是否关闭。默认 true。 */
@@ -27,6 +27,10 @@ export interface MountOverlayOptions {
   escapeResult?: unknown;
   /** 关闭守卫：返回 false 或 resolve(false) 时阻止一切关闭路径（mask/Escape/close）。 */
   canDismiss?: () => boolean | Promise<boolean>;
+  /** 关闭真正开始时触发一次（canDismiss 通过后、卸载前）。 */
+  onWillDismiss?: (result: T) => void;
+  /** 卸载且 slot 移除后触发一次（closed resolve 前）。 */
+  onDidDismiss?: (result: T) => void;
 }
 
 interface StackEntry {
@@ -154,7 +158,7 @@ function noop(): void {}
  */
 export function mountOverlay<T>(
   render: (close: (result?: T) => void, container: HTMLElement) => ReactNode,
-  options?: MountOverlayOptions,
+  options?: MountOverlayOptions<T>,
 ): OverlayHandle<T> {
   if (typeof document === "undefined" || !document.body) {
     // options 里 escapeResult 类型为 unknown；调用方传 T。
@@ -219,6 +223,7 @@ export function mountOverlay<T>(
       return;
     }
     isClosed = true;
+    try { options?.onWillDismiss?.(result as T); } catch { /* 回调异常不影响关闭 */ }
 
     // 同步更新栈与 Escape 监听，后续按键立即作用于下层浮层。
     removeFromStack(entry);
@@ -231,6 +236,7 @@ export function mountOverlay<T>(
       } finally {
         slot.remove();
         cleanupContainerIfEmpty();
+        try { options?.onDidDismiss?.(result as T); } catch { /* 回调异常不影响关闭 */ }
         resolveClosed(result as T);
       }
     });
