@@ -11,20 +11,20 @@ npm install @liusize1993/apple-design-macos
 ```
 
 ```tsx
-import { Button, Sidebar, Table, Window } from "@liusize1993/apple-design-macos";
+import { Button, Panel, Table, Window } from "@liusize1993/apple-design-macos";
 import "@liusize1993/apple-design-macos/style.css";
 ```
 
 ## 组件（29 个）
 
 桌面端专有：Window、Table、ComboBox、PopUpButton。
-通用（与 iOS 库同 API 口径）：Alert、Badge、Button、Checkbox、
+通用（与 iOS 库同 API 口径）：Dialog、Badge、Button、Checkbox、
 ColorPicker、DateTimePicker、EmptyState、Layout、List、Menu、
-Notification、Picker、Popover、ProgressIndicator、Radio、SearchField、
-SegmentedControl、Sheet、Sidebar、Slider、Stepper、TextField、Toast、
+Notification、Picker、Popover、Progressbar、Radio、Searchbar、
+Segmented、Sheet、Panel、Range、Stepper、Input、Toast、
 Toggle、Toolbar。另含数据层 `useResource` / `mutateResource`。
 
-弹窗默认函数式调用，无 Provider：`showAlert` / `showSheet` /
+弹窗默认函数式调用，无 Provider：`showDialog` / `showSheet` /
 `showMenu` / `showPopover` / `notify` / `toast`，选择型 resolve
 `{ action, reason }`。视觉变体统一 `variant`，`onChange(value)`。
 

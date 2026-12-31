@@ -6,7 +6,7 @@ import type {
   ReactNode,
 } from "react";
 import { useAsyncAction } from "../useAsyncAction";
-import { ProgressIndicator } from "./ProgressIndicator";
+import { Progressbar } from "./Progressbar";
 import "./Button.css";
 
 /** Button 视觉样式，对应 iOS 27 kit 的按钮配置（configuration）。 */
@@ -128,10 +128,10 @@ export function Button({
     }
   };
 
-  // macOS ProgressIndicator size 为像素数：small 14 / 其余 20（iOS regular 档）。
+  // macOS Progressbar size 为像素数：small 14 / 其余 20（iOS regular 档）。
   const spinnerSize = size === "small" ? 14 : 20;
   const renderedIcon = pending ? (
-    <ProgressIndicator
+    <Progressbar
       variant="circular"
       size={spinnerSize}
       tint="currentColor"

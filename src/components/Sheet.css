@@ -156,7 +156,7 @@
   padding-bottom: 16px;
 }
 
-.ad-sheet-content > .ad-list .ad-list-section {
+.ad-sheet-content > .ad-list .ad-list-group {
   margin-inline: 0;
 }
 
@@ -167,8 +167,8 @@
   margin-inline: -16px;
   padding-inline: 0;
 }
-.ad-sheet-content > .ad-list--grouped .ad-list-section,
-.ad-sheet-content > .ad-list--insetGrouped .ad-list-section {
+.ad-sheet-content > .ad-list--grouped .ad-list-group,
+.ad-sheet-content > .ad-list--insetGrouped .ad-list-group {
   margin-inline: 16px;
 }
 

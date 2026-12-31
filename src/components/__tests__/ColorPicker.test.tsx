@@ -22,14 +22,14 @@ describe("ColorPicker", () => {
     expect(custom.container.textContent).toContain("颜色");
   });
 
-  it("variant 切换 grid / spectrum / sliders 渲染不同内容", () => {
+  it("variant 切换 grid / spectrum / ranges 渲染不同内容", () => {
     const grid = render(<ColorPicker variant="grid" />);
     const spectrum = render(<ColorPicker variant="spectrum" />);
-    const sliders = render(<ColorPicker variant="sliders" />);
+    const ranges = render(<ColorPicker variant="ranges" />);
     // 备注：三种初始页签的 DOM 结构应互不相同
     expect(grid.container.innerHTML).not.toBe(spectrum.container.innerHTML);
-    expect(grid.container.innerHTML).not.toBe(sliders.container.innerHTML);
-    expect(spectrum.container.innerHTML).not.toBe(sliders.container.innerHTML);
+    expect(grid.container.innerHTML).not.toBe(ranges.container.innerHTML);
+    expect(spectrum.container.innerHTML).not.toBe(ranges.container.innerHTML);
   });
 
   it("点击色块时 onChange 返回 #rrggbb 颜色值", () => {

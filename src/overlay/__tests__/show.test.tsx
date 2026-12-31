@@ -1,15 +1,15 @@
 import { describe, it, expect, vi } from "vitest";
 import { screen, fireEvent } from "@testing-library/react";
-import { showAlert } from "../show";
+import { showDialog } from "../show";
 
 // 备注：等待一轮宏任务，确保弹窗关闭后的 React 卸载已提交
 function flush() {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-describe("showAlert", () => {
+describe("showDialog", () => {
   it("点击动作按钮后 resolve 对应的 action 与 reason", async () => {
-    const pending = showAlert({
+    const pending = showDialog({
       title: "删除文件",
       message: "确定要删除吗？",
       actions: [{ label: "取消" }, { label: "删除", role: "destructive" }],
@@ -22,7 +22,7 @@ describe("showAlert", () => {
 
   it("canDismiss 为 false 时 Escape 无法关闭弹窗", async () => {
     let allow = false;
-    const pending = showAlert({
+    const pending = showDialog({
       title: "必须选择",
       message: "请选择一个操作",
       actions: [{ label: "我知道了" }],
@@ -42,7 +42,7 @@ describe("showAlert", () => {
   });
 
   it("未限制 canDismiss 时 Escape 关闭弹窗并 resolve 空 action", async () => {
-    const pending = showAlert({
+    const pending = showDialog({
       title: "可关闭弹窗",
       message: "按 Escape 关闭",
       actions: [{ label: "好" }],
@@ -57,12 +57,12 @@ describe("showAlert", () => {
   });
 
   it("两个弹窗堆叠时 Escape 只关闭最上层", async () => {
-    const first = showAlert({
+    const first = showDialog({
       title: "弹窗一",
       message: "第一层",
       actions: [{ label: "确定" }],
     });
-    const second = showAlert({
+    const second = showDialog({
       title: "弹窗二",
       message: "第二层",
       actions: [{ label: "确定" }],

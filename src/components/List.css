@@ -1,4 +1,4 @@
-/* List / ListSection / ListRow — iOS 27 Sketch Lists 页读数：
+/* List / ListGroup / ListItem — iOS 27 Sketch Lists 页读数：
    Grouped 母版 402 宽、margin 16、内容 370、section 间距 20、
    卡片 r26（corners:26）Backgrounds Grouped Secondary；
    Row 高 52 / Large 68、pad 0/16、gap 16、Title Regular 17/22
@@ -34,8 +34,8 @@
 
 /* Section */
 
-.ad-list-section__header,
-.ad-list-section__footer {
+.ad-list-group__header,
+.ad-list-group__footer {
   color: var(--ad-secondary-label);
   /* Sketch Header/Footer symbols: text x=16 within the 370-wide
      section, aligned with row content padding 16. */
@@ -44,31 +44,31 @@
 }
 
 /* Header = kit Nested header: pad 10/16, Semibold 17/22 Secondary. */
-.ad-list-section__header {
+.ad-list-group__header {
   font: 600 17px/22px var(--ad-font);
   letter-spacing: -0.43px;
   padding: 10px 16px;
 }
 
-.ad-list-section__footer {
+.ad-list-group__footer {
   font: 400 13px/16px var(--ad-font);
   letter-spacing: -0.08px;
   padding: 8px 16px 6px;
 }
 
-.ad-list--grouped .ad-list-section,
-.ad-list--insetGrouped .ad-list-section {
+.ad-list--grouped .ad-list-group,
+.ad-list--insetGrouped .ad-list-group {
   margin: 0 var(--ad-list-margin);
 }
 
-.ad-list--grouped .ad-list-section__card,
-.ad-list--insetGrouped .ad-list-section__card {
+.ad-list--grouped .ad-list-group__card,
+.ad-list--insetGrouped .ad-list-group__card {
   background: var(--ad-secondary-grouped-background);
   border-radius: 26px;
   overflow: hidden;
 }
 
-.ad-list--plain .ad-list-section__card {
+.ad-list--plain .ad-list-group__card {
   background: var(--ad-background);
 }
 
@@ -76,7 +76,7 @@
 
 /* Row */
 
-.ad-list-row {
+.ad-list-item {
   position: relative;
   display: flex;
   align-items: center;
@@ -87,16 +87,16 @@
   -webkit-user-select: none;
 }
 
-.ad-list-row--regular {
+.ad-list-item--regular {
   min-height: var(--ad-row-height);
 }
 
-.ad-list-row--tall {
+.ad-list-item--tall {
   min-height: var(--ad-row-height-tall);
 }
 
 /* Separator: 1px Separators/Non-Opaque, content-inset. */
-.ad-list-row::after {
+.ad-list-item::after {
   content: "";
   position: absolute;
   /* Left = content start (row pad 16, or past the icon tile). */
@@ -107,30 +107,30 @@
   background: rgb(0 0 0 / 0.12);
 }
 
-.ad-list-row--has-icon::after {
+.ad-list-item--has-icon::after {
   left: 61px; /* 16 内边距 + 29 图标 + 16 gap */
 }
 
-.ad-list-section__card > .ad-list-row:last-child::after {
+.ad-list-group__card > .ad-list-item:last-child::after {
   display: none;
 }
 
-.ad-list-row--interactive {
+.ad-list-item--interactive {
   cursor: pointer;
   outline: none;
 }
 
-.ad-list-row--interactive:active {
+.ad-list-item--interactive:active {
   background: var(--ad-gray5);
 }
 
-.ad-list-row--disabled {
+.ad-list-item--disabled {
   color: var(--ad-tertiary-label);
   pointer-events: none;
 }
 
 /* Icon square retained at 29pt; Sketch 22x22/r11 is a placeholder accessory. */
-.ad-list-row__icon {
+.ad-list-item__icon {
   flex: none;
   width: 29px;
   height: 29px;
@@ -142,13 +142,13 @@
   overflow: hidden;
 }
 
-.ad-list-row__icon svg {
+.ad-list-item__icon svg {
   width: 18px;
   height: 18px;
   display: block;
 }
 
-.ad-list-row__text {
+.ad-list-item__text {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -159,14 +159,14 @@
 
 /* Long titles wrap fully; a detail row must never hide text behind an
    ellipsis (2026-12-27 task-detail screenshot). */
-.ad-list-row__title {
+.ad-list-item__title {
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 
-.ad-list-row__subtitle {
+.ad-list-item__subtitle {
   font: 400 15px/18px var(--ad-font); /* kit Large row Subtitle 15/18 */
   letter-spacing: -0.24px;
   color: var(--ad-secondary-label);
@@ -182,7 +182,7 @@
    blank middle (Liu screenshot 2026-12-27). Konsta/Framework7 list
    items do the same: inner content flexes, the after/value label
    stays natural width before the chevron. */
-.ad-list-row__value {
+.ad-list-item__value {
   flex: 0 1 auto;
   max-width: 62%;
   min-width: 0;
@@ -195,43 +195,43 @@
   text-wrap: balance;
 }
 
-.ad-list-row__trailing {
+.ad-list-item__trailing {
   flex: none;
   display: flex;
   align-items: center;
 }
 
-.ad-list-row__accessory {
+.ad-list-item__accessory {
   flex: none;
   display: flex;
   align-items: center;
   color: var(--ad-tertiary-label);
 }
 
-.ad-list-row__accessory-icon {
+.ad-list-item__accessory-icon {
   display: block;
 }
 
-.ad-list-row__accessory-icon--check {
+.ad-list-item__accessory-icon--check {
   color: var(--ad-label); /* kit Checkmark Semibold 17 Primary */
 }
 
-.ad-list-row__accessory-icon--detail {
+.ad-list-item__accessory-icon--detail {
   color: var(--ad-tint);
 }
 
 /* Destructive + button variants */
 
-.ad-list-row--destructive .ad-list-row__title,
-.ad-list-row--destructive .ad-list-row__button-title {
+.ad-list-item--destructive .ad-list-item__title,
+.ad-list-item--destructive .ad-list-item__button-title {
   color: var(--ad-red);
 }
 
-.ad-list-row--button {
+.ad-list-item--button {
   justify-content: center;
 }
 
-.ad-list-row__button-title {
+.ad-list-item__button-title {
   font: var(--ad-text-body);
   letter-spacing: -0.43px;
   color: var(--ad-tint);
@@ -240,9 +240,9 @@
   overflow-wrap: anywhere;
 }
 
-.ad-list-row--disabled .ad-list-row__subtitle,
-.ad-list-row--disabled .ad-list-row__value,
-.ad-list-row--disabled .ad-list-row__button-title {
+.ad-list-item--disabled .ad-list-item__subtitle,
+.ad-list-item--disabled .ad-list-item__value,
+.ad-list-item--disabled .ad-list-item__button-title {
   color: var(--ad-tertiary-label);
 }
 
@@ -254,9 +254,9 @@
   .ad-list { max-width: var(--ad-readable-width); margin-inline: auto; }
 }
 
-[data-ad-appearance="dark"] .ad-list-row::after { background: rgb(255 255 255 / 0.12); }
+[data-ad-appearance="dark"] .ad-list-item::after { background: rgb(255 255 255 / 0.12); }
 @media (prefers-color-scheme: dark) {
-  [data-ad-appearance="auto"] .ad-list-row::after { background: rgb(255 255 255 / 0.12); }
+  [data-ad-appearance="auto"] .ad-list-item::after { background: rgb(255 255 255 / 0.12); }
 }
 
 /* ===== macOS 27 kit audit (Forms page; kit has no List page) =====
@@ -264,23 +264,23 @@
    12/0, heights 40 text / 56 subtitle; separator 1px black5%;
    Title Medium 13/16 black85, Subtitle Medium 11/14 black50,
    value Medium 13 black50; icon 24, gap 8. Header/footer have no
-   Forms source: styled as Sidebar Section Heading (Bold 11/14). */
+   Forms source: styled as Panel Section Heading (Bold 11/14). */
 .ad-list { gap: 14px; padding: 0; background: transparent; }
 .ad-list--grouped, .ad-list--insetGrouped, .ad-list--plain { background: transparent; }
-.ad-list--grouped .ad-list-section, .ad-list--insetGrouped .ad-list-section { margin: 0; }
-.ad-list-section__card, .ad-list--grouped .ad-list-section__card, .ad-list--insetGrouped .ad-list-section__card { border-radius: 12px; background: var(--ad-mac-form-fill); padding: 0 10px; margin: 0; }
-.ad-list--plain .ad-list-section__card { background: transparent; border-radius: 0; }
-.ad-list-row { min-height: 40px; padding: 12px 0; gap: 8px; }
-.ad-list-row--regular { min-height: 40px; }
-.ad-list-row--tall { min-height: 56px; }
-.ad-list-row::after { left: 0; right: 0; height: 1px; background: var(--ad-mac-form-separator); }
-.ad-list-row--has-icon::after { left: 32px; }
-.ad-list-row__title { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ad-label); }
-.ad-list-row__subtitle { font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ad-secondary-label); }
-.ad-list-row__value { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ad-secondary-label); }
-.ad-list-row__icon { width: 24px; height: 24px; border-radius: 6px; }
-.ad-list-row__accessory { color: var(--ad-secondary-label); }
-.ad-list-section__header { min-height: 18px; padding: 2px 10px; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0; color: var(--ad-mac-vibrant-label-tertiary); }
-.ad-list-section__footer { padding: 2px 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ad-secondary-label); }
-.ad-list-row--button .ad-list-row__button-title { font-size: 13px; line-height: 16px; font-weight: 500; }
-.ad-list-row--interactive:active { background: var(--ad-mac-bordered-fill); }
+.ad-list--grouped .ad-list-group, .ad-list--insetGrouped .ad-list-group { margin: 0; }
+.ad-list-group__card, .ad-list--grouped .ad-list-group__card, .ad-list--insetGrouped .ad-list-group__card { border-radius: 12px; background: var(--ad-mac-form-fill); padding: 0 10px; margin: 0; }
+.ad-list--plain .ad-list-group__card { background: transparent; border-radius: 0; }
+.ad-list-item { min-height: 40px; padding: 12px 0; gap: 8px; }
+.ad-list-item--regular { min-height: 40px; }
+.ad-list-item--tall { min-height: 56px; }
+.ad-list-item::after { left: 0; right: 0; height: 1px; background: var(--ad-mac-form-separator); }
+.ad-list-item--has-icon::after { left: 32px; }
+.ad-list-item__title { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ad-label); }
+.ad-list-item__subtitle { font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ad-secondary-label); }
+.ad-list-item__value { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ad-secondary-label); }
+.ad-list-item__icon { width: 24px; height: 24px; border-radius: 6px; }
+.ad-list-item__accessory { color: var(--ad-secondary-label); }
+.ad-list-group__header { min-height: 18px; padding: 2px 10px; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0; color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-list-group__footer { padding: 2px 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ad-secondary-label); }
+.ad-list-item--button .ad-list-item__button-title { font-size: 13px; line-height: 16px; font-weight: 500; }
+.ad-list-item--interactive:active { background: var(--ad-mac-bordered-fill); }

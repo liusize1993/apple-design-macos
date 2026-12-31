@@ -8,6 +8,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "dumi": "^2.4.59",
+    "dumi-theme-mobile": "^2.3.5",
     "esbuild": "^0.28.2",
     "jsdom": "^31.3.0",
     "react": "^19.0.0",
@@ -22,9 +23,9 @@
       "types": "./dist-lib/types/index.d.ts"
     },
     "./style.css": "./dist-lib/style.css",
-    "./alert": {
-      "types": "./dist-lib/types/components/Alert.d.ts",
-      "import": "./dist-lib/alert.js"
+    "./dialog": {
+      "types": "./dist-lib/types/components/Dialog.d.ts",
+      "import": "./dist-lib/dialog.js"
     },
     "./badge": {
       "types": "./dist-lib/types/components/Badge.d.ts",
@@ -82,33 +83,33 @@
       "types": "./dist-lib/types/components/Popover.d.ts",
       "import": "./dist-lib/popover.js"
     },
-    "./progress-indicator": {
-      "types": "./dist-lib/types/components/ProgressIndicator.d.ts",
-      "import": "./dist-lib/progress-indicator.js"
+    "./progressbar": {
+      "types": "./dist-lib/types/components/Progressbar.d.ts",
+      "import": "./dist-lib/progressbar.js"
     },
     "./radio": {
       "types": "./dist-lib/types/components/Radio.d.ts",
       "import": "./dist-lib/radio.js"
     },
-    "./search-field": {
-      "types": "./dist-lib/types/components/SearchField.d.ts",
-      "import": "./dist-lib/search-field.js"
+    "./searchbar": {
+      "types": "./dist-lib/types/components/Searchbar.d.ts",
+      "import": "./dist-lib/searchbar.js"
     },
-    "./segmented-control": {
-      "types": "./dist-lib/types/components/SegmentedControl.d.ts",
-      "import": "./dist-lib/segmented-control.js"
+    "./segmented": {
+      "types": "./dist-lib/types/components/Segmented.d.ts",
+      "import": "./dist-lib/segmented.js"
     },
     "./sheet": {
       "types": "./dist-lib/types/components/Sheet.d.ts",
       "import": "./dist-lib/sheet.js"
     },
-    "./sidebar": {
-      "types": "./dist-lib/types/components/Sidebar.d.ts",
-      "import": "./dist-lib/sidebar.js"
+    "./panel": {
+      "types": "./dist-lib/types/components/Panel.d.ts",
+      "import": "./dist-lib/panel.js"
     },
-    "./slider": {
-      "types": "./dist-lib/types/components/Slider.d.ts",
-      "import": "./dist-lib/slider.js"
+    "./range": {
+      "types": "./dist-lib/types/components/Range.d.ts",
+      "import": "./dist-lib/range.js"
     },
     "./stepper": {
       "types": "./dist-lib/types/components/Stepper.d.ts",
@@ -118,9 +119,9 @@
       "types": "./dist-lib/types/components/Table.d.ts",
       "import": "./dist-lib/table.js"
     },
-    "./text-field": {
-      "types": "./dist-lib/types/components/TextField.d.ts",
-      "import": "./dist-lib/text-field.js"
+    "./input": {
+      "types": "./dist-lib/types/components/Input.d.ts",
+      "import": "./dist-lib/input.js"
     },
     "./toast": {
       "types": "./dist-lib/types/components/Toast.d.ts",

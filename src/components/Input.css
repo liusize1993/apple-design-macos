@@ -1,0 +1,126 @@
+/* Input — iOS 27 Sketch Text Fields 页读数：母版 288×52、
+   pad 0/16、Stack 256×52 底边框 1px Separators/Vibrant
+   （Light #e6e6e6 / Dark #1a1a1a）、文本 SFPro-Medium 17
+   （框高 20、y=16）、Placeholder Labels/Tertiary@0.3、
+   Clear 字形 29×36 Regular 24 Tertiary、Cursor 2×22 r2 #007aff。
+   Examples 中字段以 370 宽行排布于 margin 16 的分组卡内。
+   filled 变体非 kit 母版，保留既有 API。 */
+
+.ad-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--ad-row-height);
+  padding: 0 16px;
+  border-radius: 0;
+  color: var(--ad-label);
+}
+
+.ad-input--filled {
+  background: var(--ad-tertiary-fill);
+  border-radius: 12px;
+}
+/* Kit Text Fields/Light: transparent, square, 1px #e6e6e6 bottom
+   border on the 256-wide stack inset 16 each side. */
+.ad-input--plain {
+  box-shadow: inset 0 -1px 0 #e6e6e6;
+}
+
+.ad-input--plain {
+  background: transparent;
+}
+
+.ad-input--disabled {
+  color: var(--ad-tertiary-label);
+}
+
+.ad-input__label {
+  flex: none;
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  white-space: nowrap;
+}
+
+.ad-input__leading-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--ad-secondary-label);
+}
+
+.ad-input__leading-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.ad-input__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: 500 17px/20px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: inherit;
+  caret-color: #007aff; /* kit Cursor 2×22 #007aff */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ad-input__input::placeholder {
+  color: var(--ad-placeholder);
+  opacity: 1;
+}
+
+.ad-input__input:disabled {
+  color: var(--ad-tertiary-label);
+  -webkit-text-fill-color: var(--ad-tertiary-label);
+}
+
+/* Clear: kit xmark.circle.fill 字形，Tertiary 色、无底圆。 */
+.ad-input__clear {
+  flex: none;
+  width: 29px;
+  height: 36px;
+  margin: 0 -5px 0 0;
+  padding: 0;
+  border: none;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--ad-tertiary-label);
+  cursor: pointer;
+  outline: none;
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Global 高24 字号13 圆角6、Fields Inset 左右8。 */
+.ad-input { height: var(--ad-mac-height); border-radius: var(--ad-mac-textfield-radius); padding: 0 var(--ad-mac-field-inset); gap: 6px; }
+.ad-input__label, .ad-input__input { font-size: var(--ad-mac-font-size); line-height: 18px; }
+.ad-input__leading-icon svg { width: 14px; height: 14px; }
+.ad-input__clear { width: 14px; height: 14px; }
+
+
+
+[data-ad-appearance="dark"] .ad-input--plain { box-shadow: inset 0 -1px 0 #1a1a1a; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-input--plain { box-shadow: inset 0 -1px 0 #1a1a1a; }
+}
+
+/* ===== macOS 27 kit audit (Text Fields, 3 Rg) =====
+   120x24 master, padding 0/6, radius 6, fill white (dark #1e1e1e),
+   border 1px black5% (dark white4%), text Medium 13 black85;
+   focus ring tint at 0.5 (outer 3.5 + inner 1); disabled fill
+   white50%, border black4%, text black25%. Both API styles map to
+   the single kit field style. */
+.ad-input { height: 24px; min-height: 24px; padding: 0 6px; gap: 6px; border-radius: 6px; background: var(--ad-mac-field-bg); border: 1px solid var(--ad-mac-field-border); box-shadow: none; }
+.ad-input--filled, .ad-input--plain { background: var(--ad-mac-field-bg); border: 1px solid var(--ad-mac-field-border); border-radius: 6px; box-shadow: none; }
+.ad-input:focus-within { box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--ad-tint) 50%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ad-tint) 50%, transparent); }
+.ad-input__input, .ad-input__label { font-size: 13px; line-height: 15px; font-weight: 500; color: var(--ad-label); }
+.ad-input__input { caret-color: var(--ad-tint); }
+.ad-input--disabled { background: color-mix(in srgb, var(--ad-mac-field-bg) 50%, transparent); border-color: rgb(0 0 0 / 0.04); }
+.ad-input__input:disabled { color: rgb(0 0 0 / 0.25); }

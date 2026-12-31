@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, Sidebar, SidebarItem, SidebarSection, Table, Toolbar, Window } from "../src";
+import { Button, Panel, PanelItem, PanelSection, Table, Toolbar, Window } from "../src";
 import "./demo.css";
 
 /** macOS 库最小演示：窗口 + 侧边栏 + 表格。文字全部取自
@@ -12,11 +12,11 @@ function Demo() {
       <Window title="Window Title">
         <Toolbar items={[{ label: "Label" }]} />
         <div className="ad-mac-split">
-          <Sidebar>
-            <SidebarSection title="Section Heading">
-              <SidebarItem title="Title" selected />
-            </SidebarSection>
-          </Sidebar>
+          <Panel>
+            <PanelSection title="Section Heading">
+              <PanelItem title="Title" selected />
+            </PanelSection>
+          </Panel>
           <Table columns={[{ id: "name", label: "Tables", render: (row) => row.name }]} rows={[{ name: "Label" }]} rowKey={(row) => row.name} />
         </div>
         <Button>Label</Button>

@@ -5,7 +5,7 @@
     "extra": "raw=2758 gzip=1291"
   },
   {
-    "name": "main entry Button-only excludes Sheet/Alert",
+    "name": "main entry Button-only excludes Sheet/Dialog",
     "pass": true,
     "extra": ""
   },
@@ -20,7 +20,7 @@
     "extra": "raw=2709 gzip=1254"
   },
   {
-    "name": "button entry excludes Sheet/Alert",
+    "name": "button entry excludes Sheet/Dialog",
     "pass": true,
     "extra": ""
   }

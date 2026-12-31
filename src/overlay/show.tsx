@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Alert, type AlertProps, type AlertAction } from "../components/Alert";
+import { Dialog, type DialogProps, type DialogAction } from "../components/Dialog";
 import { Sheet, type SheetProps } from "../components/Sheet";
 import { Menu, type MenuProps, type MenuItem, type MenuAnchorRect } from "../components/Menu";
 import { Popover, type PopoverProps, type PopoverAnchorRect } from "../components/Popover";
@@ -31,9 +31,9 @@ export interface OverlayDismissOptions<T = unknown> {
   onDidDismiss?: (result: T) => void;
 }
 
-// Alert 配置。
-export type ShowAlertOptions = Omit<
-  AlertProps,
+// Dialog 配置。
+export type ShowDialogOptions = Omit<
+  DialogProps,
   "open" | "onClose" | "container"
 > &
   OverlayDismissOptions & {
@@ -108,14 +108,14 @@ function createCloseablePromise<T>(
   return promise;
 }
 
-// 显示 Alert。
-export function showAlert(
-  options: ShowAlertOptions,
-): CloseablePromise<OverlayResult<AlertAction>> {
-  let chosen: AlertAction | null = null;
+// 显示 Dialog。
+export function showDialog(
+  options: ShowDialogOptions,
+): CloseablePromise<OverlayResult<DialogAction>> {
+  let chosen: DialogAction | null = null;
 
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
-  const handle = mountOverlay<OverlayResult<AlertAction>>(
+  const handle = mountOverlay<OverlayResult<DialogAction>>(
     (close, container) => {
       const actions = rest.actions.map((action) => ({
         ...action,
@@ -126,7 +126,7 @@ export function showAlert(
       }));
 
       return (
-        <Alert
+        <Dialog
           {...rest}
           open
           actions={actions}

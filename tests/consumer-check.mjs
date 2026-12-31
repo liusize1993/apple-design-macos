@@ -33,8 +33,8 @@ const check = (name, cond, extra = "") => {
 const main = bundle("main-button",
   `import { Button } from ${JSON.stringify(path.join(root, "dist-lib/apple-design-macos.js"))};\nconsole.log(Button);\n`);
 check("main entry Button-only bundle small", main.gzip < 15 * 1024, `raw=${main.raw} gzip=${main.gzip}`);
-check("main entry Button-only excludes Sheet/Alert",
-  !main.code.includes("ad-sheet") && !main.code.includes("ad-alert"));
+check("main entry Button-only excludes Sheet/Dialog",
+  !main.code.includes("ad-sheet") && !main.code.includes("ad-dialog"));
 
 // 备注: 2. 组件入口 ./button
 const buttonEntry = path.join(root, "dist-lib/button.js");
@@ -43,7 +43,7 @@ if (existsSync(buttonEntry)) {
   const sub = bundle("sub-button",
     `import { Button } from ${JSON.stringify(buttonEntry)};\nconsole.log(Button);\n`);
   check("button entry bundle small", sub.gzip < 15 * 1024, `raw=${sub.raw} gzip=${sub.gzip}`);
-  check("button entry excludes Sheet/Alert", !sub.code.includes("ad-sheet") && !sub.code.includes("ad-alert"));
+  check("button entry excludes Sheet/Dialog", !sub.code.includes("ad-sheet") && !sub.code.includes("ad-dialog"));
 }
 writeFileSync(path.join(here, "consumer-results.json"), JSON.stringify(results, null, 2));
 const failed = results.filter((r) => !r.pass);

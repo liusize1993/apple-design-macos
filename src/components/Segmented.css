@@ -1,0 +1,185 @@
+/* Segmented — iOS 27 Sketch Segmented Controls 页读数：
+   母版宽 370（402 框 margin 16）、Small 高 32 / Large 高 48，
+   pad 2、段间距 4、corners inf、底 Fills/Tertiary；
+   段母版 80×28、Label pad 5/4、SFPro-Medium 13.333/18 kern -0.4
+   Labels/Primary，选中 Semibold、白底（Dark 白@0.27）、
+   阴影 0 2 20 黑@0.06、胶囊；段间无分隔线；
+   Touch 段为玻璃 knob（100×42，相对段偏移 -10,-7）；
+   Disabled 与 Enabled 完全相同（无透明度）。 */
+.ad-segmented {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  max-width: 100%;
+  height: 32px;
+  padding: 2px;
+  gap: 4px;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-tertiary-fill);
+  font-family: var(--ad-font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ad-segmented__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  border-radius: var(--ad-radius-capsule);
+  background: #ffffff;
+  box-shadow: 0 2px 20px rgb(0 0 0 / 0.06);
+  transition:
+    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* 深色下选中滑块为灰（iOS 深色 segmented 选中段），不是纯黑底色 */
+[data-ad-appearance="dark"] .ad-segmented__thumb {
+  background: rgb(255 255 255 / 0.27);
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-segmented__thumb {
+    background: rgb(255 255 255 / 0.27);
+  }
+}
+
+.ad-segmented__segment {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 5px 4px; /* 段母版 Label pad 5/4 */
+  border: none;
+  border-radius: var(--ad-radius-capsule);
+  background: transparent;
+  font-family: var(--ad-font);
+  font-size: 13.333px; /* Label SFPro-Medium 13.333/18 kern -0.4 */
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  color: var(--ad-label);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* 段间无分隔线（kit 段母版只有 Label）。 */
+
+/* 每段触控区上下撑到 44（轨高 32，上下各扩 6） */
+.ad-segmented__segment::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  bottom: -8px;
+}
+
+.ad-segmented__segment--selected {
+  font-weight: 600;
+  color: var(--ad-label);
+}
+
+.ad-segmented__segment:active:not(:disabled) {
+  background: rgb(255 255 255 / 0.18);
+  -webkit-backdrop-filter: blur(6px) saturate(200%);
+  backdrop-filter: blur(6px) saturate(200%);
+  box-shadow:
+    inset 0 0 0 1px #d9d9d9,
+    inset 0 0 0 2px rgb(255 255 255 / 0.45);
+}
+
+.ad-segmented__segment:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: -2px;
+}
+
+.ad-segmented--large {
+  height: 48px;
+}
+
+.ad-segmented--disabled {
+  pointer-events: none;
+}
+
+.ad-segmented__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 0;
+}
+.ad-segmented__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* 窄容器：文字可压缩省略，图标先让位 */
+.ad-segmented__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (max-width: 360px) {
+  .ad-segmented__segment {
+    padding: 5px 4px;
+  }
+  .ad-segmented__icon {
+    display: none;
+  }
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Sketch Regular 24 high; Large 28 with 18 divider; XL 36 with 20 divider. */
+.ad-segmented:not(.ad-segmented--large) { height: var(--ad-mac-height); border-radius: var(--ad-mac-radius); }
+.ad-segmented:not(.ad-segmented--large) .ad-segmented__thumb { border-radius: 4px; }
+.ad-segmented__segment { padding: 0 var(--ad-mac-segmented-margins); font-size: var(--ad-mac-font-size); }
+.ad-segmented__segment::after { top: 0; bottom: 0; }
+
+
+
+/* macOS 逐页读数：Segmented 267×24 圆角6 gap-1 填充 Quinary 黑2%（桌面档）。 */
+.ad-segmented:not(.ad-segmented--large) { background: var(--ad-mac-segmented-fill); }
+.ad-segmented:not(.ad-segmented--large) .ad-segmented__segment + .ad-segmented__segment { margin-left: -1px; }
+
+
+
+.ad-segmented--large { height: var(--ad-mac-segmented-height-large); border-radius: var(--ad-radius-capsule); background: var(--ad-mac-segmented-fill); }
+
+/* ===== macOS 27 kit audit (Segmented Controls, 3 Rg / 4 Lg) =====
+   Track black8%, no padding/gap, segments flush full height.
+   Selected = solid tint, white Medium 13; off label vibrant primary
+   Medium 13/16; separator 1x14 (Lg 1x18) #e6e6e6 centered on the
+   boundary; segment side margin 10 (Lg 12). */
+.ad-segmented { padding: 0; gap: 0; background: var(--ad-mac-bordered-fill); }
+.ad-segmented:not(.ad-segmented--large) { height: 24px; border-radius: 6px; background: var(--ad-mac-bordered-fill); }
+.ad-segmented--large { height: 28px; border-radius: var(--ad-radius-capsule); background: var(--ad-mac-bordered-fill); }
+.ad-segmented__thumb { top: 0; bottom: 0; left: 0; border-radius: 6px; background: var(--ad-tint); box-shadow: none; }
+.ad-segmented--large .ad-segmented__thumb { border-radius: var(--ad-radius-capsule); }
+[data-ad-appearance="dark"] .ad-segmented__thumb { background: var(--ad-tint); }
+@media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-segmented__thumb { background: var(--ad-tint); } }
+.ad-segmented__segment { padding: 0 10px; font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0; color: var(--ad-mac-vibrant-label-primary); border-radius: 6px; }
+.ad-segmented--large .ad-segmented__segment { padding: 0 12px; border-radius: var(--ad-radius-capsule); }
+.ad-segmented:not(.ad-segmented--large) .ad-segmented__segment + .ad-segmented__segment { margin-left: 0; }
+.ad-segmented__segment + .ad-segmented__segment::before {
+  content: ""; position: absolute; left: -0.5px; top: 50%; width: 1px; height: 14px;
+  transform: translateY(-50%); border-radius: 1px; background: #e6e6e6; z-index: -1;
+}
+.ad-segmented--large .ad-segmented__segment + .ad-segmented__segment::before { height: 18px; }
+[data-ad-appearance="dark"] .ad-segmented__segment + .ad-segmented__segment::before { background: #262626; }
+@media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-segmented__segment + .ad-segmented__segment::before { background: #262626; } }
+.ad-segmented__segment--selected { font-weight: 500; color: #ffffff; }
+.ad-segmented__segment:active:not(:disabled) { background: var(--ad-mac-bordered-clicked); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.ad-segmented__segment--selected:active:not(:disabled) { background: transparent; }
+.ad-segmented--disabled .ad-segmented__segment:not(.ad-segmented__segment--selected) { color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-segmented--disabled .ad-segmented__thumb { opacity: 0.45; }
+.ad-segmented--disabled .ad-segmented__segment--selected { color: rgb(255 255 255 / 0.5); }
+
+.ad-segmented__segment--selected + .ad-segmented__segment::before { display: none; }

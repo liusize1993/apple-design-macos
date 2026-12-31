@@ -62,8 +62,8 @@
   /* Miscellaneous (Figma Colors / Miscellaneous, Light) */
   --ad-buttons-tinted: #0088ff26;
   --ad-toggle-knob: #ffffff;
-  --ad-sidebar-selection: #00000014;
-  --ad-sidebar-icon: #0088ff;
+  --ad-panel-selection: #00000014;
+  --ad-panel-icon: #0088ff;
 
   /* Tint: system blue is the default accent */
   --ad-tint: var(--ad-blue);
@@ -182,7 +182,7 @@
      symbol is 370 wide. Distinct from Layout Margin 20. */
   --ad-list-margin: 16px;
   --ad-readable-width: 672px;
-  --ad-sidebar-width: 320px;
+  --ad-panel-width: 320px;
   --ad-tabbar-height: 62px;
   --ad-toolbar-height: 54px;
   --ad-navbar-height: 54px;
@@ -190,7 +190,7 @@
   --ad-home-indicator-height: 34px;
   --ad-keyboard-height: 336px;
   --ad-sheet-radius: 38px;
-  --ad-alert-width: 300px; /* Sketch/Figma Alert 本体均为 300 宽；Figma Dimensions 变量 270 为旧规格，见读数冲突记录 */
+  --ad-dialog-width: 300px; /* Sketch/Figma Dialog 本体均为 300 宽；Figma Dimensions 变量 270 为旧规格，见读数冲突记录 */
   --ad-menu-width: 250px;
   --ad-popover-width: 320px;
   --ad-touch-target: 44px;
@@ -222,10 +222,10 @@
   --ad-mac-popup-inset-left: 12px;
   --ad-mac-segmented-margins: 10px;
   --ad-mac-segmented-divider-height: 14px;
-  --ad-mac-slider-knob-width: 20px;
-  --ad-mac-slider-knob-height: 16px;
-  --ad-mac-slider-knob-pressed-width: 25px;
-  --ad-mac-slider-knob-pressed-height: 20px;
+  --ad-mac-range-knob-width: 20px;
+  --ad-mac-range-knob-height: 16px;
+  --ad-mac-range-knob-pressed-width: 25px;
+  --ad-mac-range-knob-pressed-height: 20px;
   --ad-mac-stepper-width: 20px;
   --ad-mac-stepper-radius: 6px;
   --ad-mac-stepper-font-size: 13px;
@@ -250,20 +250,20 @@
   --ad-mac-button-padding-xl: 10px 16px;
   --ad-mac-button-radius-small: 5px;
   --ad-mac-button-font-size-small: 11px;
-  --ad-mac-sidebar-width: 256px; /* Sketch Medium example container */
-  --ad-mac-sidebar-row-width: 228px; /* 256 - 14 left/right padding */
-  --ad-mac-sidebar-item-height-large: 40px;
+  --ad-mac-panel-width: 256px; /* Sketch Medium example container */
+  --ad-mac-panel-row-width: 228px; /* 256 - 14 left/right padding */
+  --ad-mac-panel-item-height-large: 40px;
   --ad-mac-segmented-height-large: 28px;
   --ad-mac-segmented-height-xl: 36px;
   --ad-mac-segmented-divider-height-large: 18px;
   --ad-mac-segmented-divider-height-xl: 20px;
-  --ad-mac-slider-track-height: 6px;
-  --ad-mac-slider-track-fill: #0000001a;
+  --ad-mac-range-track-height: 6px;
+  --ad-mac-range-track-fill: #0000001a;
   --ad-mac-stepper-height: 24px;
   --ad-mac-dialog-button-height: 24px; /* Save Dialog push buttons */
   --ad-mac-dialog-button-gap: 8px;
-  --ad-mac-alert-button-height: 28px;
-  --ad-mac-alert-button-gap: 8px; /* side-by-side; stacked gap is 6 */
+  --ad-mac-dialog-button-height: 28px;
+  --ad-mac-dialog-button-gap: 8px; /* side-by-side; stacked gap is 6 */
   --ad-mac-control-off-fill: #0000001a;
   --ad-mac-checkbox-dash-width: 6.5px;
   --ad-mac-checkbox-dash-height: 2px;
@@ -286,12 +286,12 @@
   --ad-mac-titlebar-height: 33px;
   --ad-mac-titlebar-inset-x: 9px;
   --ad-mac-titlebar-gap: 16px;
-  --ad-mac-sidebar-width-small: 240px;
-  --ad-mac-sidebar-item-height-small: 24px;
-  --ad-mac-sidebar-item-height: 32px; /* Medium Item */
-  --ad-mac-sidebar-item-radius: 8px;
-  --ad-mac-sidebar-bg-active: rgb(0 0 0 / 0.055);
-  --ad-mac-sidebar-bg-inactive: transparent;
+  --ad-mac-panel-width-small: 240px;
+  --ad-mac-panel-item-height-small: 24px;
+  --ad-mac-panel-item-height: 32px; /* Medium Item */
+  --ad-mac-panel-item-radius: 8px;
+  --ad-mac-panel-bg-active: rgb(0 0 0 / 0.055);
+  --ad-mac-panel-bg-inactive: transparent;
   --ad-mac-notification-width: 344px;
   --ad-mac-notification-height: 78px;
   --ad-mac-sheet-radius: 26px;
@@ -305,7 +305,7 @@
   --ad-mac-form-inset-x: 10px;
   --ad-mac-combo-width: 120px;
   --ad-mac-stepper-inside-width: 84px; /* Stepper Inside 组合件 62×24，非步进器本体宽 */
-  --ad-mac-slider-width: 140px;
+  --ad-mac-range-width: 140px;
   --ad-mac-tooltip-padding: 6px 6px 3px 2px; /* 顺序照读数 6/6/3/2，待核 */
   --ad-mac-scrollbar-width: 12px;
   --ad-mac-scrollbar-thumb: rgb(0 0 0 / 0.5);
@@ -332,8 +332,8 @@
   --ad-mac-popover-radius: 20px; /* 阴影同 Menu bottom */
   --ad-mac-toolbar-height: 52px;
   --ad-mac-toolbar-padding: 8px 8px 8px 18px;
-  --ad-mac-sidebar-icon-width: 24px;
-  --ad-mac-sidebar-icon-height: 16px;
+  --ad-mac-panel-icon-width: 24px;
+  --ad-mac-panel-icon-height: 16px;
   --ad-mac-table-header-height: 28px;
   --ad-mac-textfield-radius: 6px;
   --ad-mac-searchfield-radius: 100px; /* 胶囊 */
@@ -425,10 +425,10 @@
 
   --ad-buttons-tinted: #0091ff33;
   --ad-toggle-knob: #ffffff;
-    --ad-sidebar-selection: #ffffff1a;
-  --ad-sidebar-icon: #0091ff;
-  --ad-mac-sidebar-bg-active: rgb(255 255 255 / 0.055);
-  --ad-mac-sidebar-bg-inactive: transparent;
+    --ad-panel-selection: #ffffff1a;
+  --ad-panel-icon: #0091ff;
+  --ad-mac-panel-bg-active: rgb(255 255 255 / 0.055);
+  --ad-mac-panel-bg-inactive: transparent;
   --ad-mac-table-selected: #0158d2;
   --ad-mac-brown: #b78a66;
   --ad-mac-gray: #98989d;
@@ -523,10 +523,10 @@
     --ad-tertiary-grouped-background: #2c2c2e;
     --ad-buttons-tinted: #0091ff33;
   --ad-toggle-knob: #ffffff;
-    --ad-sidebar-selection: #ffffff1a;
-  --ad-sidebar-icon: #0091ff;
-  --ad-mac-sidebar-bg-active: rgb(255 255 255 / 0.055);
-  --ad-mac-sidebar-bg-inactive: transparent;
+    --ad-panel-selection: #ffffff1a;
+  --ad-panel-icon: #0091ff;
+  --ad-mac-panel-bg-active: rgb(255 255 255 / 0.055);
+  --ad-mac-panel-bg-inactive: transparent;
   --ad-mac-table-selected: #0158d2;
   --ad-mac-brown: #b78a66;
   --ad-mac-gray: #98989d;

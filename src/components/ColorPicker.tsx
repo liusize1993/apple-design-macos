@@ -16,7 +16,7 @@ export interface ColorPickerProps {
   /** 不透明度变化回调，参数为 0–100。 */
   onOpacityChange?: (opacity: number) => void;
   /** 初始页签，默认 grid（kit 示例）。 */
-  variant?: "grid" | "spectrum" | "sliders";
+  variant?: "grid" | "spectrum" | "ranges";
   /** 标题，默认 kit Color Wells 页文字 "Color Picker"。 */
   title?: string;
   /** 右上角关闭按钮回调。 */
@@ -52,7 +52,7 @@ const SWATCH_ROWS: string[][] = [
 const MODES = [
   { id: "grid", label: "Grid" },
   { id: "spectrum", label: "Spectrum" },
-  { id: "sliders", label: "Sliders" },
+  { id: "ranges", label: "Sliders" },
 ] as const;
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -186,8 +186,8 @@ export function ColorPicker({
         />
       )}
 
-      {mode === "sliders" && (
-        <div className="ad-colorpicker__sliders">
+      {mode === "ranges" && (
+        <div className="ad-colorpicker__ranges">
           {(
             [
               ["R", r, (v: number) => commit(rgbToHex(v, g, b))],
@@ -195,7 +195,7 @@ export function ColorPicker({
               ["B", b, (v: number) => commit(rgbToHex(r, g, v))],
             ] as const
           ).map(([label, v, set]) => (
-            <label key={label} className="ad-colorpicker__slider-row">
+            <label key={label} className="ad-colorpicker__range-row">
               <span>{label}</span>
               <input
                 type="range"
@@ -204,7 +204,7 @@ export function ColorPicker({
                 value={v}
                 onChange={(e) => set(Number(e.target.value))}
               />
-              <span className="ad-colorpicker__slider-value">{v}</span>
+              <span className="ad-colorpicker__range-value">{v}</span>
             </label>
           ))}
         </div>

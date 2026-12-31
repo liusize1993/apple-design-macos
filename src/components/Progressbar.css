@@ -1,0 +1,111 @@
+/* Progressbar — iOS 27 Sketch Progress Indicators 页读数：
+   linear 母版 402×44、margin 16、轨道 370×4 胶囊
+   Fills/Primary（Light #787878@0.2 / Dark #787880@0.36），
+   Fill System Blue 胶囊；spinner 8 根辐条，档位
+   Small 14（辐条 2×4）/ Regular 20（2.67×6.67）/ Large 35（5×13），
+   透明度绕圈 1, 0.15, 0.27, 0.39, 0.51, 0.63, 0.75, 0.87，
+   色 Labels/Secondary。 */
+.ad-progress {
+  --ad-progress-tint: var(--ad-tint);
+}
+
+/* linear */
+.ad-progress--linear {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 4px;
+  border-radius: var(--ad-radius-capsule);
+  background: rgb(120 120 120 / 0.2); /* Fills/Light/1 Primary #787878@0.2 */
+  overflow: hidden;
+}
+
+.ad-progress__fill {
+  height: 100%;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-progress-tint);
+  transition: width 0.3s ease;
+}
+
+/* 不定态：40% 宽的条在轨道内来回滑动 */
+.ad-progress--indeterminate .ad-progress__fill {
+  width: 40%;
+  transition: none;
+  animation: ad-progress-slide 1.4s ease-in-out infinite;
+}
+@keyframes ad-progress-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  55% {
+    transform: translateX(160%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+/* circular */
+.ad-progress--circular {
+  display: inline-flex;
+  flex: none;
+  max-width: 100%;
+  color: var(--ad-secondary-label);
+}
+.ad-progress--circular svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.ad-progress__spinner {
+  display: block;
+  animation: ad-progress-spin 1s steps(8) infinite;
+}
+@keyframes ad-progress-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-progress--indeterminate .ad-progress__fill {
+    animation-duration: 2.8s;
+  }
+  .ad-progress__spinner {
+    animation-duration: 2s;
+  }
+}
+
+/* macOS 逐页读数：Progress Medium 高10 圆角100 描边0.5 黑7% 填充蓝（桌面档线性）。 */
+.ad-progress--linear { height: var(--ad-mac-progress-height); border: 0.5px solid var(--ad-mac-progress-border); }
+
+
+
+
+[data-ad-appearance="dark"] .ad-progress--linear { background: rgb(120 120 128 / 0.36); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-progress--linear { background: rgb(120 120 128 / 0.36); }
+}
+
+/* ===== macOS 27 kit audit (Progress Indicators, 3 Rg) =====
+   Linear h10 capsule, track black6%, border 0.5px black7%, fill
+   tint; indeterminate fill 60% wide. Circular 32x32, spokes 4x10
+   with kit alpha ramp. */
+.ad-progress--linear { height: 10px; border-radius: var(--ad-radius-capsule); background: var(--ad-mac-progress-track); border: 0.5px solid rgb(0 0 0 / 0.07); }
+.ad-progress__fill { background: var(--ad-tint); border-radius: var(--ad-radius-capsule); }
+.ad-progress--indeterminate .ad-progress__fill { width: 60%; }
+.ad-progress--circular { width: 32px; height: 32px; color: #000000; }
+[data-ad-appearance="dark"] .ad-progress--circular { color: #ffffff; }
+@media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-progress--circular { color: #ffffff; } }
+
+/* 带文字菊花（与 iOS 同口径；macOS kit 未提取此形态，量值为非 kit 取值） */
+.ad-progress--with-label {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* 非 kit 取值 */
+}
+.ad-progress__label {
+  font: var(--ad-text-body);
+  color: var(--ad-secondary-label);
+}

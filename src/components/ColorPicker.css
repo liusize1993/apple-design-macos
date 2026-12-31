@@ -113,7 +113,7 @@
   touch-action: none;
 }
 
-.ad-colorpicker__sliders {
+.ad-colorpicker__ranges {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -123,19 +123,19 @@
   box-sizing: border-box;
 }
 
-.ad-colorpicker__slider-row {
+.ad-colorpicker__range-row {
   display: flex;
   align-items: center;
   gap: 12px;
   font: 600 13px/18px var(--ad-font);
 }
 
-.ad-colorpicker__slider-row input {
+.ad-colorpicker__range-row input {
   flex: 1;
   accent-color: var(--ad-blue);
 }
 
-.ad-colorpicker__slider-value {
+.ad-colorpicker__range-value {
   width: 32px;
   text-align: right;
   font-weight: 400;

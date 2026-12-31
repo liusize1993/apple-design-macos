@@ -17,7 +17,7 @@ const [iosRoot, macosRoot] = [
 
 // 平台独有导出（有意差异）：iOS 移动形态 / macOS 桌面形态
 const PLATFORM_ONLY = {
-  ios: ["ActionSheet", "NavigationBar", "PageControl", "TabBar", "showActionSheet"],
+  ios: ["Actions", "Navbar", "PageControl", "Tabbar", "showActions"],
   macos: ["ComboBox", "PopUpButton", "Table", "Window"],
 };
 
@@ -25,8 +25,8 @@ const PLATFORM_ONLY = {
 // 理由只剩平台差异（长期）；2026-12-31 待同步项已全部同步到 macOS
 const PROP_EXCEPTIONS = {
   CheckboxProps: { iosOnly: [], macosOnly: ["indeterminate"], 理由: "平台差异：macOS 半选状态，iOS 无此形态" },
-  ListRowProps: { iosOnly: ["swipe"], macosOnly: [], 理由: "平台差异：触摸滑动操作组，桌面不用" },
-  SidebarProps: { iosOnly: [], macosOnly: ["size"], 理由: "平台差异：macOS 桌面行高档 Small 24 / Medium 32" },
+  ListItemProps: { iosOnly: ["swipe"], macosOnly: [], 理由: "平台差异：触摸滑动操作组，桌面不用" },
+  PanelProps: { iosOnly: [], macosOnly: ["size"], 理由: "平台差异：macOS 桌面行高档 Small 24 / Medium 32" },
 };
 
 // prop 上限 12 的既有超限（2026-12-31 同步后无超限，保留空表）
