@@ -68,6 +68,8 @@ export interface MenuProps {
   width?: number;
   /** Extra class on the card. */
   className?: string;
+  /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
+  container?: HTMLElement | null;
 }
 
 interface Placement {
@@ -85,6 +87,7 @@ export function Menu({
   anchorRect,
   width: widthProp,
   className,
+  container,
 }: MenuProps) {
   const baseWidth =
     widthProp ??
@@ -158,7 +161,6 @@ export function Menu({
           <div className="ad-menu-scrim" onClick={close}>
             <div
               className={`ad-menu ad-glass${placement.above ? " ad-menu-above" : ""}${className ? ` ${className}` : ""}`}
-              role="menu"
               style={{ top: placement.top, left: placement.left, width }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -170,7 +172,6 @@ export function Menu({
                   {item.label != null && (
                     <button
                       type="button"
-                      role="menuitem"
                       disabled={item.disabled}
                       className={[
                         "ad-menu-item",
@@ -186,7 +187,7 @@ export function Menu({
                       }}
                     >
                       {hasCheckSlot && (
-                        <span className="ad-menu-check" aria-hidden="true">
+                        <span className="ad-menu-check">
                           {item.checked && (
                             <svg
                               viewBox="0 0 16 16"
@@ -204,7 +205,7 @@ export function Menu({
                         </span>
                       )}
                       {hasIconSlot && (
-                        <span className="ad-menu-icon" aria-hidden="true">
+                        <span className="ad-menu-icon">
                           {item.icon}
                         </span>
                       )}
@@ -216,7 +217,7 @@ export function Menu({
               ))}
             </div>
           </div>,
-          document.body,
+          container ?? document.body,
         )}
     </>
   );

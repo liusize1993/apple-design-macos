@@ -12,12 +12,10 @@ export interface CheckboxProps {
   indeterminate?: boolean;
   /** 状态变化回调。 */
   onChange?: (checked: boolean) => void;
-  /** 右侧文字标签。 */
-  label?: ReactNode;
+  /** 右侧文字标签（children，与 iOS 同口径）。 */
+  children?: ReactNode;
   /** 是否禁用。 */
   disabled?: boolean;
-  /** 无障碍标签，无 label 时用。 */
-  "aria-label"?: string;
   className?: string;
   style?: CSSProperties;
 }
@@ -31,7 +29,7 @@ export function Checkbox({
   defaultChecked = false,
   indeterminate = false,
   onChange,
-  label,
+  children,
   disabled = false,
   className,
   style,
@@ -48,9 +46,6 @@ export function Checkbox({
   return (
     <button
       type="button"
-      role="checkbox"
-      aria-checked={indeterminate ? "mixed" : isOn}
-      aria-label={rest["aria-label"]}
       disabled={disabled}
       onClick={toggle}
       style={style}
@@ -58,7 +53,6 @@ export function Checkbox({
     >
       <span
         className={`ad-checkbox__box${isOn || indeterminate ? " ad-checkbox__box--on" : ""}`}
-        aria-hidden="true"
       >
         {indeterminate ? (
           <svg width="6.5" height="2" viewBox="0 0 6.5 2"><rect width="6.5" height="2" rx="1" fill="currentColor" /></svg>
@@ -68,7 +62,7 @@ export function Checkbox({
           </svg>
         ) : null}
       </span>
-      {label != null && <span className="ad-checkbox__label">{label}</span>}
+      {children != null && <span className="ad-checkbox__label">{children}</span>}
     </button>
   );
 }

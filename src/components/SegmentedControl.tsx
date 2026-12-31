@@ -23,8 +23,6 @@ export interface SegmentedControlProps {
   size?: "large" | "small";
   /** 是否整体禁用。 */
   disabled?: boolean;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -89,12 +87,10 @@ export function SegmentedControl({
 
   return (
     <div
-      role="tablist"
-      aria-label={rest["aria-label"]}
       className={classes}
       style={style}
     >
-      <span className="ad-segmented__thumb" style={thumbStyle} aria-hidden="true" />
+      <span className="ad-segmented__thumb" style={thumbStyle} />
       {options.map((segment, index) => {
         const selected = index === current;
         const segmentClasses = [
@@ -110,8 +106,6 @@ export function SegmentedControl({
               buttonRefs.current[index] = el;
             }}
             type="button"
-            role="tab"
-            aria-selected={selected}
             tabIndex={selected ? 0 : -1}
             disabled={disabled}
             className={segmentClasses}
@@ -119,7 +113,7 @@ export function SegmentedControl({
             onKeyDown={handleKeyDown}
           >
             {segment.icon !== undefined && segment.icon !== null ? (
-              <span className="ad-segmented__icon" aria-hidden="true">
+              <span className="ad-segmented__icon">
                 {segment.icon}
               </span>
             ) : null}

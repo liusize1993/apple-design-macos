@@ -1,0 +1,32 @@
+/* 以下尺寸和排版均为非 kit 取值；红色使用已有系统 token。 */
+
+.ad-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  background: var(--ad-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ad-badge--count {
+  min-width: 16px;
+  height: 16px;
+}
+
+.ad-badge--dot {
+  width: 8px;
+  min-width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+}

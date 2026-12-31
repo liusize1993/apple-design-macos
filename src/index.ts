@@ -5,7 +5,7 @@
  * 样式只引一次：`import "@liusize1993/apple-design-macos/style.css"`。
  */
 import "./base.css";
-import "./macos.css";
+import "./tokens.mac.css";
 
 export { Button } from "./components/Button";
 export type { ButtonProps } from "./components/Button";
@@ -52,8 +52,12 @@ export type { EmptyStateProps } from "./components/EmptyState";
 
 export { Toolbar } from "./components/Toolbar";
 export type { ToolbarProps, ToolbarItem } from "./components/Toolbar";
-export { Sidebar } from "./components/Sidebar";
-export type { SidebarProps, SidebarSection, SidebarItem } from "./components/Sidebar";
+export { Sidebar, SidebarSection, SidebarItem } from "./components/Sidebar";
+export type { SidebarProps, SidebarSectionProps, SidebarItemProps, SidebarTrailing } from "./components/Sidebar";
+export { Badge } from "./components/Badge";
+export type { BadgeProps, BadgeVariant } from "./components/Badge";
+export { Toast } from "./components/Toast";
+export type { ToastProps } from "./components/Toast";
 export { Window } from "./components/Window";
 export type { WindowProps } from "./components/Window";
 
@@ -69,3 +73,26 @@ export type { TableProps, TableColumn } from "./components/Table";
 
 export { useResource, mutateResource, setResourceData, invalidateResource } from "./data";
 export type { ResourceState, UseResourceOptions } from "./data";
+
+// 函数式浮层：默认弹窗用法——在点击处直接调用，无预挂载组件、无根
+// Provider。选择型浮层 resolve { action, reason }。声明式组件仍可用。
+export {
+  showAlert,
+  showSheet,
+  notify,
+  showMenu,
+  showPopover,
+  toast,
+} from "./overlay/show";
+export type {
+  CloseablePromise,
+  ShowAlertOptions,
+  ShowSheetOptions,
+  NotifyOptions,
+  ShowMenuOptions,
+  ShowPopoverOptions,
+  ToastOptions,
+  OverlayResult,
+  OverlayCloseReason,
+} from "./overlay/show";
+export type { OverlayHandle } from "./overlay/mount";

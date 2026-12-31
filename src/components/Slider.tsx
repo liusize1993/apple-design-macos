@@ -23,8 +23,6 @@ export interface SliderProps {
   disabled?: boolean;
   /** 填充色，默认系统蓝 --ad-blue。 */
   tint?: string;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -151,12 +149,6 @@ export function Slider({
 
   return (
     <div
-      role="slider"
-      aria-label={rest["aria-label"]}
-      aria-valuemin={min}
-      aria-valuemax={max}
-      aria-valuenow={current}
-      aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : 0}
       className={classes}
       style={mergedStyle}
@@ -183,7 +175,6 @@ export function Slider({
             key={i}
             className="ad-slider__tick"
             style={{ left: center, visibility: covered ? "hidden" : undefined }}
-            aria-hidden="true"
           />
         );
       })}
@@ -192,7 +183,6 @@ export function Slider({
         style={{
           left: `calc((100% - var(--ad-slider-thumb-w, 37px)) * ${ratio})`,
         }}
-        aria-hidden="true"
       />
     </div>
   );

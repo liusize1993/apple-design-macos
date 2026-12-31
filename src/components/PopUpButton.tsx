@@ -33,8 +33,6 @@ export interface PopUpButtonProps<T extends string | number = string> {
   align?: "start" | "end";
   /** Grays the button out and blocks opening the menu. */
   disabled?: boolean;
-  /** Accessible label for the button. */
-  "aria-label"?: string;
   /** Extra class name merged onto the root element. */
   className?: string;
 }
@@ -47,7 +45,6 @@ export function PopUpButton<T extends string | number = string>({
   label,
   align = "start",
   disabled = false,
-  "aria-label": ariaLabel,
   className,
 }: PopUpButtonProps<T>) {
   const [open, setOpen] = useState(false);
@@ -79,9 +76,6 @@ export function PopUpButton<T extends string | number = string>({
         type="button"
         className="ad-pop-up-button__button"
         disabled={disabled}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-label={ariaLabel}
         onClick={() => setOpen((current) => !current)}
       >
         {label != null && <span className="ad-pop-up-button__label">{label}</span>}
@@ -92,7 +86,6 @@ export function PopUpButton<T extends string | number = string>({
           height="14"
           viewBox="0 0 11 14"
           fill="none"
-          aria-hidden="true"
         >
           <path
             d="M2 5.2 5.5 1.8 9 5.2M2 8.8l3.5 3.4L9 8.8"
@@ -106,7 +99,6 @@ export function PopUpButton<T extends string | number = string>({
       {open && (
         <div
           className={`ad-pop-up-button__menu ad-pop-up-button__menu--${align}`}
-          role="menu"
         >
           {options.map((option) => {
             const isSelected = option.value === value;
@@ -114,8 +106,6 @@ export function PopUpButton<T extends string | number = string>({
               <button
                 key={String(option.value)}
                 type="button"
-                role="menuitemradio"
-                aria-checked={isSelected}
                 disabled={option.disabled}
                 className={[
                   "ad-pop-up-button__item",
@@ -128,7 +118,7 @@ export function PopUpButton<T extends string | number = string>({
                   if (!isSelected) onChange(option.value);
                 }}
               >
-                <span className="ad-pop-up-button__check" aria-hidden="true">
+                <span className="ad-pop-up-button__check">
                   {isSelected && (
                     <svg width="15" height="11" viewBox="0 0 17 13" fill="none">
                       <path

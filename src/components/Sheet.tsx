@@ -209,8 +209,6 @@ export function Sheet({
     >
       <div
         className={`ad-sheet${detent === "medium" ? " ad-sheet--medium" : ""}${detent === "inspector" ? " ad-sheet--inspector" : ""}${footer != null ? " ad-sheet--has-footer" : ""}${scrolled ? " ad-sheet--scrolled" : ""}${moreBelow ? " ad-sheet--more-below" : ""}${className ? ` ${className}` : ""}`}
-        role="dialog"
-        aria-modal="true"
         style={{
           height,
           transition:
@@ -234,10 +232,9 @@ export function Sheet({
                 <button
                   type="button"
                   className="ad-sheet-action"
-                  aria-label="Close"
                   onClick={onClose}
                 >
-                  <svg viewBox="0 0 23 22" aria-hidden="true">
+                  <svg viewBox="0 0 23 22">
                     <path
                       d="M6.5 5.5l10 11m0-11l-10 11"
                       stroke="currentColor"

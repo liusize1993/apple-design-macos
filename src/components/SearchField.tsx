@@ -35,8 +35,6 @@ export interface SearchFieldProps {
   onBlur?: () => void;
   /** Grays the field out and blocks editing. */
   disabled?: boolean;
-  /** Accessible label for the input. */
-  "aria-label"?: string;
   /** Extra class name merged onto the root element. */
   className?: string;
 }
@@ -55,7 +53,6 @@ export function SearchField({
   onFocus,
   onBlur,
   disabled = false,
-  "aria-label": ariaLabel,
   className,
 }: SearchFieldProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
@@ -78,7 +75,6 @@ export function SearchField({
   return (
     <form
       className={classes}
-      role="search"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit?.(text);
@@ -91,7 +87,6 @@ export function SearchField({
           height="20"
           viewBox="0 0 16 16"
           fill="none"
-          aria-hidden="true"
         >
           <circle cx="7" cy="7" r="5.2" stroke="currentColor" strokeWidth="1.7" />
           <path
@@ -113,7 +108,6 @@ export function SearchField({
           autoCorrect="off"
           autoCapitalize="none"
           enterKeyHint="search"
-          aria-label={ariaLabel ?? placeholder}
           onChange={(event) => setText(event.target.value)}
           onFocus={onFocus}
           onBlur={onBlur}
@@ -122,14 +116,13 @@ export function SearchField({
           <button
             type="button"
             className="ad-search-field__clear"
-            aria-label="Clear"
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               setText("");
               inputRef.current?.focus();
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="10" fill="currentColor" />
             <path
               d="M7 7l6 6m0-6l-6 6"

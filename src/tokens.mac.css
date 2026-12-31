@@ -1,8 +1,9 @@
 /**
- * macOS 桌面密度层。字号/行高/字重按 Apple macOS 27 UI Kit
- * document.json layerTextStyles（Default 档；Headline Default 为 Bold）。
- * 颜色按 kit Colors 页 Labels/Fills 与 Window Backgrounds swatch。
- * 本文件在 base.css（含 tokens.css）之后导入，覆盖才生效。
+ * 生成文件，勿手改：node scripts/generate-tokens.mjs
+ * 源头 design/token-source.json（值逐字来自原手写 macos.css，
+ * 来源标注见源文件；macOS 无 kit 提取数据集，不编造 kit 值）。
+ * macOS 桌面密度层，正文 13px。本文件在 base.css（含 tokens.css）
+ * 之后导入，覆盖才生效。
  */
 :root {
   --ad-text-large-title: 700 26px/32px var(--ad-font);
@@ -16,15 +17,13 @@
   --ad-text-footnote: 400 10px/13px var(--ad-font);
   --ad-text-caption1: 400 10px/13px var(--ad-font);
   --ad-text-caption2: 400 10px/13px var(--ad-font);
-  /* Labels/Light: Primary black85 Secondary black50 Tertiary black25 Quaternary black10 */
   --ad-label: rgb(0 0 0 / 0.85);
   --ad-secondary-label: rgb(0 0 0 / 0.5);
   --ad-tertiary-label: rgb(0 0 0 / 0.25);
   --ad-quaternary-label: rgb(0 0 0 / 0.1);
-  --ad-separator: rgb(60 60 67 / 0.29); /* Separators/Light swatch */
-  --ad-background: #ffffff; /* Window Backgrounds/Light */
+  --ad-separator: rgb(60 60 67 / 0.29);
+  --ad-background: #ffffff;
   --ad-grouped-background: #ffffff;
-  /* kit component fills (Content Area, Light) */
   --ad-mac-bordered-fill: rgb(0 0 0 / 0.08);
   --ad-mac-bordered-clicked: rgb(0 0 0 / 0.16);
   --ad-mac-bordered-disabled: rgb(0 0 0 / 0.04);
@@ -32,7 +31,7 @@
   --ad-mac-field-bg: #ffffff;
   --ad-mac-field-border: rgb(0 0 0 / 0.05);
   --ad-mac-form-separator: rgb(0 0 0 / 0.05);
-  --ad-mac-sidebar-selected: rgb(0 0 0 / 0.055); /* black11% at opacity 0.5 */
+  --ad-mac-sidebar-selected: rgb(0 0 0 / 0.055);
   --ad-mac-progress-track: rgb(0 0 0 / 0.06);
   --ad-mac-menu-hover: #0069f9;
   --ad-mac-destructive-fill: rgb(255 56 60 / 0.2);
@@ -42,7 +41,7 @@
   --ad-secondary-label: rgb(255 255 255 / 0.55);
   --ad-tertiary-label: rgb(255 255 255 / 0.25);
   --ad-quaternary-label: rgb(255 255 255 / 0.1);
-  --ad-background: #1e1e1e; /* Window Backgrounds/Dark */
+  --ad-background: #1e1e1e;
   --ad-grouped-background: #1e1e1e;
   --ad-mac-bordered-fill: rgb(255 255 255 / 0.07);
   --ad-mac-bordered-clicked: rgb(255 255 255 / 0.16);

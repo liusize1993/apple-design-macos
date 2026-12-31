@@ -16,15 +16,13 @@ export interface ColorPickerProps {
   /** 不透明度变化回调，参数为 0–100。 */
   onOpacityChange?: (opacity: number) => void;
   /** 初始页签，默认 grid（kit 示例）。 */
-  defaultMode?: "grid" | "spectrum" | "sliders";
+  variant?: "grid" | "spectrum" | "sliders";
   /** 标题，默认 kit Color Wells 页文字 "Color Picker"。 */
   title?: string;
   /** 右上角关闭按钮回调。 */
   onClose?: () => void;
   /** 左上角取色按钮回调。 */
   onEyedropper?: () => void;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -93,7 +91,7 @@ export function ColorPicker({
   opacity,
   defaultOpacity = 100,
   onOpacityChange,
-  defaultMode = "grid",
+  variant = "grid",
   title = "Color Picker",
   onClose,
   onEyedropper,
@@ -105,7 +103,7 @@ export function ColorPicker({
   const color = (value ?? internal).toLowerCase();
   const [internalOpacity, setInternalOpacity] = useState(defaultOpacity);
   const alpha = opacity ?? internalOpacity;
-  const [mode, setMode] = useState(defaultMode);
+  const [mode, setMode] = useState(variant);
 
   const commit = (next: string) => {
     if (value === undefined) setInternal(next);
@@ -130,12 +128,10 @@ export function ColorPicker({
     <div
       className={["ad-colorpicker", className ?? ""].filter(Boolean).join(" ")}
       style={style}
-      role="group"
-      aria-label={rest["aria-label"] ?? title}
     >
       <div className="ad-colorpicker__nav">
-        <button type="button" className="ad-colorpicker__nav-button" aria-label="Eyedropper" onClick={onEyedropper}>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none">
+        <button type="button" className="ad-colorpicker__nav-button" onClick={onEyedropper}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
             <path
               d="m14.5 4.5 5 5L11 18H6v-5l8.5-8.5ZM13 6l5 5M4 20.5h7"
               stroke="currentColor"
@@ -146,21 +142,19 @@ export function ColorPicker({
           </svg>
         </button>
         <span className="ad-colorpicker__title">{title}</span>
-        <button type="button" className="ad-colorpicker__nav-button" aria-label="Close" onClick={onClose}>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none">
+        <button type="button" className="ad-colorpicker__nav-button" onClick={onClose}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
             <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.14" />
             <path d="m9 9 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
         </button>
       </div>
 
-      <div className="ad-colorpicker__segmented" role="tablist" aria-label="Color picker mode">
+      <div className="ad-colorpicker__segmented">
         {MODES.map((m) => (
           <button
             key={m.id}
             type="button"
-            role="tab"
-            aria-selected={mode === m.id}
             className={mode === m.id ? "ad-colorpicker__segment--active" : ""}
             onClick={() => setMode(m.id)}
           >
@@ -170,14 +164,11 @@ export function ColorPicker({
       </div>
 
       {mode === "grid" && (
-        <div className="ad-colorpicker__grid" role="listbox" aria-label="Color grid">
+        <div className="ad-colorpicker__grid">
           {GRID.flat().map((cell, i) => (
             <button
               key={i}
               type="button"
-              role="option"
-              aria-selected={cell === color}
-              aria-label={cell}
               className={`ad-colorpicker__cell${cell === color ? " ad-colorpicker__cell--selected" : ""}`}
               style={{ background: cell }}
               onClick={() => commit(cell)}
@@ -189,9 +180,6 @@ export function ColorPicker({
       {mode === "spectrum" && (
         <div
           className="ad-colorpicker__spectrum"
-          role="slider"
-          aria-label="Spectrum"
-          aria-valuetext={color}
           tabIndex={0}
           onPointerDown={pickSpectrum}
           onPointerMove={(e) => e.buttons === 1 && pickSpectrum(e)}
@@ -214,7 +202,6 @@ export function ColorPicker({
                 min={0}
                 max={255}
                 value={v}
-                aria-label={label}
                 onChange={(e) => set(Number(e.target.value))}
               />
               <span className="ad-colorpicker__slider-value">{v}</span>
@@ -235,18 +222,15 @@ export function ColorPicker({
               min={0}
               max={100}
               value={alpha}
-              aria-label="Opacity"
               onChange={(e) => commitOpacity(Number(e.target.value))}
             />
             <span
               className="ad-colorpicker__opacity-scrubber"
               style={{ left: `calc(${alpha}% - ${alpha * 0.34}px)`, background: color }}
-              aria-hidden="true"
             />
           </div>
           <div className="ad-colorpicker__opacity-field">
             <input
-              aria-label="Opacity percent"
               inputMode="numeric"
               value={`${alpha}%`}
               onChange={(e) => {
@@ -262,7 +246,6 @@ export function ColorPicker({
         <span
           className="ad-colorpicker__current"
           style={{ background: color, opacity: alpha / 100 }}
-          aria-hidden="true"
         />
         <div className="ad-colorpicker__swatch-rows">
           {SWATCH_ROWS.map((row, ri) => (
@@ -271,8 +254,6 @@ export function ColorPicker({
                 <button
                   key={i}
                   type="button"
-                  aria-label={swatch}
-                  aria-pressed={swatch === color}
                   className={`ad-colorpicker__swatch${swatch === color ? " ad-colorpicker__swatch--selected" : ""}`}
                   style={{ background: swatch }}
                   onClick={() => commit(swatch)}
@@ -282,10 +263,9 @@ export function ColorPicker({
                 <button
                   type="button"
                   className="ad-colorpicker__swatch ad-colorpicker__swatch--add"
-                  aria-label="Add color"
                   onClick={() => commit(color)}
                 >
-                  <svg viewBox="0 0 15 15" width="15" height="15" aria-hidden="true" fill="none">
+                  <svg viewBox="0 0 15 15" width="15" height="15" fill="none">
                     <path d="M7.5 1v13M1 7.5h13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   </svg>
                 </button>

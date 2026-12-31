@@ -15,7 +15,7 @@ export interface ListProps {
    * `"grouped"` (default) and `"insetGrouped"` render white rounded cards on
    * the grouped background; `"plain"` renders full-width rows.
    */
-  style?: ListStyle;
+  variant?: ListStyle;
   /** Sections (or bare rows) inside the list. */
   children?: ReactNode;
   /** Extra class name merged onto the root element. */
@@ -34,8 +34,8 @@ export interface ListProps {
  * </List>
  * ```
  */
-export function List({ style = "grouped", children, className }: ListProps) {
-  const classes = ["ad-list", `ad-list--${style}`, className]
+export function List({ variant = "grouped", children, className }: ListProps) {
+  const classes = ["ad-list", `ad-list--${variant}`, className]
     .filter(Boolean)
     .join(" ");
   return <div className={classes}>{children}</div>;
@@ -107,7 +107,7 @@ export interface ListRowProps {
    * `"value"` (default) is a normal row; `"button"` centers tint-colored
    * text like an action row (kit Forms text: "Button").
    */
-  type?: ListRowVariant;
+  variant?: ListRowVariant;
   /** Renders the title in red for destructive actions. */
   destructive?: boolean;
   /** Grays the row out and blocks interaction. */
@@ -126,7 +126,6 @@ function ChevronIcon() {
       height="14"
       viewBox="0 0 8 14"
       fill="none"
-      aria-hidden="true"
     >
       <path
         d="M1.5 1.5 6.5 7l-5 5.5"
@@ -147,7 +146,6 @@ function CheckmarkIcon() {
       height="13"
       viewBox="0 0 17 13"
       fill="none"
-      aria-hidden="true"
     >
       <path
         d="M1.5 7.5 6 12 15.5 1.5"
@@ -168,7 +166,6 @@ function DetailIcon() {
       height="22"
       viewBox="0 0 22 22"
       fill="none"
-      aria-hidden="true"
     >
       <circle cx="11" cy="11" r="10" stroke="currentColor" strokeWidth="1.4" />
       <circle cx="11" cy="6.6" r="1.3" fill="currentColor" />
@@ -192,7 +189,7 @@ export function ListRow({
   accessory = "none",
   trailing,
   height,
-  type = "value",
+  variant = "value",
   destructive = false,
   disabled = false,
   onClick,
@@ -203,7 +200,7 @@ export function ListRow({
   const interactive = onClick != null && !disabled;
   const classes = [
     "ad-list-row",
-    `ad-list-row--${type}`,
+    `ad-list-row--${variant}`,
     `ad-list-row--${resolvedHeight}`,
     icon != null ? "ad-list-row--has-icon" : null,
     destructive ? "ad-list-row--destructive" : null,
@@ -228,18 +225,16 @@ export function ListRow({
   return (
     <div
       className={classes}
-      role={onClick != null ? "button" : undefined}
       tabIndex={interactive ? 0 : undefined}
-      aria-disabled={disabled || undefined}
       onClick={interactive ? onClick : undefined}
       onKeyDown={onClick != null ? handleKeyDown : undefined}
     >
-      {type === "button" ? (
+      {variant === "button" ? (
         <span className="ad-list-row__button-title">{title}</span>
       ) : (
         <>
           {icon != null && (
-            <span className="ad-list-row__icon" style={iconStyle} aria-hidden="true">
+            <span className="ad-list-row__icon" style={iconStyle}>
               {icon}
             </span>
           )}

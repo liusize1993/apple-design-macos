@@ -56,7 +56,7 @@ export function Table<T>({
             const key = rowKey(row);
             const selected = key === selectedKey;
             return (
-              <tr key={key} aria-selected={selected}
+              <tr key={key}
                 className={selected ? "ad-table-row--selected" : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}>
                 {columns.map((c) => (

@@ -1,0 +1,364 @@
+import type { ReactNode } from "react";
+import { Alert, type AlertProps, type AlertAction } from "../components/Alert";
+import { Sheet, type SheetProps } from "../components/Sheet";
+import { Menu, type MenuProps, type MenuItem, type MenuAnchorRect } from "../components/Menu";
+import { Popover, type PopoverProps, type PopoverAnchorRect } from "../components/Popover";
+import { Notification, type NotificationProps } from "../components/Notification";
+import { Toast, type ToastProps } from "../components/Toast";
+import { mountOverlay, type OverlayHandle } from "./mount";
+
+// 弹出层关闭原因。
+export type OverlayCloseReason = "selected" | "mask" | "escape" | "close";
+
+// 弹出层操作结果。
+export interface OverlayResult<A> {
+  action: A | null;
+  reason: OverlayCloseReason;
+}
+
+// 支持主动关闭的 Promise。
+export type CloseablePromise<T> = Promise<T> & {
+  close: (result?: T) => void;
+};
+
+// Alert 配置。
+export type ShowAlertOptions = Omit<
+  AlertProps,
+  "open" | "onClose" | "container"
+> & {
+  anchor?: Element | null;
+};
+
+// Sheet 配置。
+export type ShowSheetOptions = Omit<
+  SheetProps,
+  "open" | "onClose" | "container"
+> & {
+  anchor?: Element | null;
+};
+
+// Notification 配置。
+export type NotifyOptions = Omit<
+  NotificationProps,
+  "open" | "onClose" | "container"
+> & {
+  anchor?: Element | null;
+};
+
+// Toast 配置。
+export type ToastOptions = Omit<
+  ToastProps,
+  "open" | "children" | "onClose" | "container"
+> & {
+  anchor?: Element | null;
+};
+
+// 将 DOM 元素或矩形转换为普通矩形对象。
+function resolveRect(
+  anchor: Element | MenuAnchorRect | PopoverAnchorRect,
+): MenuAnchorRect {
+  if ("getBoundingClientRect" in anchor) {
+    const rect = anchor.getBoundingClientRect();
+
+    return {
+      top: rect.top,
+      left: rect.left,
+      bottom: rect.bottom,
+      right: rect.right,
+      width: rect.width,
+      height: rect.height,
+    };
+  }
+
+  return {
+    top: anchor.top,
+    left: anchor.left,
+    bottom: anchor.bottom,
+    right: anchor.right,
+    width: anchor.width,
+    height: anchor.height,
+  };
+}
+
+// 创建可主动关闭的 Promise。
+function createCloseablePromise<T>(
+  handle: OverlayHandle<T>,
+  defaultResult: T,
+): CloseablePromise<T> {
+  const promise = handle.closed as CloseablePromise<T>;
+
+  promise.close = (result?: T) => {
+    handle.close(result === undefined ? defaultResult : result);
+  };
+
+  return promise;
+}
+
+// 显示 Alert。
+export function showAlert(
+  options: ShowAlertOptions,
+): CloseablePromise<OverlayResult<AlertAction>> {
+  let chosen: AlertAction | null = null;
+
+  const { anchor, ...rest } = options;
+  const handle = mountOverlay<OverlayResult<AlertAction>>(
+    (close, container) => {
+      const actions = rest.actions.map((action) => ({
+        ...action,
+        onClick: () => {
+          chosen = action;
+          action.onClick?.();
+        },
+      }));
+
+      return (
+        <Alert
+          {...rest}
+          open
+          actions={actions}
+          container={container}
+          onClose={() => {
+            close({
+              action: chosen,
+              reason: chosen ? "selected" : "mask",
+            });
+          }}
+        />
+      );
+    },
+    {
+      anchor,
+      escapeClosable: true,
+      escapeResult: { action: null, reason: "escape" },
+    },
+  );
+
+  return createCloseablePromise(handle, {
+    action: null,
+    reason: "close",
+  });
+}
+
+// 显示 Sheet。
+export function showSheet(
+  options: ShowSheetOptions,
+): OverlayHandle<void> {
+  const { anchor, ...rest } = options;
+  return mountOverlay<void>(
+    (close, container) => (
+      <Sheet
+        {...rest}
+        open
+        container={container}
+        onClose={() => close()}
+      />
+    ),
+    {
+      anchor,
+      escapeClosable: true,
+    },
+  );
+}
+
+// 显示 Notification。
+export function notify(
+  options: NotifyOptions,
+): OverlayHandle<void> {
+  const { anchor, ...rest } = options;
+  return mountOverlay<void>(
+    (close, container) => (
+      <Notification
+        {...rest}
+        open
+        container={container}
+        onClose={() => close()}
+      />
+    ),
+    {
+      anchor,
+      escapeClosable: false,
+    },
+  );
+}
+
+// Menu 配置。
+export type ShowMenuOptions = {
+  anchor: Element | MenuAnchorRect;
+  items: MenuItem[];
+  width?: MenuProps["width"];
+  className?: string;
+};
+
+// 显示 Menu。
+export function showMenu(options: ShowMenuOptions): CloseablePromise<OverlayResult<MenuItem>> {
+  let chosen: MenuItem | null = null;
+  const anchorRect = resolveRect(options.anchor);
+
+  const items = options.items.map((item) => {
+    if (item.label == null) {
+      return item;
+    }
+
+    return {
+      ...item,
+      onClick: () => {
+        chosen = item;
+        item.onClick?.();
+      },
+    };
+  });
+
+  const handle = mountOverlay<OverlayResult<MenuItem>>(
+    (close, container) => (
+      <Menu
+        items={items}
+        open
+        anchorRect={anchorRect}
+        width={options.width}
+        className={options.className}
+        container={container}
+        onClose={() => {
+          close({
+            action: chosen,
+            reason: chosen ? "selected" : "mask",
+          });
+        }}
+      />
+    ),
+    {
+      anchor: "getBoundingClientRect" in options.anchor
+        ? options.anchor
+        : null,
+      escapeClosable: true,
+      escapeResult: { action: null, reason: "escape" },
+    },
+  );
+
+  return createCloseablePromise(handle, {
+    action: null,
+    reason: "close",
+  });
+}
+
+// Popover 配置。
+export type ShowPopoverOptions = {
+  anchor: Element | PopoverAnchorRect;
+  content?: ReactNode;
+  children?: ReactNode;
+  width?: PopoverProps["width"];
+  maskClosable?: PopoverProps["maskClosable"];
+  className?: string;
+};
+
+// 显示 Popover。
+export function showPopover(options: ShowPopoverOptions): OverlayHandle<void> {
+  const anchorRect = resolveRect(options.anchor);
+  const content = options.children !== undefined
+    ? options.children
+    : options.content;
+
+  return mountOverlay<void>(
+    (close, container) => (
+      <Popover
+        open
+        anchorRect={anchorRect}
+        width={options.width}
+        maskClosable={options.maskClosable}
+        className={options.className}
+        container={container}
+        onClose={() => close()}
+      >
+        {content}
+      </Popover>
+    ),
+    {
+      anchor: "getBoundingClientRect" in options.anchor
+        ? options.anchor
+        : null,
+      escapeClosable: true,
+    },
+  );
+}
+
+// Toast 队列任务。
+interface ToastTask {
+  message: ReactNode;
+  options?: ToastOptions;
+  resolve: () => void;
+  close: () => void;
+  handle: OverlayHandle<void> | null;
+}
+
+// FIFO Toast 队列。
+const toastQueue: ToastTask[] = [];
+let activeToast: ToastTask | null = null;
+
+// 显示队列中的下一个 Toast。
+function processToastQueue(): void {
+  if (activeToast || toastQueue.length === 0) {
+    return;
+  }
+
+  const task = toastQueue.shift()!;
+  activeToast = task;
+
+  const { anchor: toastAnchor, ...toastRest } = task.options ?? {};
+  const handle = mountOverlay<void>(
+    (close, container) => (
+      <Toast
+        {...toastRest}
+        open
+        container={container}
+        onClose={() => close()}
+      >
+        {task.message}
+      </Toast>
+    ),
+    {
+      anchor: toastAnchor,
+      escapeClosable: false,
+    },
+  );
+
+  task.handle = handle;
+
+  handle.closed.then(() => {
+    task.resolve();
+
+    if (activeToast === task) {
+      activeToast = null;
+    }
+
+    processToastQueue();
+  });
+}
+
+// 入队显示 Toast。
+export function toast(
+  message: ReactNode,
+  options?: ToastOptions,
+): OverlayHandle<void> {
+  let resolve!: () => void;
+
+  const closed = new Promise<void>((done) => {
+    resolve = done;
+  });
+
+  const task: ToastTask = {
+    message,
+    options,
+    resolve,
+    handle: null,
+    close: () => {
+      task.handle?.close();
+    },
+  };
+
+  toastQueue.push(task);
+  processToastQueue();
+
+  return {
+    close: () => task.close(),
+    closed,
+  };
+}

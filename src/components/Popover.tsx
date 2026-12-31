@@ -46,6 +46,8 @@ export interface PopoverProps {
   maskClosable?: boolean;
   /** Extra class on the card. */
   className?: string;
+  /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
+  container?: HTMLElement | null;
 }
 
 interface Placement {
@@ -66,6 +68,7 @@ export function Popover({
   width: widthProp = 320,
   maskClosable = true,
   className,
+  container,
 }: PopoverProps) {
   const [openState, setOpenState] = useState(false);
   // Responsive: never wider than the viewport minus 8pt margins.
@@ -144,19 +147,17 @@ export function Popover({
             <div
               ref={cardRef}
               className={`ad-popover ad-glass${placement.above ? " ad-popover-above" : ""}${className ? ` ${className}` : ""}`}
-              role="dialog"
               style={{ top: placement.top, left: placement.left, width }}
               onClick={(e) => e.stopPropagation()}
             >
               <div
                 className="ad-popover-arrow"
                 style={{ left: placement.arrowLeft }}
-                aria-hidden="true"
               />
               <div className="ad-popover-content">{children}</div>
             </div>
           </div>,
-          document.body,
+          container ?? document.body,
         )}
     </>
   );

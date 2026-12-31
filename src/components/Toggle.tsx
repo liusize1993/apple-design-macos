@@ -11,8 +11,6 @@ export interface ToggleProps {
   onChange?: (checked: boolean) => void;
   /** 是否禁用。 */
   disabled?: boolean;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -114,9 +112,6 @@ export function Toggle({
   return (
     <button
       type="button"
-      role="switch"
-      aria-checked={isOn}
-      aria-label={rest["aria-label"]}
       className={classes}
       style={style}
       disabled={disabled}
@@ -138,7 +133,6 @@ export function Toggle({
     >
       <span
         className="ad-toggle__thumb"
-        aria-hidden="true"
         style={
           dragX != null
             ? {

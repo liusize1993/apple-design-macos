@@ -97,3 +97,15 @@
 .ad-progress--circular { width: 32px; height: 32px; color: #000000; }
 [data-ad-appearance="dark"] .ad-progress--circular { color: #ffffff; }
 @media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-progress--circular { color: #ffffff; } }
+
+/* 带文字菊花（与 iOS 同口径；macOS kit 未提取此形态，量值为非 kit 取值） */
+.ad-progress--with-label {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; /* 非 kit 取值 */
+}
+.ad-progress__label {
+  font: var(--ad-text-body);
+  color: var(--ad-secondary-label);
+}

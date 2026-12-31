@@ -1,0 +1,59 @@
+/* 以下尺寸、动画和背景均为非 kit 取值。 */
+
+.ad-toast {
+  position: fixed;
+  z-index: var(--ad-overlay-z, 2000);
+  bottom: 24px; /* 非 kit 取值 */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100vw - 32px); /* 非 kit 取值 */
+  pointer-events: none;
+  animation: ad-toast-enter 180ms ease-out both; /* 非 kit 取值 */
+}
+
+.ad-toast__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* 非 kit 取值 */
+  box-sizing: border-box;
+  min-height: 36px; /* 非 kit 取值 */
+  max-width: 100%;
+  padding: 10px 16px; /* 非 kit 取值 */
+  border-radius: 999px;
+  font: var(--ad-text-body);
+  font-weight: 600;
+  color: var(--ad-label);
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+
+.ad-toast__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-toast__text {
+  min-width: 0;
+}
+
+.ad-toast--destructive .ad-toast__pill {
+  color: var(--ad-red);
+  background: color-mix(in srgb, var(--ad-red) 14%, transparent);
+}
+
+@keyframes ad-toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px); /* 非 kit 取值 */
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

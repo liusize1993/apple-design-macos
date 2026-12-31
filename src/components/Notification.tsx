@@ -40,6 +40,8 @@ export interface NotificationProps {
   onClick?: () => void;
   /** Extra class on the banner. */
   className?: string;
+  /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
+  container?: HTMLElement | null;
 }
 
 /** Top banner presented in a portal on `document.body`. */
@@ -54,6 +56,7 @@ export function Notification({
   onClose,
   onClick,
   className,
+  container,
 }: NotificationProps) {
   /** Upward drag offset while flicking the banner away. */
   const [dragY, setDragY] = useState(0);
@@ -98,7 +101,6 @@ export function Notification({
   return createPortal(
     <div
       className={`ad-notification ad-glass${className ? ` ${className}` : ""}`}
-      role="alert"
       style={{
         transform: dragY ? `translateY(${dragY}px)` : undefined,
         transition: drag.current
@@ -131,6 +133,6 @@ export function Notification({
         )}
       </div>
     </div>,
-    document.body,
+    container ?? document.body,
   );
 }

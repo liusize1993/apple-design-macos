@@ -58,12 +58,11 @@ function TrafficLight({
   return (
     <button
       type="button"
-      aria-label={label}
       title={label}
       className={`ad-window-light ad-window-light-${kind}`}
       onClick={onClick}
     >
-      <span className="ad-window-light-glyph" aria-hidden="true">
+      <span className="ad-window-light-glyph">
         {glyph}
       </span>
     </button>
@@ -86,8 +85,6 @@ export function Window({
 }: WindowProps): ReactNode {
   return (
     <section
-      role="region"
-      aria-label={title}
       className={`ad-window${active ? "" : " ad-window-inactive"}${
         className ? ` ${className}` : ""
       }`}
@@ -112,7 +109,7 @@ export function Window({
           {title}
         </h2>
         {/* Balances the lights so a centered title stays truly centered. */}
-        <div className="ad-window-titlebar-spacer" aria-hidden="true" />
+        <div className="ad-window-titlebar-spacer" />
       </header>
       <div className="ad-window-content">{children}</div>
     </section>

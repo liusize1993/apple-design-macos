@@ -21,7 +21,6 @@ export interface ComboBoxProps {
   /** 左侧文字标签。 */
   label?: ReactNode;
   disabled?: boolean;
-  "aria-label"?: string;
   className?: string;
   style?: CSSProperties;
 }
@@ -77,8 +76,6 @@ export function ComboBox({
           value={text}
           placeholder={placeholder}
           disabled={disabled}
-          aria-label={rest["aria-label"]}
-          aria-expanded={open}
           onChange={(e) => { setText(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)}
         />
@@ -86,22 +83,19 @@ export function ComboBox({
           type="button"
           className="ad-combo-box__toggle"
           disabled={disabled}
-          aria-label="Combo Box"
           onClick={() => setOpen((o) => !o)}
         >
-          <svg width="9" height="12" viewBox="0 0 11 14" fill="none" aria-hidden="true">
+          <svg width="9" height="12" viewBox="0 0 11 14" fill="none">
             <path d="M2 5.2 5.5 1.8 9 5.2M2 8.8l3.5 3.4L9 8.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
       </div>
       {open && shown.length > 0 && (
-        <div className="ad-combo-box__menu" role="listbox">
+        <div className="ad-combo-box__menu">
           {shown.map((option) => (
             <button
               key={option.value}
               type="button"
-              role="option"
-              aria-selected={option.label === text}
               disabled={option.disabled}
               className="ad-combo-box__item"
               onClick={() => { setText(option.label); setOpen(false); }}

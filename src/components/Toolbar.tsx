@@ -52,8 +52,6 @@ export interface ToolbarProps {
    * floats 12pt below the top safe area.
    */
   placement?: "bottom" | "top";
-  /** Accessible name for the toolbar. Defaults to "Toolbar". */
-  "aria-label"?: string;
   /** Extra class name merged onto the root element. */
   className?: string;
   /** Extra inline styles merged onto the root element. */
@@ -77,15 +75,14 @@ function groupItems(items: ToolbarItem[]): ToolbarItem[][] {
 /** Renders one toolbar item: button, separator or spacer. */
 function ToolbarItemView({ item }: { item: ToolbarItem }): ReactNode {
   if (item.role === "separator") {
-    return <span className="ad-toolbar-separator" aria-hidden="true" />;
+    return <span className="ad-toolbar-separator" />;
   }
   if (item.role === "spacer") {
-    return <span className="ad-toolbar-spacer" aria-hidden="true" />;
+    return <span className="ad-toolbar-spacer" />;
   }
   return (
     <button
       type="button"
-      aria-label={item.label}
       disabled={item.disabled}
       className={`ad-toolbar-item${
         item.role === "prominent" ? " ad-toolbar-item-prominent" : ""
@@ -111,14 +108,11 @@ export function Toolbar({
   items,
   children,
   placement = "bottom",
-  "aria-label": ariaLabel = "Toolbar",
   className,
   style,
 }: ToolbarProps): ReactNode {
   return (
     <div
-      role="toolbar"
-      aria-label={ariaLabel}
       className={`ad-toolbar ad-toolbar-${placement}${
         className ? ` ${className}` : ""
       }`}

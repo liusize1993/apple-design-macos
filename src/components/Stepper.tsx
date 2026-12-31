@@ -17,10 +17,6 @@ export interface StepperProps {
   onChange?: (value: number) => void;
   /** 是否整体禁用。 */
   disabled?: boolean;
-  /** 「−」按钮无障碍标签，默认 "Decrement"。 */
-  decrementLabel?: string;
-  /** 「+」按钮无障碍标签，默认 "Increment"。 */
-  incrementLabel?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -49,8 +45,6 @@ export function Stepper({
   step = 1,
   onChange,
   disabled = false,
-  decrementLabel = "Decrement",
-  incrementLabel = "Increment",
   className,
   style,
 }: StepperProps) {
@@ -130,10 +124,9 @@ export function Stepper({
     <div className={classes} style={style}>
       <button
         {...sideProps(-1, canDecrement)}
-        aria-label={decrementLabel}
         className="ad-stepper__button ad-stepper__button--decrement"
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 16 16">
           <path
             d="M2 8h12"
             fill="none"
@@ -143,13 +136,12 @@ export function Stepper({
           />
         </svg>
       </button>
-      <span className="ad-stepper__divider" aria-hidden="true" />
+      <span className="ad-stepper__divider" />
       <button
         {...sideProps(1, canIncrement)}
-        aria-label={incrementLabel}
         className="ad-stepper__button ad-stepper__button--increment"
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <svg viewBox="0 0 16 16">
           <path
             d="M2 8h12M8 2v12"
             fill="none"

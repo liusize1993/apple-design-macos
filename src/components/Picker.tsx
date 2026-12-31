@@ -32,8 +32,6 @@ export interface PickerProps<T extends string | number = string> {
   rowHeight?: number;
   /** Blocks scrolling and selection. */
   disabled?: boolean;
-  /** Accessible label for the wheel. */
-  "aria-label"?: string;
   /** Extra class name merged onto the root element. */
   className?: string;
 }
@@ -49,7 +47,6 @@ export function Picker<T extends string | number = string>({
   visibleCount = 5,
   rowHeight = 34,
   disabled = false,
-  "aria-label": ariaLabel,
   className,
 }: PickerProps<T>) {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -199,13 +196,10 @@ export function Picker<T extends string | number = string>({
     <div
       className={classes}
       style={rootStyle}
-      role="listbox"
-      aria-label={ariaLabel}
-      aria-disabled={disabled || undefined}
       tabIndex={disabled ? undefined : 0}
       onKeyDown={handleKeyDown}
     >
-      <div className="ad-picker__band" aria-hidden="true" />
+      <div className="ad-picker__band" />
       <div
         ref={scrollerRef}
         className="ad-picker__scroller"
@@ -218,9 +212,6 @@ export function Picker<T extends string | number = string>({
         {options.map((option, index) => (
           <div
             key={String(option.value)}
-            role="option"
-            aria-selected={index === selectedIndex}
-            aria-disabled={option.disabled || undefined}
             className={[
               "ad-picker__row",
               index === nearestIndex ? "ad-picker__row--selected" : null,

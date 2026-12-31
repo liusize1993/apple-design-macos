@@ -41,6 +41,8 @@ export interface AlertProps {
   maskClosable?: boolean;
   /** Extra class on the card. */
   className?: string;
+  /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
+  container?: HTMLElement | null;
 }
 
 /** Modal alert presented in a portal on `document.body`. */
@@ -52,6 +54,7 @@ export function Alert({
   onClose,
   maskClosable = false,
   className,
+  container,
 }: AlertProps) {
   useEffect(() => {
     if (!open) return;
@@ -73,8 +76,6 @@ export function Alert({
     >
       <div
         className={`ad-alert ad-glass${className ? ` ${className}` : ""}`}
-        role="alertdialog"
-        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="ad-alert-text">
@@ -110,6 +111,6 @@ export function Alert({
         </div>
       </div>
     </div>,
-    document.body,
+    container ?? document.body,
   );
 }

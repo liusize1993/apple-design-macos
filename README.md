@@ -15,14 +15,18 @@ import { Button, Sidebar, Table, Window } from "@liusize1993/apple-design-macos"
 import "@liusize1993/apple-design-macos/style.css";
 ```
 
-## 组件（27 个）
+## 组件（29 个）
 
-桌面端专有：Sidebar、Window、Table、ComboBox、PopUpButton、
-Checkbox、Radio。
-通用：Alert、Button、ColorPicker、DateTimePicker、EmptyState、Layout、
-List、Menu、Notification、Picker、Popover、ProgressIndicator、
-SearchField、SegmentedControl、Sheet、Slider、Stepper、TextField、
+桌面端专有：Window、Table、ComboBox、PopUpButton。
+通用（与 iOS 库同 API 口径）：Alert、Badge、Button、Checkbox、
+ColorPicker、DateTimePicker、EmptyState、Layout、List、Menu、
+Notification、Picker、Popover、ProgressIndicator、Radio、SearchField、
+SegmentedControl、Sheet、Sidebar、Slider、Stepper、TextField、Toast、
 Toggle、Toolbar。另含数据层 `useResource` / `mutateResource`。
+
+弹窗默认函数式调用，无 Provider：`showAlert` / `showSheet` /
+`showMenu` / `showPopover` / `notify` / `toast`，选择型 resolve
+`{ action, reason }`。视觉变体统一 `variant`，`onChange(value)`。
 
 桌面密度为默认量值，不需要再包 `data-ad-form-factor="macos"`：
 正文 13px、按钮高 28、字段高 24、侧边栏行高按 macOS 量值。

@@ -15,7 +15,7 @@ export interface TextFieldProps {
    * `"filled"` (default) sits on a tertiary-fill background;
    * `"plain"` has no background, for use inside a grouped white card.
    */
-  style?: TextFieldStyle;
+  variant?: TextFieldStyle;
   /** Leading label inside the field, e.g. 名称 in a form row. */
   label?: ReactNode;
   /** Placeholder shown while empty, in the placeholder color. */
@@ -50,15 +50,13 @@ export interface TextFieldProps {
   onBlur?: () => void;
   /** Called when Enter is pressed. */
   onSubmit?: (value: string) => void;
-  /** Accessible label for the input. */
-  "aria-label"?: string;
   /** Extra class name merged onto the root element. */
   className?: string;
 }
 
 /** An iOS text field, controlled or uncontrolled. */
 export function TextField({
-  style = "plain",
+  variant = "plain",
   label,
   placeholder,
   value,
@@ -76,7 +74,6 @@ export function TextField({
   onFocus,
   onBlur,
   onSubmit,
-  "aria-label": ariaLabel,
   className,
 }: TextFieldProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
@@ -90,7 +87,7 @@ export function TextField({
 
   const classes = [
     "ad-text-field",
-    `ad-text-field--${style}`,
+    `ad-text-field--${variant}`,
     disabled ? "ad-text-field--disabled" : null,
     className,
   ]
@@ -101,7 +98,7 @@ export function TextField({
     <div className={classes}>
       {label != null && <span className="ad-text-field__label">{label}</span>}
       {leadingIcon != null && (
-        <span className="ad-text-field__leading-icon" aria-hidden="true">
+        <span className="ad-text-field__leading-icon">
           {leadingIcon}
         </span>
       )}
@@ -117,7 +114,6 @@ export function TextField({
         autoComplete={autoComplete}
         inputMode={inputMode}
         maxLength={maxLength}
-        aria-label={ariaLabel}
         onChange={(event) => setText(event.target.value)}
         onFocus={onFocus}
         onBlur={onBlur}
@@ -129,14 +125,13 @@ export function TextField({
         <button
           type="button"
           className="ad-text-field__clear"
-          aria-label="Clear"
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             setText("");
             inputRef.current?.focus();
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
             <circle cx="10" cy="10" r="10" fill="currentColor" />
             <path
               d="M7 7l6 6m0-6l-6 6"

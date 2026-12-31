@@ -3,7 +3,7 @@ import "./ProgressIndicator.css";
 
 export interface ProgressIndicatorProps {
   /** 形态："linear" 线性进度条 / "circular" 菊花转圈。 */
-  type: "linear" | "circular";
+  variant: "linear" | "circular";
   /**
    * linear 的进度 0–1；不传为不定态（动画条）。
    * circular 忽略此值（恒为不定态）。
@@ -13,8 +13,8 @@ export interface ProgressIndicatorProps {
   size?: number;
   /** 填充/辐条颜色；linear 默认系统蓝，circular 默认 secondary-label。 */
   tint?: string;
-  /** 无障碍标签。 */
-  "aria-label"?: string;
+  /** 菊花下方文字（circular 时显示，与 iOS 同口径）。 */
+  label?: string;
   /** 附加 className。 */
   className?: string;
   /** 附加内联样式。 */
@@ -62,39 +62,38 @@ function SpinnerSpokes({ size }: { size: number }) {
  * size 默认 20（Regular），可传 Sketch 档位 14（Small）或 35（Large）。
  */
 export function ProgressIndicator({
-  type,
+  variant,
   value,
   size = 32, // macOS kit circular 3 Rg
   tint,
+  label,
   className,
   style,
-  ...rest
 }: ProgressIndicatorProps) {
-  if (type === "circular") {
+  if (variant === "circular") {
     const classes = [
       "ad-progress",
       "ad-progress--circular",
+      label != null ? "ad-progress--with-label" : "",
       className ?? "",
     ]
       .filter(Boolean)
       .join(" ");
     return (
       <span
-        role="progressbar"
-        aria-label={rest["aria-label"]}
         className={classes}
-        style={{ width: size, height: size, color: tint, ...style }}
+        style={label != null ? { color: tint, ...style } : { width: size, height: size, color: tint, ...style }}
       >
         <svg
           className="ad-progress__spinner"
           viewBox="0 0 100 100"
           width={size}
           height={size}
-          aria-hidden="true"
-          focusable="false"
+         
         >
           <SpinnerSpokes size={size} />
         </svg>
+        {label != null && <span className="ad-progress__label">{label}</span>}
       </span>
     );
   }
@@ -117,11 +116,6 @@ export function ProgressIndicator({
 
   return (
     <div
-      role="progressbar"
-      aria-label={rest["aria-label"]}
-      aria-valuemin={indeterminate ? undefined : 0}
-      aria-valuemax={indeterminate ? undefined : 1}
-      aria-valuenow={indeterminate ? undefined : clamped}
       className={classes}
       style={mergedStyle}
     >

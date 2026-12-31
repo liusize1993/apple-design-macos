@@ -65,3 +65,10 @@
 @media (max-width: 370px) {
   .ad-emptystate { padding-inline: 24px; }
 }
+
+/* variant 形态（与 iOS 同口径；symbolInCircle 圆底为非 kit 取值） */
+.ad-emptystate--symbolInCircle .ad-emptystate-icon {
+  border-radius: 50%;
+  background: var(--ad-tertiary-fill);
+  padding: 16px; /* 非 kit 取值 */
+}
