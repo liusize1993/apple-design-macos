@@ -1,0 +1,38 @@
+# Apple Design macOS
+
+macOS 27 桌面端组件库（React 19），2026-12-31 自
+`@liusize1993/apple-design` 27.0.19 拆分。PC 端只用这个库，
+手机端用 `@liusize1993/apple-design-ios`，两个库独立版本、独立发布。
+
+## 安装与使用
+
+```bash
+npm install @liusize1993/apple-design-macos
+```
+
+```tsx
+import { Button, Sidebar, Table, Window } from "@liusize1993/apple-design-macos";
+import "@liusize1993/apple-design-macos/style.css";
+```
+
+## 组件（27 个）
+
+桌面端专有：Sidebar、Window、Table、ComboBox、PopUpButton、
+Checkbox、Radio。
+通用：Alert、Button、ColorPicker、DateTimePicker、EmptyState、Layout、
+List、Menu、Notification、Picker、Popover、ProgressIndicator、
+SearchField、SegmentedControl、Sheet、Slider、Stepper、TextField、
+Toggle、Toolbar。另含数据层 `useResource` / `mutateResource`。
+
+桌面密度为默认量值，不需要再包 `data-ad-form-factor="macos"`：
+正文 13px、按钮高 28、字段高 24、侧边栏行高按 macOS 量值。
+颜色与材质 token 与 iOS 库同源。布局工具类：`.ad-mac-split`
+（侧边栏加内容区）、`.ad-mac-columns`（多列）。原库未删。
+
+## 开发
+
+```bash
+npm install
+npm run typecheck
+npm run build:lib
+```

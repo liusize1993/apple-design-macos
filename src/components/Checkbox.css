@@ -1,0 +1,40 @@
+/* Checkbox — Sketch macOS Regular: 16x16 radius 5.5, unchecked fill
+   #0000001A Light / #FFFFFF1A Dark with no separate border; mixed dash
+   6.5x2. Figma Sizes radius 4 conflict remains documented. */
+.ad-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* label x=21, box width 16 */
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-label);
+  -webkit-tap-highlight-color: transparent;
+}
+.ad-checkbox__box {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ad-mac-checkbox-size);
+  height: var(--ad-mac-checkbox-size);
+  border-radius: var(--ad-mac-checkbox-radius);
+  border: 0;
+  background: var(--ad-mac-control-off-fill);
+  color: var(--ad-on-tint);
+  transition: background-color 0.15s ease;
+}
+.ad-checkbox__box--on {
+  background: var(--ad-tint);
+  border-color: transparent;
+}
+.ad-checkbox__label { font: 500 13px/16px var(--ad-font); color: var(--ad-mac-vibrant-label-primary); }
+.ad-checkbox:focus-visible { outline: 2px solid var(--ad-tint); outline-offset: 2px; border-radius: 4px; }
+.ad-checkbox:disabled { cursor: default; opacity: 0.4; pointer-events: none; }
+.ad-checkbox__label { font: var(--ad-mac-text-body); }
+
+

@@ -1,0 +1,148 @@
+/* Toolbar — iOS 27 kit Toolbars page: top bar 54 high with 44x44
+   buttons at x16; bottom bar 56 high with 48x48 buttons, groups at
+   x28, button pitch 60 (12 gap). Group capsule (48pt) is 110 wide for
+   2 symbols (36pt glyphs at x10/x64); single symbol button is 48x48.
+   Text button label x13 (48pt) / x12 (44pt), Medium 17/22. */
+
+.ad-toolbar {
+  min-height: var(--ad-toolbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-left: 16px; /* kit top leading x16 */
+  margin-right: 16px;
+  max-width: calc(100vw - 32px);
+}
+
+.ad-toolbar-bottom {
+  margin-left: 28px; /* kit bottom groups x28 */
+  margin-right: 28px;
+  max-width: calc(100vw - 56px);
+  margin-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+}
+
+.ad-toolbar-top {
+  margin-top: env(safe-area-inset-top, 0px);
+}
+
+.ad-toolbar-capsule {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  height: 48px;
+  padding: 0 1px;
+  border-radius: 24px;
+  background: var(--ad-glass-surface);
+  -webkit-backdrop-filter: blur(6px) saturate(200%);
+  backdrop-filter: blur(6px) saturate(200%);
+}
+.ad-toolbar-capsule::-webkit-scrollbar { display: none; }
+.ad-toolbar-top .ad-toolbar-capsule { height: 44px; border-radius: 22px; padding: 0; }
+
+.ad-toolbar-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-width: 54px; /* group pitch: 2 items + 2 capsule padding = 110 */
+  height: 48px;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0 13px; /* kit 48pt Text label x13 */
+  margin: 0;
+  border-radius: var(--ad-radius-capsule);
+  cursor: pointer;
+  font-family: var(--ad-font);
+  color: var(--ad-liquid-glass-label-primary);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.ad-toolbar-item:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.ad-toolbar-item:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ad-toolbar-item:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 1px;
+}
+
+.ad-toolbar-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.ad-toolbar-item-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ad-toolbar-item-label {
+  font-size: 17px; /* kit Text label Medium 17/22 */
+  line-height: 22px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Single-item capsule is the kit 48x48 (bottom) / 44x44 (top) button. */
+.ad-toolbar-capsule:has(> .ad-toolbar-item:only-child) { padding: 0; }
+.ad-toolbar-capsule:has(> .ad-toolbar-item:only-child) .ad-toolbar-item { min-width: 48px; }
+.ad-toolbar-top .ad-toolbar-item { min-width: 52px; height: 44px; padding: 0 12px; }
+.ad-toolbar-top .ad-toolbar-capsule:has(> .ad-toolbar-item:only-child) .ad-toolbar-item { min-width: 44px; }
+
+/* Prominent: kit Symbol 1 - Prominent is Glass Prominent (white 96%
+   over tint, blur 6), symbol/label on-tint Medium — not solid tint. */
+.ad-toolbar-item-prominent {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.96)),
+    linear-gradient(var(--ad-tint), var(--ad-tint));
+  background-blend-mode: overlay, normal;
+  -webkit-backdrop-filter: blur(6px) saturate(100%);
+  backdrop-filter: blur(6px) saturate(100%);
+  color: var(--ad-on-tint);
+}
+
+.ad-toolbar-item-destructive {
+  color: var(--ad-red);
+}
+
+.ad-toolbar-separator {
+  flex: 0 0 auto;
+  width: 0.5px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--ad-separator);
+}
+
+.ad-toolbar-spacer {
+  flex: 1 1 auto;
+  min-width: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-toolbar-item {
+    transition: none;
+  }
+}
+
+/* Responsive: toolbar caps and centers on wide screens. */
+@media (min-width: 768px) {
+  .ad-toolbar { max-width: var(--ad-readable-width); margin-inline: auto; }
+}
+
+/* 桌面档：macOS 解锁读数 Toolbar 高52，内边距上8右8下8左18。 */
+.ad-toolbar { min-height: var(--ad-mac-toolbar-height); padding: var(--ad-mac-toolbar-padding); margin-inline: 0; justify-content: flex-start; }
+.ad-toolbar-bottom { min-height: 56px; } /* kit Bottom/Controls 402x56, buttons y4 */

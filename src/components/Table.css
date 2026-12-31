@@ -1,0 +1,28 @@
+/* Table — Figma macOS readings: row 20, header 28, single header 19,
+   row icon 18. The supplied macOS Sketch kit has no Table component or
+   table symbol (only a Kit-page text label), so font/separator values
+   remain unreadable from Sketch and existing values are not relabeled
+   as Sketch readings. */
+.ad-table-wrap { overflow-x: auto; max-width: 100%; border-radius: var(--ad-radius-sm); }
+.ad-table {
+  width: 100%; border-collapse: collapse;
+  font: 400 13px/18px var(--ad-font); color: var(--ad-label);
+  background: var(--ad-background);
+}
+.ad-table th {
+  text-align: left; font-weight: 600; color: var(--ad-secondary-label);
+  height: var(--ad-mac-table-header-height); padding: 0 10px; border-bottom: 0.5px solid var(--ad-separator);
+  background: var(--ad-material-regular); white-space: nowrap;
+}
+.ad-table td { height: 20px; padding: 0 10px; white-space: nowrap; }
+.ad-table--alternating tbody tr:nth-child(even) { background: var(--ad-quaternary-fill); }
+.ad-table tbody tr { cursor: default; }
+.ad-table-row--selected td { background: var(--ad-tint); color: var(--ad-on-tint); }
+.ad-table--center { text-align: center; }
+.ad-table--end { text-align: right; }
+
+/* macOS 逐页读数：Table Row 高20（已对齐），选中 Tables Selected #0165E2/#0158D2。 */
+.ad-table-row--selected td { background: var(--ad-mac-table-selected); }
+.ad-table { font: var(--ad-mac-text-body); }
+
+

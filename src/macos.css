@@ -1,0 +1,22 @@
+/**
+ * macOS 桌面密度层：共享原库视觉 token（颜色/材质/玻璃），
+ * 字号与行高按 macOS 量值收紧（正文 13px，对应 --ad-mac-font-size）。
+ * 组件级桌面量值（按钮 28、字段 24、侧边栏行高等）已在各组件 CSS
+ * 中作为默认生效，不再依赖 data-ad-form-factor="macos" 包裹。
+ */
+:root {
+  --ad-text-large-title: 700 26px/32px var(--ad-font);
+  --ad-text-title1: 700 22px/28px var(--ad-font);
+  --ad-text-title2: 700 17px/22px var(--ad-font);
+  --ad-text-title3: 600 15px/20px var(--ad-font);
+  --ad-text-headline: 600 13px/18px var(--ad-font);
+  --ad-text-body: 400 13px/18px var(--ad-font);
+  --ad-text-callout: 400 13px/18px var(--ad-font);
+  --ad-text-subhead: 400 12px/16px var(--ad-font);
+  --ad-text-footnote: 400 11px/15px var(--ad-font);
+  --ad-text-caption1: 400 11px/15px var(--ad-font);
+  --ad-text-caption2: 400 10px/14px var(--ad-font);
+}
+/* 桌面多列布局工具类：侧边栏 + 内容区、等分多列 */
+.ad-mac-split { display: grid; grid-template-columns: auto 1fr; min-height: 0; }
+.ad-mac-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }

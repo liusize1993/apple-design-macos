@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ad-grouped-background); color: var(--ad-label); font-family: var(--ad-font); }
+.demo { max-width: 430px; margin: 0 auto; padding: 20px 16px 140px; }
+.demo h1 { font: var(--ad-text-large-title); margin: 12px 4px 4px; }
+.demo .sub { font: var(--ad-text-subhead); color: var(--ad-secondary-label); margin: 0 4px 24px; }
+.demo section { margin-bottom: 28px; }
+.demo h2 { font: var(--ad-text-footnote); color: var(--ad-secondary-label); text-transform: uppercase; letter-spacing: .4px; margin: 0 20px 8px; }
+.demo .card { background: var(--ad-secondary-grouped-background); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.demo .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.demo .row.between { justify-content: space-between; }
+.demo .label { font: var(--ad-text-body); }
+.demo .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.demo .swatch { height: 44px; border-radius: 12px; }
+.demo .glass-stage { border-radius: 20px; padding: 20px 16px; background: linear-gradient(135deg, #7dd3fc, #a78bfa 55%, #f9a8d4); display: flex; flex-direction: column; gap: 14px; }
+.demo .ad-tabbar.specimen { margin: 0; }
+.demo .tabbar-wrap { position: fixed; left: 0; right: 0; bottom: 0; max-width: 430px; margin: 0 auto; pointer-events: none; }
+.demo .tabbar-wrap > * { pointer-events: auto; }
+
+@media (min-width: 768px) { .demo { max-width: var(--ad-readable-width); } .demo .ad-tabbar.specimen { margin: 0; }
+.demo .tabbar-wrap { max-width: var(--ad-readable-width); } }
+@media (min-width: 1024px) { .demo { max-width: 860px; } }
+
+.phone { container-type: inline-size; background: var(--ad-grouped-background); border: 1px solid var(--ad-separator); border-radius: 36px; overflow: hidden; max-width: 390px; margin: 0 auto; }
+.phone-body { padding: 20px 0 16px; display: flex; flex-direction: column; gap: 16px; min-height: 420px; }
+.phone-body.center { align-items: center; padding-left: 16px; padding-right: 16px; }
+.phone-body.center .ad-list { align-self: stretch; }
+.conclusion { font: var(--ad-text-title1); margin: 0 20px; }
+.ring { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--ad-gray3); display: grid; place-items: center; font: var(--ad-text-title1); }
+.demo a { color: var(--ad-blue); text-decoration: none; }
+
+.demo.compare { max-width: 860px; }
+.compare-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 820px) { .compare-grid { grid-template-columns: 390px 390px; justify-content: center; } }
+.compare-h { font: var(--ad-text-headline); text-align: center; margin: 0 0 12px; }
+.annot { font: var(--ad-text-caption1); color: var(--ad-secondary-label); text-align: center; padding: 0 16px; }
+
+/* Compare: frames locked to 390 at every viewport; page gutters
+   removed so a 390 viewport shows a true 390 frame (was 358). */
+.demo.compare { padding-left: 0; padding-right: 0; }
+.demo.compare .sub, .demo.compare > section { padding-left: 16px; padding-right: 16px; }
+.compare-grid { overflow-x: auto; padding-bottom: 8px; }
+.compare .phone { width: 390px; max-width: 390px; flex: none; position: relative; }
+.metrics { width: 100%; border-collapse: collapse; font: var(--ad-text-subhead); }
+.metrics th, .metrics td { text-align: left; padding: 8px 12px; border-bottom: 0.5px solid var(--ad-separator); }
+.metrics th { color: var(--ad-secondary-label); font-weight: 600; }
+.metrics tr.fail td { background: rgba(255,56,60,.08); }
+.metrics .pass { color: var(--ad-green); font-weight: 600; }
+.metrics .fail-t { color: var(--ad-red); font-weight: 600; }
+.phone-body .ad-list { align-self: stretch; width: 100%; }
+.cat-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:none}
+.cat-nav a{flex:none;background:var(--ad-secondary-grouped-background);border-radius:999px;padding:7px 12px;font:var(--ad-text-subhead);color:var(--ad-label)}
+.demo .missing{color:var(--ad-secondary-label);font:var(--ad-text-subhead)}

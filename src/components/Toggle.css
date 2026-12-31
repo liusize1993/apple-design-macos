@@ -1,0 +1,120 @@
+/* Toggle — iOS 27 Sketch Toggles 页读数：轨道 64×28 corners inf、
+   pad 2、开轨 System Green #34c759/#30d158、关轨 Labels/Tertiary
+   (#3c3c43@0.3 / #ebebf5@0.3)；Idle knob 38×24 r13 白、无阴影，
+   on 时 x=24；Pressed knob 58×38 玻璃（Knob master 59×37 r50，
+   glow 边框 1px #d9d9d9 + 0.5px 白@0.45），居中于 idle knob：
+   off x=-8、on x=14、y=-5。Disabled 与 Idle 完全相同（无透明度）。 */
+.ad-toggle {
+  --ad-toggle-travel: 22px;
+  --ad-toggle-expand-shift: 10px;
+  position: relative;
+  touch-action: none;
+  flex: none;
+  width: 64px;
+  max-width: 100%;
+  height: 28px;
+  padding: 2px;
+  margin: 0;
+  border: none;
+  border-radius: var(--ad-radius-capsule);
+  background: #3c3c434c;
+  cursor: pointer;
+  /* Konsta UI Toggle: duration-300 on track and thumb. */
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 触控区上下撑到 44 */
+.ad-toggle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--ad-touch-target);
+  transform: translateY(-50%);
+}
+
+.ad-toggle--on {
+  background: var(--ad-green);
+}
+
+.ad-toggle__thumb {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  display: block;
+  width: 38px;
+  height: 24px;
+  border-radius: 13px;
+  background: var(--ad-on-tint);
+  /* Konsta UI Toggle animation: thumbWrap duration-300,
+     group-active:scale-[1.4] and bg-transparent, glass thumb
+     fades in. Scale from the knob center, no width/height tween. */
+  transform-origin: center;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* On knob x=24 in the 64-wide Sketch track (2px right inset). */
+.ad-toggle--on .ad-toggle__thumb {
+  transform: translateX(var(--ad-toggle-travel));
+}
+.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
+  transform: scale(1.4);
+}
+.ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
+  transform: translateX(var(--ad-toggle-travel)) scale(1.4);
+}
+
+/* 拖动中滑块跟手，不走过渡。 */
+.ad-toggle--dragging .ad-toggle__thumb {
+  transition:
+    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pressed: Konsta group-active:scale-[1.4] transparent glass —
+   white knob goes transparent, glow border and inner highlights
+   remain, track color shows through. */
+.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb {
+  border-radius: var(--ad-radius-capsule);
+  background: rgb(255 255 255 / 0.04);
+  -webkit-backdrop-filter: blur(1px) saturate(115%);
+  backdrop-filter: blur(1px) saturate(115%);
+  box-shadow:
+    inset 0 0 0 1px rgb(217 217 217 / 0.85),
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(255 255 255 / 0.4),
+    inset 0 0 12px rgb(255 255 255 / 0.18),
+    0 4px 14px rgb(0 0 0 / 0.12);
+}
+.ad-toggle:focus-visible {
+  outline: 2px solid var(--ad-tint);
+  outline-offset: 2px;
+}
+
+.ad-toggle:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* 桌面档（>=1024）：macOS 27 Sizes Medium 读数，见 figma-27-readings.md。
+Toggle Track 54×24、Knob 32×20、按下 Knob 50×31。 */
+.ad-toggle { --ad-toggle-travel: 18px; --ad-toggle-expand-shift: 9px; width: var(--ad-mac-toggle-track-width); height: var(--ad-mac-toggle-track-height); }
+.ad-toggle::after { height: 100%; }
+.ad-toggle__thumb { width: var(--ad-mac-toggle-knob-width); height: var(--ad-mac-toggle-knob-height); border-radius: var(--ad-radius-capsule); }
+.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: scale(1.4); }
+.ad-toggle--on.ad-toggle--expanded:not(:disabled) .ad-toggle__thumb { transform: translateX(var(--ad-toggle-travel)) scale(1.4); }
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-toggle, .ad-toggle__thumb { transition: none; }
+}
+
+[data-ad-appearance="dark"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-toggle:not(.ad-toggle--on) { background: #ebebf54c; }
+}

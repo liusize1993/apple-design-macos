@@ -1,0 +1,260 @@
+/* List / ListSection / ListRow — iOS 27 Sketch Lists 页读数：
+   Grouped 母版 402 宽、margin 16、内容 370、section 间距 20、
+   卡片 r26（corners:26）Backgrounds Grouped Secondary；
+   Row 高 52 / Large 68、pad 0/16、gap 16、Title Regular 17/22
+   Primary、Subtitle Regular 15/18 Secondary（Large 中
+   Title y=14、Subtitle y=36）、Detail Regular 17/22 Secondary、
+   Chevron Semibold 17 Tertiary、Checkmark Semibold 17 Primary、
+   Info Blue；分隔线为内容 Stack 底边框 1px
+   Separators/Non-Opaque（Light 黑@0.12 / Dark 白@0.12），
+   左起于内容、右内缩 16；
+   Header（Nested）pad 10/16、Semibold 17/22 Secondary，
+   Footer pad 8/16/6、Regular 13/16 Secondary。
+   Leading 图标方块 29×29 r7 非 kit 元素（kit Leading 为
+   52×52 Placeholder / 34×36 Symbol），保留既有 API 并注明。 */
+
+.ad-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Sketch grouped example: section gap 20 */
+  padding: 20px 0;
+  color: var(--ad-label);
+}
+
+.ad-list--grouped,
+.ad-list--insetGrouped {
+  background: var(--ad-grouped-background);
+}
+
+.ad-list--plain {
+  background: var(--ad-background);
+  gap: 0;
+  padding: 0 0 20px;
+}
+
+/* Section */
+
+.ad-list-section__header,
+.ad-list-section__footer {
+  color: var(--ad-secondary-label);
+  /* Sketch Header/Footer symbols: text x=16 within the 370-wide
+     section, aligned with row content padding 16. */
+  padding: 0 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Header = kit Nested header: pad 10/16, Semibold 17/22 Secondary. */
+.ad-list-section__header {
+  font: 600 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  padding: 10px 16px;
+}
+
+.ad-list-section__footer {
+  font: 400 13px/16px var(--ad-font);
+  letter-spacing: -0.08px;
+  padding: 8px 16px 6px;
+}
+
+.ad-list--grouped .ad-list-section,
+.ad-list--insetGrouped .ad-list-section {
+  margin: 0 var(--ad-list-margin);
+}
+
+.ad-list--grouped .ad-list-section__card,
+.ad-list--insetGrouped .ad-list-section__card {
+  background: var(--ad-secondary-grouped-background);
+  border-radius: 26px;
+  overflow: hidden;
+}
+
+.ad-list--plain .ad-list-section__card {
+  background: var(--ad-background);
+}
+
+/* Plain 无 kit 母版，header/footer 沿用 Nested/Footer 读数。 */
+
+/* Row */
+
+.ad-list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px; /* List Row 内边距左右16 读数; vertical padding lets wrapped text breathe */
+  color: var(--ad-label);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ad-list-row--regular {
+  min-height: var(--ad-row-height);
+}
+
+.ad-list-row--tall {
+  min-height: var(--ad-row-height-tall);
+}
+
+/* Separator: 1px Separators/Non-Opaque, content-inset. */
+.ad-list-row::after {
+  content: "";
+  position: absolute;
+  /* Left = content start (row pad 16, or past the icon tile). */
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: rgb(0 0 0 / 0.12);
+}
+
+.ad-list-row--has-icon::after {
+  left: 61px; /* 16 内边距 + 29 图标 + 16 gap */
+}
+
+.ad-list-section__card > .ad-list-row:last-child::after {
+  display: none;
+}
+
+.ad-list-row--interactive {
+  cursor: pointer;
+  outline: none;
+}
+
+.ad-list-row--interactive:active {
+  background: var(--ad-gray5);
+}
+
+.ad-list-row--disabled {
+  color: var(--ad-tertiary-label);
+  pointer-events: none;
+}
+
+/* Icon square retained at 29pt; Sketch 22x22/r11 is a placeholder accessory. */
+.ad-list-row__icon {
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: var(--ad-on-tint);
+  background: var(--ad-gray);
+  overflow: hidden;
+}
+
+.ad-list-row__icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.ad-list-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Long titles wrap fully; a detail row must never hide text behind an
+   ellipsis (2026-12-27 task-detail screenshot). */
+.ad-list-row__title {
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ad-list-row__subtitle {
+  font: 400 15px/18px var(--ad-font); /* kit Large row Subtitle 15/18 */
+  letter-spacing: -0.24px;
+  color: var(--ad-secondary-label);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Content column takes the available width; the value is a trailing
+   label at natural width, capped so a long detail value wraps
+   balanced instead of squeezing the label. The earlier rule capped
+   the text column at 40% whenever a value existed, which squeezed
+   title+subtitle task rows into a narrow left column with a huge
+   blank middle (Liu screenshot 2026-12-27). Konsta/Framework7 list
+   items do the same: inner content flexes, the after/value label
+   stays natural width before the chevron. */
+.ad-list-row__value {
+  flex: 0 1 auto;
+  max-width: 62%;
+  min-width: 0;
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  color: var(--ad-secondary-label);
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ad-list-row__trailing {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.ad-list-row__accessory {
+  flex: none;
+  display: flex;
+  align-items: center;
+  color: var(--ad-tertiary-label);
+}
+
+.ad-list-row__accessory-icon {
+  display: block;
+}
+
+.ad-list-row__accessory-icon--check {
+  color: var(--ad-label); /* kit Checkmark Semibold 17 Primary */
+}
+
+.ad-list-row__accessory-icon--detail {
+  color: var(--ad-tint);
+}
+
+/* Destructive + button variants */
+
+.ad-list-row--destructive .ad-list-row__title,
+.ad-list-row--destructive .ad-list-row__button-title {
+  color: var(--ad-red);
+}
+
+.ad-list-row--button {
+  justify-content: center;
+}
+
+.ad-list-row__button-title {
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+  color: var(--ad-tint);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ad-list-row--disabled .ad-list-row__subtitle,
+.ad-list-row--disabled .ad-list-row__value,
+.ad-list-row--disabled .ad-list-row__button-title {
+  color: var(--ad-tertiary-label);
+}
+
+/* Responsive: grouped list caps width and centers on iPad/desktop. */
+@container (min-width: 768px) {
+  .ad-list { max-width: var(--ad-readable-width); margin-inline: auto; width: 100%; }
+}
+@media (min-width: 768px) {
+  .ad-list { max-width: var(--ad-readable-width); margin-inline: auto; }
+}
+
+[data-ad-appearance="dark"] .ad-list-row::after { background: rgb(255 255 255 / 0.12); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-list-row::after { background: rgb(255 255 255 / 0.12); }
+}

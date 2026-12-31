@@ -1,0 +1,127 @@
+/* Alert — Sketch iOS Alerts/Light/Default: 300x184, radius 34,
+   padding 14, Liquid Glass Regular Large. Width 300: Sketch 与 Figma
+   Alert 本体均为 300，Figma Dimensions 变量 270 为旧规格，冲突见读数。
+   窄屏由 width:min(300px,100%) 与 scrim padding 24 自动收窄。 */
+.ad-alert-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: calc(24px + var(--ad-host-top-inset, 0px)) 24px
+    calc(24px + var(--ad-host-bottom-inset, 0px));
+  background: var(--ad-scrim);
+  animation: ad-alert-fade 0.25s ease-out;
+}
+
+.ad-alert {
+  width: min(var(--ad-alert-width), 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 34px;
+  background: var(--ad-glass-regular-large);
+  background-blend-mode: var(--ad-glass-large-blend);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  backdrop-filter: blur(30px) saturate(140%);
+  color: var(--ad-label);
+  animation: ad-alert-in 0.3s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-alert-text {
+  /* Kit: text inset 8 inside the 14 card padding; title y22, message
+     10 below title, buttons 24 below message. Left-aligned (align=0). */
+  padding: 8px 8px 24px;
+  text-align: left;
+}
+
+.ad-alert-title {
+  font: 600 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+}
+
+.ad-alert-message {
+  margin-top: 10px;
+  font: 400 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: var(--ad-vibrant-label-secondary);
+}
+
+.ad-alert-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* kit stacked actions: 48 high at 60 pitch */
+}
+.ad-alert-actions-row {
+  gap: 8px; /* kit side-by-side: 132 + 8 + 132 = 272 */
+}
+
+.ad-alert-actions-row {
+  flex-direction: row;
+}
+
+.ad-alert-button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px; /* Sketch action instances 132x48, gap 8 */
+  padding: 13px 16px;
+  border: 0;
+  border-radius: var(--ad-radius-capsule);
+  background: var(--ad-tertiary-fill);
+  font: 500 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  color: var(--ad-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Sketch actions are separate capsule buttons; no hairline separators. */
+
+.ad-alert-button:active {
+  background: var(--ad-secondary-fill);
+}
+
+.ad-alert-button-emphasis {
+  /* Kit Primary: Glass Prominent tint (white 67% over tint), Semibold. */
+  background:
+    linear-gradient(rgb(255 255 255 / 0.67), rgb(255 255 255 / 0.67)),
+    linear-gradient(var(--ad-tint), var(--ad-tint));
+  background-blend-mode: overlay, normal;
+  color: var(--ad-on-tint);
+  font-weight: 600;
+}
+
+.ad-alert-button-destructive {
+  /* Kit Destructive: red Medium text on the secondary gray capsule
+     (#767680 a=0.12), never a solid red fill. */
+  background: var(--ad-tertiary-fill);
+  color: var(--ad-red);
+}
+
+@keyframes ad-alert-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ad-alert-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-alert-scrim,
+  .ad-alert {
+    animation: none;
+  }
+}
+
+/* macOS 读数：Dialog 圆角16，解锁 Top 内边距上20右40下10左40，
+   Buttons 上12右20下20左20（桌面档）。 */
+.ad-alert { padding: 0; border-radius: var(--ad-mac-dialog-radius); }
+.ad-alert-actions { gap: var(--ad-mac-alert-button-gap); }
+.ad-alert-button { min-height: var(--ad-mac-alert-button-height); padding: 4px 16px; font-size: var(--ad-mac-font-size); line-height: 18px; }
+.ad-alert-text { padding: var(--ad-mac-dialog-top-padding); }
+.ad-alert-actions { padding: var(--ad-mac-dialog-buttons-padding); }
+.ad-alert { border: none; } /* row buttons flex 1 1 0: 132 each at 300 wide, shrink fluidly below */

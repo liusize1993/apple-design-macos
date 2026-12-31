@@ -1,0 +1,302 @@
+/* Sheet — Sketch grabber 60x4 at y=5, style radius 2
+   (fixedRadius 2.5 retained in readings); large sheet top radius 38.
+   Sheet 挂在 body 上，宿主顶栏底栏留白要靠 --ad-host-top-inset 与
+   --ad-host-bottom-inset 传入，没传时退回安全区。限高留出顶部一条
+   背景，内容在 Sheet 内滚动，底部不被宿主栏压住。 */
+.ad-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  padding-top: var(--ad-host-top-inset, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--ad-host-bottom-inset, env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--ad-sheet-scrim, var(--ad-scrim));
+  animation: ad-sheet-fade 0.3s ease-out;
+}
+
+.ad-sheet {
+  box-sizing: border-box;
+  min-height: 0;
+  width: min(640px, 100%);
+  /* Never taller than the visible scrim area minus a top strip, even
+     if dvh disagrees with the embedded webview height (2026-12-27). */
+  max-height: calc(100% - 62px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ad-sheet-radius) var(--ad-sheet-radius) 0 0;
+  background: var(--ad-background);
+  color: var(--ad-label);
+  /* Kit Large: white fill, shadow black 18% blur 50 y15, no inset. */
+  box-shadow: 0 15px 50px rgb(0 0 0 / 0.18);
+  overflow: hidden;
+  animation: ad-sheet-in 0.42s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-sheet-grabber-zone {
+  position: relative;
+  position: relative;
+  z-index: 2;
+  flex: none;
+  /* Sketch Top - Sheet toolbar is 70 high: grabber 60x4 at y=5,
+     title y=27 height 22, leading button x=16. */
+  padding: 5px 16px 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ad-sheet-grabber-zone:active {
+  cursor: grabbing;
+}
+
+/* Kit Top - Sheet toolbar is a fixed 70 high: grabber, title and
+   the 44x44 actions at y=16 all live inside it, content scrolls
+   below it and never under the buttons. */
+.ad-sheet-grabber-zone--toolbar {
+  min-height: 70px;
+  box-sizing: border-box;
+}
+
+/* Scroll edge: hairline under the fixed toolbar once content
+   scrolls, above the fixed footer while more content is below. */
+.ad-sheet--scrolled .ad-sheet-grabber-zone {
+  box-shadow: 0 0.5px 0 var(--ad-separator);
+}
+.ad-sheet--more-below .ad-sheet-footer {
+  box-shadow: 0 -0.5px 0 var(--ad-separator);
+}
+
+.ad-sheet-toolbar-action {
+  position: absolute;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+}
+.ad-sheet-toolbar-action--leading { left: 16px; }
+.ad-sheet-toolbar-action--trailing { right: 16px; }
+
+/* Kit inspector buttons: 44 circle, gray #787880 16% close /
+   blue primary, 17 medium glyph. */
+.ad-sheet-action {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(120 120 128 / 0.16);
+  /* Kit Close Button glyph color #1a1a1a, 17 medium. */
+  color: #1a1a1a;
+  font: 500 17px/1 var(--ad-font);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ad-sheet-action svg {
+  /* Kit glyph frame 23x22 centered in the 44 circle. */
+  width: 23px;
+  height: 22px;
+}
+.ad-sheet-action--primary {
+  background: var(--ad-blue);
+  color: #fff;
+}
+.ad-sheet-action:active { opacity: 0.6; }
+
+.ad-sheet-grabber {
+  width: 60px;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 2px;
+  background: #cfcfcf;
+}
+
+/* Apple sheet title: 17 semibold centered, whatever element the
+   caller passes in inherits it (a nested heading must not upscale). */
+.ad-sheet-title {
+  margin-top: 18px; /* grabber bottom 9 to title top 27 */
+  /* kit title frame x=68 w=267 on 402: clears the 44 actions */
+  padding-inline: 52px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: 600 17px/22px var(--ad-font);
+  letter-spacing: -0.43px;
+  text-align: center;
+}
+
+.ad-sheet-title * {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* One 16px inset grid for title, content card and footer. The sheet
+   owns the inset; a List inside must not add its page margin again
+   (16 + 20 put the card at 36px while the footer sat at 16px). */
+.ad-sheet-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Content inset 16 matches grouped list margin and sheet
+     toolbar leading x=16; 16 margin below the fixed toolbar and
+     above the sheet bottom / fixed footer. */
+  padding: 16px 16px max(24px, calc(16px + env(safe-area-inset-bottom)));
+}
+
+.ad-sheet-content > .ad-list {
+  padding-top: 0;
+  padding-bottom: 16px;
+}
+
+.ad-sheet-content > .ad-list .ad-list-section {
+  margin-inline: 0;
+}
+
+/* Grouped list in a sheet: the grouped background runs full
+   bleed like an iOS settings sheet, cards keep the 16 inset. */
+.ad-sheet-content > .ad-list--grouped,
+.ad-sheet-content > .ad-list--insetGrouped {
+  margin-inline: -16px;
+  padding-inline: 0;
+}
+.ad-sheet-content > .ad-list--grouped .ad-list-section,
+.ad-sheet-content > .ad-list--insetGrouped .ad-list-section {
+  margin-inline: 16px;
+}
+
+
+.ad-sheet--has-footer .ad-sheet-content {
+  padding-bottom: 8px;
+}
+
+/* Pinned actions inside the sheet surface: sheet background extends
+   behind the footer, the scroll area ends above it, and nothing but
+   the safe area sits below it. No Apple kit sheet footer exists;
+   checked 2026-12-27 against Konsta 5.6.0 (bottom Toolbar px-16,
+   pb safe+16, inner height 48, gap 16), Framework7 9.4.0 (toolbar
+   inner padding 16, large button 48) and Ionic 9.1.2 iOS (footer
+   toolbar safe-area bottom, default button ~53). Consensus: side
+   inset 16, bottom safe+16, large action height 48-53 (ours keeps
+   the kit-measured Buttons Large 50). Top padding 16 matches the
+   bottom and Konsta Block vertical padding. */
+.ad-sheet-footer {
+  flex: none;
+  margin-top: auto;
+  background: var(--ad-background);
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Side-by-side actions share the width with a 16 gap (Konsta
+   toolbar gap). A single wrapper child is left untouched. */
+.ad-sheet-footer:has(> :nth-child(2)) {
+  display: flex;
+  gap: 16px;
+}
+
+.ad-sheet-footer:has(> :nth-child(2)) > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@keyframes ad-sheet-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ad-sheet-in {
+  from { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-sheet-scrim,
+  .ad-sheet {
+    animation: none;
+  }
+}
+
+/* Medium detent (kit Sheets/Light/iPhone/Medium Detent): inset 8 on
+   sides and bottom, radius 34 all corners, Liquid Glass Regular
+   (#cccccc 70% + #bfbfbf 10%, blur 15, saturation 1.4). */
+.ad-sheet--medium {
+  width: min(624px, calc(100% - 16px));
+  margin-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  border-radius: 34px;
+  background: var(--ad-glass-regular);
+  background-blend-mode: var(--ad-glass-blend);
+  -webkit-backdrop-filter: blur(15px) saturate(140%);
+  backdrop-filter: blur(15px) saturate(140%);
+}
+.ad-sheet-scrim--contained .ad-sheet--medium { width: calc(100% - 16px); }
+
+/* Inspector detent (kit Sheets/Light/iPhone/Inspector): inset 8,
+   radius 34, 460 high, white 70% + #bfbfbf 10% glass. */
+.ad-sheet--inspector {
+  width: min(624px, calc(100% - 16px));
+  margin-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  border-radius: 34px;
+  background:
+    linear-gradient(rgb(191 191 191 / 0.1), rgb(191 191 191 / 0.1)),
+    linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.7));
+  -webkit-backdrop-filter: blur(15px) saturate(140%);
+  backdrop-filter: blur(15px) saturate(140%);
+}
+.ad-sheet-scrim--contained .ad-sheet--inspector { width: calc(100% - 16px); }
+
+/* Responsive: on iPad/desktop the sheet becomes a centered dialog.
+   Kit iPad sheet radius is 32 (936x770 on 1210x834). */
+@media (min-width: 768px) {
+  .ad-sheet-scrim { align-items: center; padding: 24px; }
+  .ad-sheet { width: min(560px, 100%); border-radius: 32px; max-height: calc(100% - 48px); }
+  .ad-sheet--medium, .ad-sheet--inspector { margin-bottom: 0; }
+}
+
+/* macOS 逐页读数：Sheet 圆角16（桌面档；300×300 为示例尺寸不锁宽高）。
+   Only under an explicit macOS form factor, never by viewport width:
+   an iOS sheet in a desktop browser keeps the iOS top radius. */
+.ad-sheet { border-radius: var(--ad-mac-sheet-radius); }
+
+/* Contained presentation (Sheet container prop): scrim fills the
+   host element (e.g. a 390 phone frame), sheet stays inside it. */
+.ad-sheet-scrim--contained {
+  position: absolute;
+  z-index: 50;
+}
+
+/* Forced iOS sheet presentation at any width: bottom-anchored,
+   full container width, top radius only. Overrides the >=768px
+   centered-dialog rule above. */
+.ad-sheet-scrim--sheet {
+  align-items: flex-end;
+  padding-top: var(--ad-host-top-inset, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--ad-host-bottom-inset, env(safe-area-inset-bottom, 0px));
+  padding-inline: 0;
+}
+.ad-sheet-scrim--sheet .ad-sheet {
+  width: min(640px, 100%);
+  border-radius: var(--ad-sheet-radius) var(--ad-sheet-radius) 0 0;
+  max-height: calc(100% - 62px);
+}
+.ad-sheet-scrim--contained .ad-sheet {
+  width: 100%;
+}
+.ad-sheet-scrim--sheet .ad-sheet--medium,
+.ad-sheet-scrim--contained .ad-sheet--medium,
+.ad-sheet-scrim--sheet .ad-sheet--inspector,
+.ad-sheet-scrim--contained .ad-sheet--inspector {
+  width: calc(100% - 16px);
+  border-radius: 34px;
+}
+
+
+
+[data-ad-appearance="dark"] .ad-sheet-grabber { background: #333333; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-sheet-grabber { background: #333333; }
+}

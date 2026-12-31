@@ -1,0 +1,77 @@
+/* Popover — width retains Figma Dimensions 320. Sketch iPad example
+   background is 102x102 radius 13 with Material Thick fills, unlike
+   Menu Liquid Glass; component radius uses that Sketch reading. */
+.ad-popover-trigger {
+  display: inline-flex;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-popover-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+}
+
+.ad-popover {
+  position: fixed;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: none; /* kit background has no border; .ad-glass adds one */
+  border-radius: 13px;
+  background: var(--ad-material-thick);
+  background-blend-mode: var(--ad-material-blend);
+  -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  color: var(--ad-label);
+  transform-origin: top center;
+  animation: ad-popover-in 0.25s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-popover-above {
+  transform-origin: bottom center;
+}
+
+.ad-popover-content {
+  padding: 16px;
+  font: var(--ad-text-body);
+  letter-spacing: -0.43px;
+}
+
+/* Arrow: rotated square sharing the glass fill, pointing up by default. */
+.ad-popover-arrow {
+  /* Kit cartouche arrow 56x13, not a rotated diamond. */
+  position: absolute;
+  top: -13px;
+  width: 56px;
+  height: 13px;
+  margin-left: -28px;
+  background: var(--ad-material-thick);
+  -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  clip-path: path("M0 13 C14 13 20 0 28 0 C36 0 42 13 56 13 Z");
+}
+
+.ad-popover-above .ad-popover-arrow {
+  top: auto;
+  bottom: -13px;
+  transform: rotate(180deg);
+}
+
+@keyframes ad-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-popover {
+    animation: none;
+  }
+}
+
+/* 桌面档：macOS 解锁读数 Popover 阴影同 Menu bottom，圆角20。 */
+.ad-popover { border-radius: var(--ad-mac-popover-radius); box-shadow: var(--ad-mac-shadow-menu); }
+.ad-popover { box-shadow: 0 10px 100px rgb(0 0 0 / 0.3); } /* kit Shadow group: black 30% blur 100 y10, no inset */

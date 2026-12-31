@@ -1,0 +1,115 @@
+/* Notification — iOS 27 kit System page, re-measured 2026-12-27:
+   banner master 300x62.333, on iPhone 402 at x=16 width 370
+   (16 side margins), radius 22 smoothing .6, fill #f8f8f8 at 12%,
+   custom glass blur 3 / saturation 1 / distortion .2 / depth .5,
+   shadow y8 blur15 black 2%. Icon 38.333 at 14/12, text x=62.333,
+   right inset 14; title 15 semibold, description/time 15 regular,
+   time gray 60%. CSS has no distortion; blur/saturate approximated. */
+.ad-notification {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1200;
+  width: min(370px, calc(100vw - 32px));
+  min-height: 62.333px;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* icon 14+38.333, text x62.333 */
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: rgb(248 248 248 / 0.12);
+  -webkit-backdrop-filter: blur(3px) saturate(100%);
+  backdrop-filter: blur(3px) saturate(100%);
+  border: none; /* .ad-glass border is not in the kit banner */
+  box-shadow: 0 8px 15px rgb(0 0 0 / 0.02); /* kit shadow y8 blur15 black 2% */
+  color: var(--ad-label);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: ad-notification-in 0.45s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-notification-icon {
+  flex: none;
+  width: 38.333px;
+  height: 38.333px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--ad-gray5);
+  color: var(--ad-on-tint);
+  font-size: 20px;
+}
+
+.ad-notification-icon > svg,
+.ad-notification-icon > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-notification-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ad-notification-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ad-notification-title {
+  flex: 1;
+  min-width: 0;
+  font: 600 15px/17px var(--ad-font);
+  letter-spacing: -0.24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ad-notification-time {
+  flex: none;
+  font: 400 15px/17px var(--ad-font);
+  letter-spacing: -0.24px;
+  color: rgb(153 153 153);
+}
+
+.ad-notification-message {
+  font: 400 15px/18px var(--ad-font);
+  letter-spacing: -0.24px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes ad-notification-in {
+  from {
+    opacity: 0;
+    transform: translateY(-130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-notification {
+    animation: none;
+  }
+}
+
+/* Responsive: iPad kit banner is 424 wide; cap there on wide screens. */
+@media (min-width: 768px) {
+  .ad-notification { width: min(424px, calc(100vw - 32px)); }
+}
+
+/* macOS 读数：Notification 344×77，内边距 10/14/12/12（顺序照读数），gap8，解锁圆角20。 */
+.ad-notification { width: min(var(--ad-mac-notification-width), calc(100vw - 16px)); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
+
+.ad-notification { width: min(var(--ad-mac-notification-width), 100%); max-width: var(--ad-mac-notification-width); min-height: var(--ad-mac-notification-height); padding: 10px 14px 12px 12px; gap: 8px; border-radius: var(--ad-mac-notification-radius); }
+

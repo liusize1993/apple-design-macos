@@ -1,0 +1,160 @@
+/* Menu — Sketch iPhone: width 250, radius 32, padding 10,
+   item 42 high, Regular 17; iPad: width 238, radius 32, padding 8,
+   item 38 high, Regular 15. Component uses iPhone values by default. */
+.ad-menu-trigger {
+  display: inline-flex;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+}
+
+.ad-menu {
+  position: fixed;
+  border-radius: 32px;
+  overflow: hidden;
+  padding: 10px;
+  color: var(--ad-label);
+  transform-origin: top left;
+  animation: ad-menu-in 0.22s cubic-bezier(0.32, 0.72, 0.35, 1);
+}
+
+.ad-menu-above {
+  transform-origin: bottom left;
+}
+
+.ad-menu-section {
+  /* Kit Section Title: 210x27, label x12 y2, Medium 13/15 #999999 */
+  min-height: 27px;
+  padding: 2px 12px 10px;
+  margin-inline: 6px;
+  font: 500 13px/15px var(--ad-font);
+  color: var(--ad-vibrant-label-secondary);
+}
+
+.ad-menu-item {
+  display: flex;
+  align-items: center;
+  /* Kit item: 210 wide at card x16 (pad 10 + margin 6), symbol slot
+     28 at x10, label x48, so gap 10 after the 28 slot. */
+  gap: 10px;
+  width: calc(100% - 12px); /* fluid; kit BG selection is 210 at x16 in the 250 card */
+  margin-inline: 6px;
+  min-height: 42px;
+  padding: 11px 10px;
+  border: 0;
+  background: transparent;
+  font: 400 17px/20px var(--ad-font); /* kit Regular 17/20 */
+  color: var(--ad-label);
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ad-menu-item:active:not(:disabled) {
+  background: var(--ad-fill);
+}
+
+.ad-menu-item:disabled {
+  color: var(--ad-tertiary-label);
+  cursor: default;
+}
+
+.ad-menu-item-destructive {
+  color: var(--ad-red);
+}
+
+.ad-menu-check {
+  /* Kit selectable: check 14 wide at x10, symbol x30, label x68.
+     With item padding-left 10 and gap 10: 10+14+10+28+10 = label x72;
+     pull the check slot 4 left via negative margin to land on 68. */
+  flex: none;
+  width: 14px;
+  margin-right: -4px;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--ad-label);
+}
+
+.ad-menu-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.ad-menu-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; /* kit symbol slot 28x20, glyph Regular 17 */
+  height: 20px;
+  font-size: 17px;
+}
+
+.ad-menu-icon > svg {
+  width: 20px;
+  height: 20px;
+}
+.ad-menu-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ad-menu-separator {
+  /* Kit Separator: 210x21, rect x8 y10 w202 h1 fill #e6e6e6 */
+  height: 1px;
+  margin: 10px 14px;
+  background: #e6e6e6;
+}
+[data-ad-appearance="dark"] .ad-menu-separator { background: #333333; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-menu-separator { background: #333333; }
+}
+
+@keyframes ad-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-menu {
+    animation: none;
+  }
+}
+
+/* iPad kit: card 238 wide radius 32 padding 8, item 38 high
+   Regular 15/18, section Medium 12, separator 17 high. */
+@media (min-width: 768px) {
+  .ad-menu { padding: 8px; }
+  .ad-menu-item { min-height: 38px; padding: 10px 8px; font-size: 15px; line-height: 18px; }
+  .ad-menu-section { font-size: 12px; line-height: 14px; padding: 6px 6px 7px; }
+  .ad-menu-separator { margin: 8px 12px; }
+}
+
+/* Desktop: Sketch macOS Regular menu container 244 wide, radius 12,
+   fill #E6E6E68C Light / #5A5A5A80 Dark, item 212x24 at x=16.
+   Edge is a 0.5-spread shadow, not a Sketch border. */
+.ad-menu { padding: 5px 0; } /* macOS Items 区上下内缩5 推算 */
+.ad-menu-separator { margin: 5.25px 0; } /* macOS Separator 高11 */
+.ad-menu-item { min-height: var(--ad-mac-menu-height); padding: 0 12px; font-size: var(--ad-mac-font-size); line-height: 18px; }
+.ad-menu-section { font-size: var(--ad-mac-font-size); }
+
+.ad-menu { padding: 5px 0; }
+.ad-menu-separator { margin: 5.25px 0; }
+
+
+/* Figma edge color #DBDBDB is retained; Sketch supplies radius 12,
+   fill, and 0.5 shadow spread. Item x inset differs: Figma 12,
+   Sketch example 16; component retains Figma inset token. */
+.ad-menu { width: min(var(--ad-mac-menu-width), calc(100vw - 16px)); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
+.ad-menu-item { padding: 0 var(--ad-mac-menu-inset-x); }
+
+.ad-menu { width: min(var(--ad-mac-menu-width), 100%); padding: var(--ad-mac-menu-inset-y) 0; border: var(--ad-mac-menu-border-width) solid var(--ad-mac-menu-border); border-radius: var(--ad-mac-menu-radius); background: var(--ad-mac-menu-fill); box-shadow: var(--ad-mac-shadow-menu); }
+
