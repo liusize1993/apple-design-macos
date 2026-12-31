@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Dialog } from "../Dialog";
 
 describe("Dialog", () => {
@@ -59,4 +59,29 @@ describe("Dialog", () => {
 
     expect(onClose).not.toHaveBeenCalled();
   });
+  it("退出动画：open 变 false 后先保留关闭态，400ms 后卸载", () => {
+    vi.useFakeTimers();
+    try {
+      const props = {
+        title: "动画弹窗",
+        actions: [{ label: "好" }],
+        onClose: vi.fn(),
+      };
+      const { rerender, container } = render(<Dialog open {...props} />);
+      act(() => {
+        vi.advanceTimersByTime(50);
+      });
+      rerender(<Dialog open={false} {...props} />);
+      // 退出中：仍在 DOM，带关闭态 class（scale 0.85 + opacity 0）。
+      expect(screen.getByText("动画弹窗")).toBeTruthy();
+      expect(container.ownerDocument.querySelector(".ad-dialog-closed")).toBeTruthy();
+      act(() => {
+        vi.advanceTimersByTime(400);
+      });
+      expect(screen.queryByText("动画弹窗")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
 });

@@ -12,7 +12,8 @@
   padding: calc(24px + var(--ad-host-top-inset, 0px)) 24px
     calc(24px + var(--ad-host-bottom-inset, 0px));
   background: var(--ad-scrim);
-  animation: ad-dialog-fade 0.25s ease-out;
+  /* 遮罩淡入淡出：照 Konsta UI（MIT）Dialog backdrop duration-400。 */
+  transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .ad-dialog {
@@ -26,7 +27,10 @@
   -webkit-backdrop-filter: blur(30px) saturate(140%);
   backdrop-filter: blur(30px) saturate(140%);
   color: var(--ad-label);
-  animation: ad-dialog-in 0.3s cubic-bezier(0.32, 0.72, 0.35, 1);
+  /* 卡片缩放淡入淡出：照 Konsta UI（MIT）Dialog duration-400，关闭态 scale(0.85)。 */
+  transition:
+    opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .ad-dialog-text {
@@ -99,21 +103,23 @@
   color: var(--ad-red);
 }
 
-@keyframes ad-dialog-fade {
-  from { opacity: 0; }
+.ad-dialog-scrim-closed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-@keyframes ad-dialog-in {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
+.ad-dialog-closed {
+  opacity: 0;
+  transform: scale(0.85);
+  visibility: hidden;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ad-dialog-scrim,
   .ad-dialog {
-    animation: none;
+    transition: none;
   }
 }
 

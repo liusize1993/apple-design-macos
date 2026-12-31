@@ -53,6 +53,7 @@ export default () => {
 | open | 否 | `boolean` |
 | onClose | 否 | `() => void` |
 | anchorRect | 否 | `PopoverAnchorRect` |
+| anchorElement | 否 | `Element \| null` |
 | width | 否 | `number` |
 | variant | 否 | `PopoverVariant` |
 | maskClosable | 否 | `boolean` |

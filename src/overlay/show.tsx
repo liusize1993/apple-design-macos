@@ -1,8 +1,18 @@
 import type { ReactNode } from "react";
-import { Dialog, type DialogProps, type DialogAction } from "../components/Dialog";
+import {
+  Dialog,
+  DIALOG_ANIMATION_MS,
+  type DialogProps,
+  type DialogAction,
+} from "../components/Dialog";
 import { Sheet, type SheetProps } from "../components/Sheet";
 import { Menu, type MenuProps, type MenuItem, type MenuAnchorRect } from "../components/Menu";
-import { Popover, type PopoverProps, type PopoverAnchorRect } from "../components/Popover";
+import {
+  Popover,
+  POPOVER_EXIT_MS,
+  type PopoverProps,
+  type PopoverAnchorRect,
+} from "../components/Popover";
 import { Notification, type NotificationProps } from "../components/Notification";
 import { Toast, type ToastProps } from "../components/Toast";
 import { mountOverlay, type OverlayHandle } from "./mount";
@@ -116,7 +126,7 @@ export function showDialog(
 
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
   const handle = mountOverlay<OverlayResult<DialogAction>>(
-    (close, container) => {
+    (close, container, closing) => {
       const actions = rest.actions.map((action) => ({
         ...action,
         onClick: () => {
@@ -128,7 +138,7 @@ export function showDialog(
       return (
         <Dialog
           {...rest}
-          open
+          open={!closing}
           actions={actions}
           container={container}
           onClose={() => {
@@ -147,6 +157,8 @@ export function showDialog(
       onDidDismiss,
       escapeClosable: true,
       escapeResult: { action: null, reason: "escape" },
+      // 退出动画播完才卸载、resolve（照 Konsta Dialog duration-400）。
+      exitDurationMs: DIALOG_ANIMATION_MS,
     },
   );
 
@@ -271,7 +283,7 @@ export type ShowPopoverOptions = {
   width?: PopoverProps["width"];
   maskClosable?: PopoverProps["maskClosable"];
   className?: string;
-};
+} & OverlayDismissOptions<OverlayResult<null>>;
 
 // 显示 Popover。
 export function showPopover(options: ShowPopoverOptions): OverlayHandle<void> {
@@ -280,11 +292,14 @@ export function showPopover(options: ShowPopoverOptions): OverlayHandle<void> {
     ? options.children
     : options.content;
 
+  const anchorElement =
+    "getBoundingClientRect" in options.anchor ? options.anchor : null;
   return mountOverlay<void>(
-    (close, container) => (
+    (close, container, closing) => (
       <Popover
-        open
+        open={!closing}
         anchorRect={anchorRect}
+        anchorElement={anchorElement}
         width={options.width}
         maskClosable={options.maskClosable}
         className={options.className}
@@ -295,10 +310,17 @@ export function showPopover(options: ShowPopoverOptions): OverlayHandle<void> {
       </Popover>
     ),
     {
-      anchor: "getBoundingClientRect" in options.anchor
-        ? options.anchor
-        : null,
+      anchor: anchorElement,
       escapeClosable: true,
+      canDismiss: options.canDismiss,
+      onWillDismiss: options.onWillDismiss
+        ? () => options.onWillDismiss?.({ action: null, reason: "mask" })
+        : undefined,
+      onDidDismiss: options.onDidDismiss
+        ? () => options.onDidDismiss?.({ action: null, reason: "mask" })
+        : undefined,
+      // 退出动画播完才卸载、resolve（Framework7 out 300ms）。
+      exitDurationMs: POPOVER_EXIT_MS,
     },
   );
 }

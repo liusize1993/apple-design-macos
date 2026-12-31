@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Popover } from "../Popover";
 
 describe("Popover", () => {
@@ -15,8 +15,18 @@ expect(screen.queryByText("气泡内容")).toBeNull();
 fireEvent.click(screen.getByText("提示"));
 expect(screen.getByText("气泡内容")).toBeTruthy();
 
-fireEvent.click(screen.getByText("提示"));
-expect(screen.queryByText("气泡内容")).toBeNull();
+vi.useFakeTimers();
+try {
+  fireEvent.click(screen.getByText("提示"));
+  // 退出动画中仍保留，300ms 后卸载。
+  expect(screen.getByText("气泡内容")).toBeTruthy();
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+  expect(screen.queryByText("气泡内容")).toBeNull();
+} finally {
+  vi.useRealTimers();
+}
 
 });
 
@@ -92,4 +102,27 @@ expect(portalRoot.textContent).toContain("容器内内容");
 document.body.removeChild(portalRoot);
 
 });
+it("退出动画：受控 open 变 false 后保留关闭态，300ms 后卸载", () => {
+  vi.useFakeTimers();
+  try {
+    const props = {
+      anchorRect: { top: 0, left: 0, bottom: 40, right: 100, width: 100, height: 40 },
+      onClose: vi.fn(),
+    };
+    const { rerender } = render(<Popover open {...props}>动画气泡</Popover>);
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+    rerender(<Popover open={false} {...props}>动画气泡</Popover>);
+    expect(screen.getByText("动画气泡")).toBeTruthy();
+    expect(document.querySelector(".ad-popover-closed")).toBeTruthy();
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(screen.queryByText("动画气泡")).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 });
