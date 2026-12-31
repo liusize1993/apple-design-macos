@@ -26,7 +26,7 @@ const PLATFORM_ONLY = {
 const PROP_EXCEPTIONS = {
   AlertProps: { iosOnly: ["inputs"], macosOnly: [], 理由: "待同步：iOS Alert 文本输入框，macOS 未加" },
   CheckboxProps: { iosOnly: [], macosOnly: ["indeterminate"], 理由: "平台差异：macOS 半选状态，iOS 无此形态" },
-  ListRowProps: { iosOnly: ["swipeActions", "fullSwipe"], macosOnly: [], 理由: "平台差异：触摸滑动操作，桌面不用" },
+  ListRowProps: { iosOnly: ["swipe"], macosOnly: [], 理由: "平台差异：触摸滑动操作组，桌面不用" },
   MenuProps: { iosOnly: ["quickActions"], macosOnly: [], 理由: "待同步：iOS Menu 快捷操作行，macOS 未加" },
   PopoverProps: { iosOnly: ["variant"], macosOnly: [], 理由: "待同步：iOS Popover 箭头方向 variant，macOS 未加" },
   SearchFieldProps: { iosOnly: ["cancel"], macosOnly: ["showCancel", "cancelLabel", "onCancel", "onFocus", "onBlur"], 理由: "待同步：iOS cancel 对象收拢，macOS 仍平铺（13 prop 超限）" },
@@ -39,7 +39,6 @@ const PROP_EXCEPTIONS = {
 
 // prop 上限 12 的既有超限（与上方待同步项对应，收拢后删除）
 const PROP_LIMIT_EXCEPTIONS = {
-  ListRowProps: "iOS 15/macOS 13，含滑动操作，待拆分",
   SearchFieldProps: "macOS 13，待 cancel 对象收拢",
   SheetProps: "macOS 15，待 actions/chrome 收拢",
   TextFieldProps: "macOS 19，待 input 对象收拢",

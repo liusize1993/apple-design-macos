@@ -76,8 +76,10 @@ export type ListRowAccessory = "chevron" | "checkmark" | "detail" | "none";
 /** Row layout type of a {@link ListRow}. */
 export type ListRowVariant = "value" | "button";
 
-/** Row height of a {@link ListRow}: regular 52pt, tall 64pt (with subtitle). */
-export type ListRowHeight = "regular" | "tall";
+/** 行首图标：节点，或带背景色的配置对象（iconBackground 已删除并入此处，与 iOS 同口径）。 */
+export type ListRowIcon =
+  | ReactNode
+  | { content: ReactNode; background?: string };
 
 /** Props for {@link ListRow}. */
 export interface ListRowProps {
@@ -87,22 +89,12 @@ export interface ListRowProps {
   subtitle?: ReactNode;
   /** Right-aligned secondary value text, e.g. the current setting. */
   value?: ReactNode;
-  /**
-   * Leading icon node (an SVG glyph), rendered white inside a 29pt rounded
-   * square. Pair with {@link ListRowProps.iconBackground}.
-   */
-  icon?: ReactNode;
-  /** Background color of the icon square, e.g. `"var(--ad-blue)"`. */
-  iconBackground?: string;
+  /** 左侧图标（29×29 圆角方块），或 { content, background } 配置对象。 */
+  icon?: ListRowIcon;
   /** Trailing glyph: chevron, checkmark, detail (ⓘ) or none. Default `"none"`. */
   accessory?: ListRowAccessory;
   /** Custom trailing node (e.g. a Toggle), rendered before the accessory. */
   trailing?: ReactNode;
-  /**
-   * Row height. Defaults to `"tall"` when a subtitle is present,
-   * otherwise `"regular"`.
-   */
-  height?: ListRowHeight;
   /**
    * `"value"` (default) is a normal row; `"button"` centers tint-colored
    * text like an action row (kit Forms text: "Button").
@@ -185,18 +177,24 @@ export function ListRow({
   subtitle,
   value,
   icon,
-  iconBackground,
   accessory = "none",
   trailing,
-  height,
   variant = "value",
   destructive = false,
   disabled = false,
   onClick,
   className,
 }: ListRowProps) {
-  const resolvedHeight: ListRowHeight =
-    height ?? (subtitle != null ? "tall" : "regular");
+  // 行高由副标题决定（height prop 已删除，与 iOS 同口径）。
+  const resolvedHeight = subtitle != null ? "tall" : "regular";
+  const iconNode =
+    icon != null && typeof icon === "object" && "content" in icon
+      ? icon.content
+      : icon;
+  const iconBackground =
+    icon != null && typeof icon === "object" && "content" in icon
+      ? icon.background
+      : undefined;
   const interactive = onClick != null && !disabled;
   const classes = [
     "ad-list-row",
@@ -235,7 +233,7 @@ export function ListRow({
         <>
           {icon != null && (
             <span className="ad-list-row__icon" style={iconStyle}>
-              {icon}
+              {iconNode}
             </span>
           )}
           <span className="ad-list-row__text">
