@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Badge } from "@liusize1993/apple-design-macos";
+import { Badge } from "@apple-design/macos";
 
 export default () => (
   <div style={{ display: "flex", gap: 16 }}><Badge count={3} /><Badge count={128} /><Badge variant="dot" /></div>

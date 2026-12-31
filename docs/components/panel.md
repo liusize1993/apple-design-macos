@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Panel, PanelSection, PanelItem } from "@liusize1993/apple-design-macos";
+import { Panel, PanelSection, PanelItem } from "@apple-design/macos";
 
 export default () => (
   <Panel><PanelSection title="Header"><PanelItem title="Title" selected /><PanelItem title="Title" /></PanelSection></Panel>

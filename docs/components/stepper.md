@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Stepper } from "@liusize1993/apple-design-macos";
+import { Stepper } from "@apple-design/macos";
 
 export default () => (
   <Stepper defaultValue={1} />

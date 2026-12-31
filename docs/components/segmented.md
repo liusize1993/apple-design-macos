@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Segmented } from "@liusize1993/apple-design-macos";
+import { Segmented } from "@apple-design/macos";
 
 export default () => (
   <Segmented options={[{ label: "Label" }, { label: "Label" }]} />

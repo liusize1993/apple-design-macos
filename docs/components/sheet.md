@@ -18,7 +18,7 @@ group:
 ### 函数式调用
 
 ```tsx
-import { Button, Sheet, showSheet } from "@liusize1993/apple-design-macos";
+import { Button, Sheet, showSheet } from "@apple-design/macos";
 
 export default () => (
   <Button onClick={() => showSheet({ title: "Title", children: <p>Label</p> })}>Play</Button>

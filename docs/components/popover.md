@@ -18,7 +18,7 @@ group:
 ### 函数式调用
 
 ```tsx
-import { Button, Popover, showPopover } from "@liusize1993/apple-design-macos";
+import { Button, Popover, showPopover } from "@apple-design/macos";
 
 export default () => (
   <Button onClick={(e) => showPopover({ anchor: e.currentTarget, content: <p>Label</p> })}>Play</Button>

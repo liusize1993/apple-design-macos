@@ -18,7 +18,7 @@ iOS 打勾圈样式的单选框。
 ### 基本用法
 
 ```tsx
-import { Radio } from "@liusize1993/apple-design-macos";
+import { Radio } from "@apple-design/macos";
 
 export default () => (
   <Radio defaultChecked>Label</Radio>

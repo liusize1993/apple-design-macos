@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { PopUpButton } from "@liusize1993/apple-design-macos";
+import { PopUpButton } from "@apple-design/macos";
 
 export default () => (
   <PopUpButton options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} value="a" onChange={() => {}} />

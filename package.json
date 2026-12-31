@@ -152,7 +152,7 @@
   "license": "MIT",
   "main": "./dist-lib/apple-design-macos.js",
   "module": "./dist-lib/apple-design-macos.js",
-  "name": "@liusize1993/apple-design-macos",
+  "name": "@apple-design/macos",
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

@@ -18,7 +18,7 @@ macOS 窗口框，红绿灯与标题栏。
 ### 基本用法
 
 ```tsx
-import { Window } from "@liusize1993/apple-design-macos";
+import { Window } from "@apple-design/macos";
 
 export default () => (
   <Window title="Title"><p>Label</p></Window>

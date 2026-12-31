@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { ComboBox } from "@liusize1993/apple-design-macos";
+import { ComboBox } from "@apple-design/macos";
 
 export default () => (
   <ComboBox options={[{ value: "a", label: "Label" }, { value: "b", label: "Label" }]} placeholder="Label" />

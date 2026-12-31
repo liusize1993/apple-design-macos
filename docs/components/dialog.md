@@ -18,7 +18,7 @@ group:
 ### 函数式调用
 
 ```tsx
-import { Button, Dialog, showDialog } from "@liusize1993/apple-design-macos";
+import { Button, Dialog, showDialog } from "@apple-design/macos";
 
 export default () => (
   <Button onClick={() => showDialog({ title: "Title", message: "Message", actions: [{ label: "Label" }] })}>Play</Button>

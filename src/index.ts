@@ -2,7 +2,7 @@
  * Apple Design macOS — macOS 27 桌面端组件库（React 19）。
  * 从 @liusize1993/apple-design 27.0.19 拆分，桌面密度为默认量值，
  * 不再需要 data-ad-form-factor 开关。
- * 样式只引一次：`import "@liusize1993/apple-design-macos/style.css"`。
+ * 样式只引一次：`import "@apple-design/macos/style.css"`。
  */
 import "./base.css";
 import "./tokens.mac.css";

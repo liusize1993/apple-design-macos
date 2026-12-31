@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Table } from "@liusize1993/apple-design-macos";
+import { Table } from "@apple-design/macos";
 
 export default () => (
   <Table columns={[{ id: "a", label: "Title", render: (r) => r.a }]} rows={[{ a: "Label" }, { a: "Label" }]} rowKey={(r) => r.a} />

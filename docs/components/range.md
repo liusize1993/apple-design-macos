@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Range } from "@liusize1993/apple-design-macos";
+import { Range } from "@apple-design/macos";
 
 export default () => (
   <Range defaultValue={0.5} />

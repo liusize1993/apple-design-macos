@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Toolbar } from "@liusize1993/apple-design-macos";
+import { Toolbar } from "@apple-design/macos";
 
 export default () => (
   <Toolbar items={[{ label: "Label" }, { label: "Label" }]} />

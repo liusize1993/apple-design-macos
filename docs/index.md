@@ -10,12 +10,12 @@ hero:
 ## 安装
 
 ```bash
-npm install @liusize1993/apple-design-macos
+npm install @apple-design/macos
 ```
 
 ```tsx | pure
-import { Button } from "@liusize1993/apple-design-macos";
-import "@liusize1993/apple-design-macos/style.css";
+import { Button } from "@apple-design/macos";
+import "@apple-design/macos/style.css";
 ```
 
 ## 本地预览

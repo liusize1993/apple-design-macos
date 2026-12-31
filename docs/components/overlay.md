@@ -12,7 +12,7 @@ group:
 变量，在哪儿调用都不会丢。组件式写法仍然可用，见本页最后。
 
 ```tsx
-import { Button, showDialog } from "@liusize1993/apple-design-macos";
+import { Button, showDialog } from "@apple-design/macos";
 export default () => (
   <Button
     onClick={async () => {
@@ -33,7 +33,7 @@ export default () => (
 ## Actions / Sheet / Notification
 
 ```tsx
-import { Button, notify, showActions, showSheet } from "@liusize1993/apple-design-macos";
+import { Button, notify, showActions, showSheet } from "@apple-design/macos";
 export default () => (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
     <Button
@@ -72,7 +72,7 @@ export default () => (
 `showMenu` / `showPopover` 传锚点元素（或它的矩形），从锚点处弹出。
 
 ```tsx
-import { Button, showMenu, showPopover } from "@liusize1993/apple-design-macos";
+import { Button, showMenu, showPopover } from "@apple-design/macos";
 export default () => (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
     <Button
@@ -113,7 +113,7 @@ export default () => (
 
 ```tsx
 import { useState } from "react";
-import { Dialog, Button } from "@liusize1993/apple-design-macos";
+import { Dialog, Button } from "@apple-design/macos";
 export default () => {
   const [open, setOpen] = useState(false);
   return (

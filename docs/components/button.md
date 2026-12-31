@@ -18,24 +18,13 @@ group:
 ### 基本用法
 
 ```tsx
-import { Button } from "@liusize1993/apple-design-macos";
+import { Button } from "@apple-design/macos";
 
 export default () => (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
     <Button>Play</Button>
     <Button variant="gray">Play</Button>
     <Button variant="plain">Play</Button>
-  </div>
-);
-```
-
-### 玻璃样式
-
-```tsx
-import { Button } from "@liusize1993/apple-design-macos";
-
-export default () => (
-  <div style={{ display: "flex", gap: 12, flexWrap: "wrap", padding: 24, borderRadius: 16, background: "linear-gradient(135deg, #7b61ff, #ff6aa9)" }}>
     <Button variant="glass">Label</Button>
     <Button variant="glassProminent">Label</Button>
   </div>
@@ -45,7 +34,7 @@ export default () => (
 ### 尺寸与破坏性
 
 ```tsx
-import { Button } from "@liusize1993/apple-design-macos";
+import { Button } from "@apple-design/macos";
 
 export default () => (
   <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>

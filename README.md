@@ -2,17 +2,17 @@
 
 macOS 27 桌面端组件库（React 19），2026-12-31 自
 `@liusize1993/apple-design` 27.0.19 拆分。PC 端只用这个库，
-手机端用 `@liusize1993/apple-design-ios`，两个库独立版本、独立发布。
+手机端用 `@apple-design/ios`，两个库独立版本、独立发布。
 
 ## 安装与使用
 
 ```bash
-npm install @liusize1993/apple-design-macos
+npm install @apple-design/macos
 ```
 
 ```tsx
-import { Button, Panel, Table, Window } from "@liusize1993/apple-design-macos";
-import "@liusize1993/apple-design-macos/style.css";
+import { Button, Panel, Table, Window } from "@apple-design/macos";
+import "@apple-design/macos/style.css";
 ```
 
 ## 组件（29 个）

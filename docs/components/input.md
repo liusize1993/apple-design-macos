@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Input } from "@liusize1993/apple-design-macos";
+import { Input } from "@apple-design/macos";
 
 export default () => (
   <Input placeholder="Label" />

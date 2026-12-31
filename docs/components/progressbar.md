@@ -18,7 +18,7 @@ group:
 ### 基本用法
 
 ```tsx
-import { Progressbar } from "@liusize1993/apple-design-macos";
+import { Progressbar } from "@apple-design/macos";
 
 export default () => (
   <div style={{ display: "grid", gap: 16 }}><Progressbar variant="linear" value={0.5} /><Progressbar variant="circular" /></div>
