@@ -8,7 +8,7 @@ import "./base.css";
 import "./tokens.mac.css";
 
 export { Button } from "./components/Button";
-export type { ButtonProps } from "./components/Button";
+export type { ButtonProps, ButtonVariant, ButtonSize } from "./components/Button";
 export { Toggle } from "./components/Toggle";
 export type { ToggleProps } from "./components/Toggle";
 export { SegmentedControl } from "./components/SegmentedControl";
@@ -25,7 +25,7 @@ export type { LayoutProps } from "./components/Layout";
 export { List, ListSection, ListRow } from "./components/List";
 export type { ListProps, ListSectionProps, ListRowProps } from "./components/List";
 export { TextField } from "./components/TextField";
-export type { TextFieldProps } from "./components/TextField";
+export type { TextFieldProps, TextFieldInput } from "./components/TextField";
 export { SearchField } from "./components/SearchField";
 export type { SearchFieldProps } from "./components/SearchField";
 export { Picker } from "./components/Picker";
@@ -38,20 +38,20 @@ export { DateTimePicker } from "./components/DateTimePicker";
 export type { DateTimePickerProps } from "./components/DateTimePicker";
 
 export { Alert } from "./components/Alert";
-export type { AlertProps, AlertAction } from "./components/Alert";
+export type { AlertProps, AlertAction, AlertInput } from "./components/Alert";
 export { Sheet } from "./components/Sheet";
 export type { SheetProps } from "./components/Sheet";
 export { Menu } from "./components/Menu";
-export type { MenuProps, MenuItem } from "./components/Menu";
+export type { MenuProps, MenuItem, MenuQuickAction } from "./components/Menu";
 export { Popover } from "./components/Popover";
-export type { PopoverProps } from "./components/Popover";
+export type { PopoverProps, PopoverVariant } from "./components/Popover";
 export { Notification } from "./components/Notification";
 export type { NotificationProps } from "./components/Notification";
 export { EmptyState } from "./components/EmptyState";
 export type { EmptyStateProps } from "./components/EmptyState";
 
 export { Toolbar } from "./components/Toolbar";
-export type { ToolbarProps, ToolbarItem } from "./components/Toolbar";
+export type { ToolbarProps, ToolbarItem, ToolbarSize } from "./components/Toolbar";
 export { Sidebar, SidebarSection, SidebarItem } from "./components/Sidebar";
 export type { SidebarProps, SidebarSectionProps, SidebarItemProps, SidebarTrailing } from "./components/Sidebar";
 export { Badge } from "./components/Badge";
@@ -70,6 +70,10 @@ export type { ComboBoxProps, ComboBoxOption } from "./components/ComboBox";
 
 export { Table } from "./components/Table";
 export type { TableProps, TableColumn } from "./components/Table";
+
+export { useAsyncAction } from "./useAsyncAction";
+export { t } from "./i18n";
+export type { StringKey } from "./i18n";
 
 export { useResource, mutateResource, setResourceData, invalidateResource } from "./data";
 export type { ResourceState, UseResourceOptions } from "./data";

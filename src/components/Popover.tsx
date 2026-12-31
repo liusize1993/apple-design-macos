@@ -1,9 +1,10 @@
+/** Popover 气泡弹窗：锚点定位，函数式 showPopover 优先。 */
 /**
- * Popover — iOS 27 popover (UIPopoverPresentationController, iPad).
- * Material-thick card, radius 13, with a 56x13 cartouche arrow at the
- * anchor. Anchor it with a `trigger` element (self-managed open state)
- * or control it with `open` + `anchorRect`. Flips above the anchor when
- * there is not enough room below.
+ * Popover — 气泡弹窗（UIPopoverPresentationController），桌面量值见 CSS。
+ * Material-thick 卡片，锚点处 cartouche 箭头。
+ * 用 trigger 锚定（自管开合）或 open + anchorRect 受控。
+ * 下方空间不足时翻到锚点上方；variant 指定箭头位置。
+
  */
 import {
   useCallback,
@@ -15,7 +16,7 @@ import {
 import { createPortal } from "react-dom";
 import "./Popover.css";
 
-/** Viewport rect the popover anchors to (e.g. from `getBoundingClientRect`). */
+/** Popover 锚定的视口矩形（如 getBoundingClientRect 的结果）。 */
 export interface PopoverAnchorRect {
   top: number;
   left: number;
@@ -25,26 +26,33 @@ export interface PopoverAnchorRect {
   height: number;
 }
 
-/** Props for {@link Popover}. */
+/** 箭头位置，逐字对应 kit Popovers 12 个母版（Bottom/Top/Leading/Trailing × Leading/Middle/Trailing 或 Top/Middle/Bottom）；auto 按空间翻转。 */
+export type PopoverVariant =
+  | "auto"
+  | "bottomLeading" | "bottomMiddle" | "bottomTrailing"
+  | "topLeading" | "topMiddle" | "topTrailing"
+  | "leadingTop" | "leadingMiddle" | "leadingBottom"
+  | "trailingTop" | "trailingMiddle" | "trailingBottom";
+
+/** Popover 属性。 */
 export interface PopoverProps {
-  /** Popover content. */
+  /** Popover 内容。 */
   children?: ReactNode;
-  /**
-   * Trigger element; tapping it toggles the popover anchored to it.
-   * When given, the popover manages its own open state unless `open` is set.
-   */
+  /** 触发元素；点击切换锚定于它的 Popover。传了且未传 open 时自管开合。 */
   trigger?: ReactNode;
-  /** Controlled open state. Omit to let `trigger` manage it. */
+  /** 受控开合；不传由 trigger 自管。 */
   open?: boolean;
-  /** Called when the popover should close (Esc, outside tap). */
+  /** Popover 应关闭时回调（Esc、点外部）。 */
   onClose?: () => void;
-  /** Anchor rect for controlled use without a trigger. */
+  /** 无 trigger 受控时的锚点矩形。 */
   anchorRect?: PopoverAnchorRect;
-  /** Card width. Default 320. */
+  /** 卡片宽，默认 320。 */
   width?: number;
-  /** Whether tapping outside dismisses. Default `true`. */
+  /** 箭头位置形态，默认 auto。 */
+  variant?: PopoverVariant;
+  /** 点外部是否关闭，默认 true。 */
   maskClosable?: boolean;
-  /** Extra class on the card. */
+  /** 卡片附加 className。 */
   className?: string;
   /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
   container?: HTMLElement | null;
@@ -53,12 +61,15 @@ export interface PopoverProps {
 interface Placement {
   top: number;
   left: number;
-  /** Arrow center offset from the card's left edge. */
+  /** 箭头中心距卡片左边的偏移。 */
   arrowLeft: number;
+  /** Arrow center offset from the card's top edge（左右侧箭头用）。 */
+  arrowTop: number;
   above: boolean;
+  side: "bottom" | "top" | "leading" | "trailing";
 }
 
-/** Anchored popover presented in a portal on `document.body`. */
+/** 锚点 Popover，经 portal 渲染到 document.body。 */
 export function Popover({
   children,
   trigger,
@@ -66,12 +77,13 @@ export function Popover({
   onClose,
   anchorRect,
   width: widthProp = 320,
+  variant = "auto",
   maskClosable = true,
   className,
   container,
 }: PopoverProps) {
   const [openState, setOpenState] = useState(false);
-  // Responsive: never wider than the viewport minus 8pt margins.
+  // 响应式：不宽于视口减两侧 8pt 边距。
   const width =
     typeof window !== "undefined"
       ? Math.min(widthProp, Math.max(160, window.innerWidth - 16))
@@ -91,26 +103,71 @@ export function Popover({
       anchorRect ?? triggerRef.current?.getBoundingClientRect() ?? null;
     if (!rect) return;
     const cardHeight = cardRef.current?.offsetHeight ?? 200;
+    const anchorCenterX = rect.left + rect.width / 2;
+    const anchorCenterY = rect.top + rect.height / 2;
+    const clampX = (x: number) =>
+      Math.max(8, Math.min(x, window.innerWidth - width - 8));
+    const clampY = (y: number) =>
+      Math.max(8, Math.min(y, window.innerHeight - cardHeight - 8));
+    if (variant !== "auto") {
+      const side = variant.startsWith("bottom")
+        ? "bottom"
+        : variant.startsWith("top")
+          ? "top"
+          : variant.startsWith("leading")
+            ? "leading"
+            : "trailing";
+      const align = variant.replace(/^(bottom|top|leading|trailing)/, "").toLowerCase();
+      let top = 0;
+      let left = 0;
+      if (side === "bottom" || side === "top") {
+        top = side === "bottom" ? rect.bottom + 14 : rect.top - 14 - cardHeight;
+        left = clampX(
+          align === "leading"
+            ? rect.left
+            : align === "trailing"
+              ? rect.right - width
+              : anchorCenterX - width / 2,
+        );
+      } else {
+        left = side === "leading" ? rect.left - 14 - width : rect.right + 14;
+        left = clampX(left);
+        top = clampY(
+          align === "top"
+            ? rect.top
+            : align === "bottom"
+              ? rect.bottom - cardHeight
+              : anchorCenterY - cardHeight / 2,
+        );
+      }
+      setPlacement({
+        top: clampY(top),
+        left,
+        arrowLeft: Math.max(24, Math.min(anchorCenterX - left, width - 24)),
+        arrowTop: Math.max(24, Math.min(anchorCenterY - clampY(top), cardHeight - 24)),
+        above: side === "top",
+        side,
+      });
+      return;
+    }
     const above =
       rect.bottom + 14 + cardHeight > window.innerHeight &&
       rect.top > cardHeight + 14;
-    const anchorCenter = rect.left + rect.width / 2;
-    const left = Math.max(
-      8,
-      Math.min(anchorCenter - width / 2, window.innerWidth - width - 8),
-    );
+    const left = clampX(anchorCenterX - width / 2);
     setPlacement({
       top: above ? rect.top - 14 - cardHeight : rect.bottom + 14,
       left,
-      arrowLeft: Math.max(24, Math.min(anchorCenter - left, width - 24)),
+      arrowLeft: Math.max(24, Math.min(anchorCenterX - left, width - 24)),
+      arrowTop: 0,
       above,
+      side: above ? "top" : "bottom",
     });
-  }, [anchorRect, width]);
+  }, [anchorRect, width, variant]);
 
   useEffect(() => {
     if (!open) return;
     measure();
-    // Re-measure once the card has real height (first paint estimate).
+    // 卡片有了真实高度后再量一次（首帧为估算）。
     const raf = requestAnimationFrame(measure);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
@@ -146,13 +203,13 @@ export function Popover({
           >
             <div
               ref={cardRef}
-              className={`ad-popover ad-glass${placement.above ? " ad-popover-above" : ""}${className ? ` ${className}` : ""}`}
+              className={`ad-popover ad-glass ad-popover--side-${placement.side}${placement.above ? " ad-popover-above" : ""}${className ? ` ${className}` : ""}`}
               style={{ top: placement.top, left: placement.left, width }}
               onClick={(e) => e.stopPropagation()}
             >
               <div
                 className="ad-popover-arrow"
-                style={{ left: placement.arrowLeft }}
+                style={placement.side === "leading" || placement.side === "trailing" ? { top: placement.arrowTop } : { left: placement.arrowLeft }}
               />
               <div className="ad-popover-content">{children}</div>
             </div>

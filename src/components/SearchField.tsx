@@ -1,62 +1,58 @@
 /**
- * SearchField — iOS 27 search field (Sketch Toolbars Search-Bottom).
- * 48pt glass capsule, pad 11, Liquid Glass label colors, magnifier
- * glyph, clear button while editing, optional trailing 取消 button.
+ * SearchField — 搜索框（Sketch Toolbars Search-Bottom），桌面密度见 CSS。
+ * 玻璃胶囊，放大镜
+ * 符号、编辑时清除按钮、可选尾侧取消按钮（量值见 CSS 桌面档）。
  */
 import { useRef, useState } from "react";
+import { t } from "../i18n";
 import "./SearchField.css";
 
-/** Props for {@link SearchField}. */
+/** SearchField 属性。 */
 export interface SearchFieldProps {
-  /** Controlled value. Omit for uncontrolled use with `defaultValue`. */
+  /** 受控值；不传走非受控（配 defaultValue）。 */
   value?: string;
-  /** Initial value when uncontrolled. */
+  /** 非受控初始值。 */
   defaultValue?: string;
-  /** Called with the new text on every change, including clear and cancel. */
+  /** 文字变化回调（含清除与取消），参数为新文本。 */
   onChange?: (value: string) => void;
-  /** Called with the current text when Enter / Search is pressed. */
+  /** 按 Enter / Search 时回调，参数为当前文本。 */
   onSubmit?: (value: string) => void;
-  /** Placeholder text. Defaults to `"Search"`. */
+  /** 占位文字；不传用 i18n 的 search。 */
   placeholder?: string;
-  /** Focuses the input on mount. */
+  /** 挂载时自动聚焦。 */
   autoFocus?: boolean;
-  /** Shows the trailing 取消 button (typically while focused). */
-  showCancel?: boolean;
-  /** Label of the cancel button. Defaults to `"Cancel"` (kit Alerts text). */
-  cancelLabel?: string;
-  /**
-   * Called when 取消 is tapped. The field clears its text and blurs first;
-   * use this to leave search mode.
-   */
-  onCancel?: () => void;
-  /** Called when the input gains focus. */
-  onFocus?: () => void;
-  /** Called when the input loses focus. */
-  onBlur?: () => void;
-  /** Grays the field out and blocks editing. */
+  /** 取消按钮组：show 显示、label 文案、onClick 点按回调（先清空并失焦）。不传不显示。 */
+  cancel?: { show?: boolean; label?: string; onClick?: () => void };
+  /** 禁用变灰且不可编辑。 */
   disabled?: boolean;
-  /** Extra class name merged onto the root element. */
+  /** 附加 className，落在根元素。 */
   className?: string;
 }
 
-/** An iOS search field, controlled or uncontrolled. */
+/** 搜索框，受控或非受控。 */
 export function SearchField({
   value,
   defaultValue,
   onChange,
   onSubmit,
-  placeholder = "Search",
+  placeholder,
   autoFocus = false,
-  showCancel = false,
-  cancelLabel = "Cancel",
-  onCancel,
-  onFocus,
-  onBlur,
+  cancel,
   disabled = false,
   className,
 }: SearchFieldProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
+  /* 键盘避让：visualViewport 缩小后把聚焦输入框滚入可见区（局部更新）。 */
+  const keepAboveKeyboard = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    vv.addEventListener(
+      "resize",
+      () => inputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+      { once: true },
+    );
+  };
   const text = value ?? innerValue;
 
   const setText = (next: string) => {
@@ -101,7 +97,7 @@ export function SearchField({
           className="ad-search-field__input"
           type="search"
           value={text}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t("search")}
           disabled={disabled}
           autoFocus={autoFocus}
           autoComplete="off"
@@ -109,8 +105,7 @@ export function SearchField({
           autoCapitalize="none"
           enterKeyHint="search"
           onChange={(event) => setText(event.target.value)}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          onFocus={keepAboveKeyboard}
         />
         {text.length > 0 && !disabled && (
           <button
@@ -134,7 +129,7 @@ export function SearchField({
           </button>
         )}
       </div>
-      {showCancel && (
+      {cancel?.show && (
         <button
           type="button"
           className="ad-search-field__cancel"
@@ -143,10 +138,10 @@ export function SearchField({
           onClick={() => {
             setText("");
             inputRef.current?.blur();
-            onCancel?.();
+            cancel?.onClick?.();
           }}
         >
-          {cancelLabel}
+          {cancel?.label ?? t("cancel")}
         </button>
       )}
     </form>

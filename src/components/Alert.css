@@ -147,3 +147,8 @@
   [data-ad-appearance="auto"] .ad-alert-button { background: rgb(255 255 255 / 0.08); color: #ffffff; }
   [data-ad-appearance="auto"] .ad-alert-button-destructive { background: rgb(255 71 71 / 0.25); color: #ff4747; }
 }
+
+/* 输入框组（kit Input Field x1/x2）：桌面密度 13px，高度 28、圆角走 mac token。 */
+.ad-alert-inputs { display: flex; flex-direction: column; gap: 8px; padding: 0 8px 16px; }
+.ad-alert-input { box-sizing: border-box; width: 100%; height: 28px; padding: 0 8px; border: 0; border-radius: var(--ad-mac-radius); background: var(--ad-tertiary-fill); font: 400 13px/16px var(--ad-font); color: var(--ad-label); outline: none; }
+.ad-alert-input::placeholder { color: var(--ad-placeholder-label, var(--ad-secondary-label)); }

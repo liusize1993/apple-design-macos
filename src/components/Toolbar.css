@@ -162,3 +162,20 @@
 .ad-toolbar-separator { width: 2px; height: 22px; margin: 0 4px; }
 .ad-toolbar-top .ad-toolbar-capsule { height: 24px; }
 .ad-toolbar-top .ad-toolbar-item { height: 20px; }
+
+/* size/inactive/orientation/selected/tinted（iOS 新口径）：默认桌面档不变，
+   显式 size 时胶囊与条目同高（条目 = size-4，胶囊 padding 2）。 */
+.ad-toolbar-size-34 .ad-toolbar-capsule { height: 34px; }
+.ad-toolbar-size-34 .ad-toolbar-item { height: 30px; min-width: 30px; }
+.ad-toolbar-size-44 .ad-toolbar-capsule { height: 44px; }
+.ad-toolbar-size-44 .ad-toolbar-item { height: 40px; min-width: 40px; }
+.ad-toolbar-size-48 .ad-toolbar-capsule { height: 48px; }
+.ad-toolbar-size-48 .ad-toolbar-item { height: 44px; min-width: 44px; }
+.ad-toolbar-item-selected { background: rgb(0 0 0 / 0.07); }
+.ad-toolbar-item-tinted { color: var(--ad-tint); }
+.ad-toolbar-inactive .ad-toolbar-capsule { opacity: 0.35; pointer-events: none; }
+.ad-toolbar-vertical .ad-toolbar-capsule { flex-direction: column; height: auto; }
+.ad-toolbar-vertical .ad-toolbar-item { width: 20px; }
+.ad-toolbar-vertical.ad-toolbar-size-34 .ad-toolbar-item { width: 30px; }
+.ad-toolbar-vertical.ad-toolbar-size-44 .ad-toolbar-item { width: 40px; }
+.ad-toolbar-vertical.ad-toolbar-size-48 .ad-toolbar-item { width: 44px; }

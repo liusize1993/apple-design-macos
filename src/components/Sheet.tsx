@@ -1,11 +1,12 @@
+/** Sheet 底部弹窗：拖拽吸附 detents，下拉关闭，函数式 showSheet 优先。 */
 /**
- * Sheet — iOS 27 sheet (UISheetPresentationController).
- * Large detent: full width, 38pt top corners, 62pt top strip, white.
- * Medium detent: inset 8pt, radius 34 all corners, Liquid Glass.
- * Inspector detent: inset 8pt, radius 34, 460 high, white 70% glass.
- * Grabber 60x4 at y=5; the 70pt top toolbar carries 44x44 leading
- * and trailing circle actions at x=16. Dragging snaps between
- * detents; dragging down past the smallest detent dismisses.
+ * Sheet — 底部弹窗（UISheetPresentationController），桌面量值见 CSS。
+ * large 停靠：全宽、顶部圆角 38、顶部留 62、白底。
+ * medium 停靠：内缩 8、四角圆角 34、Liquid Glass。
+ * inspector 停靠：内缩 8、圆角 34、高 460、白 70% 玻璃。
+ * 抓手 60x4 在 y=5；70 高顶部工具栏带 44x44 前导
+ * 与尾侧圆形动作在 x=16。拖动在停靠高度间吸附；
+ * 下拉越过最小停靠则关闭。
  */
 import {
   useCallback,
@@ -18,99 +19,73 @@ import {
 import { createPortal } from "react-dom";
 import "./Sheet.css";
 
-/** Resting height of a {@link Sheet}. */
+/** Sheet 停靠高度。 */
 export type SheetDetent = "inspector" | "medium" | "large";
 
-/** Props for {@link Sheet}. */
+/** Sheet 属性。 */
 export interface SheetProps {
-  /** Whether the sheet is presented. */
+  /** 是否呈现。 */
   open: boolean;
-  /** Called when the sheet should dismiss (Esc, scrim, drag down). */
+  /** Sheet 应关闭时回调（Esc、点遮罩、下拉）。 */
   onClose: () => void;
-  /** Allowed resting heights. Default `["large"]`. */
-  detents?: SheetDetent[];
-  /** Detent shown first; must be in `detents`. Default: the largest. */
-  initialDetent?: SheetDetent;
-  /** Optional centered title, 17 semibold, in the grabber bar. */
+  /** 停靠高度组：数组为允许高度，对象形式带 initial 初始高度。默认 `["large"]`。 */
+  detents?: SheetDetent[] | { values: SheetDetent[]; initial?: SheetDetent };
+  /** 可选居中标题，位于抓手栏。 */
   title?: ReactNode;
-  /**
-   * Leading 44x44 toolbar action at x=16, y=16 (kit Top - Sheet).
-   * Use a `.ad-sheet-action` button, e.g. the gray close circle.
-   */
-  leadingAction?: ReactNode;
-  /**
-   * Trailing 44x44 toolbar action at the right inset 16, y=16.
-   * Use a `.ad-sheet-action` button; add `.ad-sheet-action--primary`
-   * for the blue confirm circle.
-   */
-  trailingAction?: ReactNode;
-  /** Sheet content; scrolls when it exceeds the detent height. */
+  /** 工具栏动作组：leading / trailing 44x44 圆形动作。 */
+  actions?: { leading?: ReactNode; trailing?: ReactNode };
+  /** Sheet 内容；超过停靠高度时滚动。 */
   children?: ReactNode;
-  /**
-   * Pinned action area below the scrolling content, always visible
-   * above the safe area. Put primary actions here, not in `children`.
-   */
+  /** 固定在滚动内容下方的操作区。 */
   footer?: ReactNode;
-  /** Whether tapping the dimmed scrim dismisses. Default `true`. */
+  /** 点遮罩是否关闭，默认 true。 */
   maskClosable?: boolean;
-  /** Show the grabber pill. Default `true`. */
-  showGrabber?: boolean;
-  /**
-   * Show the default gray close circle at the leading toolbar
-   * slot when no `leadingAction` is passed. Default `true`;
-   * tapping it calls `onClose`.
-   */
-  showCloseButton?: boolean;
-  /** Extra class on the sheet card. */
+  /** 外框组：grabber 抓手条、closeButton 默认关闭圆钮，默认都显示。 */
+  chrome?: { grabber?: boolean; closeButton?: boolean };
+  /** 卡片附加 className。 */
   className?: string;
-  /**
-   * Portal target. Default `document.body`. Pass an element to present
-   * inside it (e.g. a phone frame): the scrim fills that element
-   * instead of the viewport. The element should be positioned.
-   */
+  /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
   container?: HTMLElement | null;
-  /**
-   * `auto` (default): bottom sheet, centered dialog at >=768px.
-   * `sheet`: always the iOS bottom sheet — full container width,
-   * top radius only — at any viewport width. Use inside phone frames
-   * and iOS surfaces shown on desktop.
-   */
-  presentation?: "auto" | "sheet";
+  /** `auto` (default): bottom sheet, centered dialog at >=768px. `sheet`: always bottom sheet. */
+  variant?: "auto" | "sheet";
 }
 
-/** Height in px for a detent at the current viewport size. */
+/** 当前视口下某停靠高度的像素值。 */
 function detentHeight(detent: SheetDetent): number {
-  // Visible height, not dvh: embedded webviews can report a taller
+  // 用可见高度不用 dvh：内嵌 webview 可能报更高
   // viewport than what is on screen, clipping the sheet bottom.
   const vh = Math.min(
     window.innerHeight,
     document.documentElement.clientHeight || window.innerHeight,
     window.visualViewport?.height ?? window.innerHeight,
   );
-  // Kit: inspector 460, medium 451/874, large leaves a 62pt top strip.
+  // kit：inspector 460、medium 451/874、large 顶部留 62。
   return detent === "inspector" ? 460 : detent === "medium" ? vh * 0.516 : vh - 62;
 }
 
-/** Bottom sheet presented in a portal on `document.body`. */
+/** 底部弹窗，经 portal 渲染到 document.body。 */
 export function Sheet({
   open,
   onClose,
   detents = ["large"],
-  initialDetent,
   title,
-  leadingAction,
-  trailingAction,
+  actions,
   children,
   footer,
   maskClosable = true,
-  showGrabber = true,
-  showCloseButton = true,
+  chrome,
   className,
   container,
-  presentation = "auto",
+  variant = "auto",
 }: SheetProps) {
+  const leadingAction = actions?.leading;
+  const trailingAction = actions?.trailing;
+  const showGrabber = chrome?.grabber ?? true;
+  const showCloseButton = chrome?.closeButton ?? true;
+  const detentValues = Array.isArray(detents) ? detents : detents.values;
+  const initialDetent = Array.isArray(detents) ? undefined : detents.initial;
   const order: SheetDetent[] = ["inspector", "medium", "large"];
-  const sorted = [...detents].sort(
+  const sorted = [...detentValues].sort(
     (a, b) => order.indexOf(a) - order.indexOf(b),
   );
   const start: SheetDetent =
@@ -119,15 +94,32 @@ export function Sheet({
       : sorted[sorted.length - 1];
 
   const [detent, setDetent] = useState<SheetDetent>(start);
-  /** Live height while dragging; null when resting on a detent. */
+  /** 拖动中的实时高度；停靠时为 null。 */
   const [dragHeight, setDragHeight] = useState<number | null>(null);
-  /** Content scrolled away from the top: toolbar hairline shows. */
+  /** 内容已离开顶部：显示工具栏发丝线。 */
   const [scrolled, setScrolled] = useState(false);
-  /** More content below the fold: footer hairline shows. */
+  /** 下方还有内容：显示底部发丝线。 */
   const [moreBelow, setMoreBelow] = useState(false);
   const drag = useRef<{ startY: number; startHeight: number } | null>(null);
+  /* 键盘避让：visualViewport 底部遮挡高度，局部状态只影响本 Sheet。 */
+  const [keyboardInset, setKeyboardInset] = useState(0);
+  useEffect(() => {
+    if (!open) return;
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () =>
+      setKeyboardInset(Math.max(0, window.innerHeight - vv.height - vv.offsetTop));
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      setKeyboardInset(0);
+    };
+  }, [open]);
 
-  // Reset to the initial detent each time the sheet is presented.
+  // 每次呈现时重置到初始停靠高度。
   useEffect(() => {
     if (open) {
       setDetent(start);
@@ -172,13 +164,13 @@ export function Sheet({
     }
     drag.current = null;
     const smallest = detentHeight(sorted[0]);
-    // Dragged well below the smallest detent: dismiss.
+    // 拖到最小停靠以下足够远：关闭。
     if (dragHeight < smallest - 110) {
       setDragHeight(null);
       onClose();
       return;
     }
-    // Otherwise snap to the nearest detent.
+    // 否则吸附到最近的停靠高度。
     const nearest = sorted.reduce((best, d) =>
       Math.abs(detentHeight(d) - dragHeight) <
       Math.abs(detentHeight(best) - dragHeight)
@@ -192,7 +184,7 @@ export function Sheet({
 
   if (!open) return null;
 
-  // Percent of the fixed scrim = percent of the visible area.
+  // 固定遮罩的百分比即可见区域百分比。
   const height =
     dragHeight != null
       ? `${dragHeight}px`
@@ -204,7 +196,8 @@ export function Sheet({
 
   return createPortal(
     <div
-      className={`ad-sheet-scrim${container ? " ad-sheet-scrim--contained" : ""}${presentation === "sheet" ? " ad-sheet-scrim--sheet" : ""}`}
+      className={`ad-sheet-scrim${container ? " ad-sheet-scrim--contained" : ""}${variant === "sheet" ? " ad-sheet-scrim--sheet" : ""}`}
+      style={keyboardInset > 0 ? { paddingBottom: keyboardInset } : undefined}
       onClick={maskClosable ? onClose : undefined}
     >
       <div

@@ -175,3 +175,17 @@
 .ad-menu-separator { height: 11px; margin: 0; background: linear-gradient(rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.07)) center / 100% 1px no-repeat; }
 [data-ad-appearance="dark"] .ad-menu-separator { background: linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.08)) center / 100% 1px no-repeat; }
 @media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-menu-separator { background: linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.08)) center / 100% 1px no-repeat; } }
+
+/* 副标题行/右侧附件/快捷操作行（iOS 新口径）：桌面密度 13px、行高 24/36。 */
+.ad-menu-item-subtitle-row { min-height: 36px; height: auto; }
+.ad-menu-label { display: flex; flex-direction: column; min-width: 0; }
+.ad-menu-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-menu-subtitle { color: var(--ad-mac-vibrant-label-secondary); font-size: 11px; line-height: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-menu-shortcut { flex: none; margin-left: auto; color: var(--ad-mac-vibrant-label-secondary); white-space: nowrap; }
+.ad-menu-submenu { flex: none; margin-left: auto; display: inline-flex; color: var(--ad-mac-vibrant-label-secondary); }
+.ad-menu-quick-actions { display: flex; }
+.ad-menu-quick-action { flex: 1 1 0; min-width: 56px; height: 48px; margin-inline: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 8px; background: transparent; color: var(--ad-mac-vibrant-label-primary); font: 400 11px/13px var(--ad-font); cursor: pointer; }
+.ad-menu-quick-action:hover:not(:disabled) { background: rgb(0 0 0 / 0.07); }
+.ad-menu-quick-action-icon { display: inline-flex; width: 16px; height: 16px; align-items: center; justify-content: center; }
+.ad-menu-quick-action-icon > svg { width: 16px; height: 16px; }
+.ad-menu-quick-action:disabled { color: var(--ad-mac-vibrant-label-tertiary); cursor: default; }

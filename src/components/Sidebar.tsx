@@ -11,14 +11,14 @@ import "./Sidebar.css";
 
 /** Sidebar 属性。 */
 export interface SidebarProps {
+  /** 形态：kit BG Fullscreen / Floating Window。默认 fullscreen。 */
+  variant?: "fullscreen" | "floating";
   /** 顶部固定内容（如标题或搜索）。 */
   header?: ReactNode;
   /** 底部固定内容（如账号行）。 */
   footer?: ReactNode;
-  /** 搜索框占位符；传了或传 onSearchChange 时渲染搜索区。 */
-  searchPlaceholder?: string;
-  /** 搜索文字变化回调，参数为当前文字。 */
-  onSearchChange?: (value: string) => void;
+  /** 搜索区：占位文字与 onChange(value)；不传不渲染。 */
+  search?: { placeholder?: string; onChange?: (value: string) => void };
   /** 行尺寸：macOS Item Small 24 / Medium 32。默认 "medium"（桌面独有）。 */
   size?: "small" | "medium";
   /** SidebarSection 组合内容。 */
@@ -76,20 +76,20 @@ export interface SidebarItemProps {
 
 /** macOS 侧边栏容器。 */
 export function Sidebar({
+  variant = "fullscreen",
   header,
   footer,
-  searchPlaceholder,
-  onSearchChange,
+  search,
   size = "medium",
   children,
   className,
   style,
 }: SidebarProps) {
   const [query, setQuery] = useState("");
-  const showSearch =
-    searchPlaceholder !== undefined || onSearchChange !== undefined;
+  const showSearch = search !== undefined;
   const rootClass = [
     "ad-sidebar",
+    `ad-sidebar--${variant}`,
     size === "small" ? "ad-sidebar--small" : "",
     className ?? "",
   ]
@@ -104,10 +104,10 @@ export function Sidebar({
             className="ad-sidebar-search-input"
             type="search"
             value={query}
-            placeholder={searchPlaceholder ?? "搜索"}
+            placeholder={search?.placeholder ?? "搜索"}
             onChange={(event) => {
               setQuery(event.target.value);
-              onSearchChange?.(event.target.value);
+              search?.onChange?.(event.target.value);
             }}
           />
         </div>

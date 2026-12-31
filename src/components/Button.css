@@ -25,7 +25,7 @@
   transition: opacity 0.15s ease;
 }
 
-/* 触控区扩展：视觉高度不足 44 时上下撑满（small 28→44，regular 34→44） */
+/* 触控区扩展：视觉高度不足 44 时上下撑满（small 28→44，medium 34→44） */
 .ad-button::after {
   content: "";
   position: absolute;
@@ -45,7 +45,7 @@
   letter-spacing: 0;
   gap: 4px;
 }
-.ad-button--regular {
+.ad-button--medium {
   height: 34px;
   padding: 8px 12px;
   font-size: 17px;
@@ -97,7 +97,7 @@
   backdrop-filter: blur(6px) saturate(200%);
 }
 /* glass + tint：tint 半透明底、白字，保留玻璃模糊与高光 */
-.ad-button.ad-button--glass-tinted {
+.ad-button.ad-button--glassProminent {
   /* Kit Glass Prominent: white 96% + tint layers over tinted glass
      (blur 6, saturation 1); backdrop must not be flattened away. */
   /* White-overlay blend over the tint renders cyan on light surfaces;
@@ -125,11 +125,11 @@
   color: var(--ad-red);
 }
 /* kit Large Glass/Destructive is 46 high (pad 14/20); Glass Prominent is 50. */
-.ad-button--glass.ad-button--large:not(.ad-button--glass-tinted) {
+.ad-button--glass.ad-button--large:not(.ad-button--glassProminent) {
   height: 46px;
   padding: 14px 20px;
 }
-.ad-button--glass.ad-button--large.ad-button--icon-only:not(.ad-button--glass-tinted) {
+.ad-button--glass.ad-button--large.ad-button--icon-only:not(.ad-button--glassProminent) {
   padding: 0;
 }
 
@@ -192,7 +192,7 @@
 /* 响应式：窄容器（卡片/手机）收 padding 防溢出，文字省略；
    桌面 hover 微降透明度。高度/字号三档一致（iOS 触控规格）。 */
 @container (max-width: 280px) {
-  .ad-button--regular {
+  .ad-button--medium {
     padding: 0 12px;
   }
   .ad-button--large {
@@ -210,9 +210,9 @@
    Medium 13; Large 28 and XL 36 are capsules with padding 6/16 and
    10/16. Component Large maps to macOS Large (28), not XL. */
 .ad-button--small { height: var(--ad-mac-button-height-small); padding: var(--ad-mac-button-padding-small); border-radius: var(--ad-mac-button-radius-small); font-size: var(--ad-mac-button-font-size-small); line-height: 13px; }
-.ad-button--regular { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 16px; padding: var(--ad-mac-button-padding); }
+.ad-button--medium { height: var(--ad-mac-button-height); border-radius: var(--ad-mac-radius); font-size: var(--ad-mac-font-size); line-height: 16px; padding: var(--ad-mac-button-padding); }
 .ad-button--large { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); border-radius: var(--ad-radius-capsule); font-size: var(--ad-mac-font-size); line-height: 16px; }
-.ad-button--small.ad-button--icon-only, .ad-button--regular.ad-button--icon-only, .ad-button--large.ad-button--icon-only { padding: 0; }
+.ad-button--small.ad-button--icon-only, .ad-button--medium.ad-button--icon-only, .ad-button--large.ad-button--icon-only { padding: 0; }
 .ad-button::after { height: 100%; }
 
 /* ===== macOS 27 kit audit (Buttons page, Content Area) =====
@@ -232,8 +232,8 @@
 .ad-button--plain:active:not(:disabled) { color: color-mix(in srgb, var(--ad-button-tint) 82%, black); }
 .ad-button--glass { background: rgb(0 0 0 / 0.12); color: var(--ad-label); box-shadow: none; }
 .ad-button--glass:active:not(:disabled) { background: rgb(0 0 0 / 0.19); }
-.ad-button.ad-button--glass-tinted { background: var(--ad-button-tint); color: #ffffff; box-shadow: none; }
-.ad-button--glass.ad-button--large:not(.ad-button--glass-tinted) { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); }
+.ad-button.ad-button--glassProminent { background: var(--ad-button-tint); color: #ffffff; box-shadow: none; }
+.ad-button--glass.ad-button--large:not(.ad-button--glassProminent) { height: var(--ad-mac-button-height-large); padding: var(--ad-mac-button-padding-large); }
 .ad-button--destructive.ad-button--prominent,
 .ad-button--destructive.ad-button--gray { background: var(--ad-mac-destructive-fill); color: var(--ad-red); }
 .ad-button--destructive.ad-button--plain,
@@ -249,3 +249,6 @@
   [data-ad-appearance="auto"] .ad-button--gray:disabled,
   [data-ad-appearance="auto"] .ad-button--glass:disabled { color: rgb(255 255 255 / 0.25); }
 }
+
+/* 异步 pending：禁用点击（disabled 已置），光标默认，spinner 在图标槽内。 */
+.ad-button--pending { cursor: default; }

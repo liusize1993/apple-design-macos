@@ -1,56 +1,71 @@
+/** Alert 警告弹窗：函数式 showAlert 优先，声明式保留；结果 {action, reason}。 */
 /**
- * Alert — iOS 27 alert (UIAlertController .alert), Liquid Glass regular.
- * Centered 300pt card, radius 34, left-aligned title/message, capsule
- * actions: two sit side by side (132x48, gap 8), others stack (gap 12).
+ * Alert — 警告弹窗（UIAlertController .alert），Liquid Glass，桌面量值见 CSS。
+ * 居中卡片，标题/文案左对齐，胶囊
+ * 按钮：两个并排，其余竖排（量值见 CSS 桌面档）。
  */
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./Alert.css";
 
-/** Semantic role of an alert action. */
+/** Alert 动作语义角色。 */
 export type AlertActionRole = "default" | "cancel" | "destructive";
 
-/** One button in an {@link Alert}. */
+/** Alert 的一个按钮。 */
 export interface AlertAction {
-  /** Button title. */
+  /** 按钮文字。 */
   label: string;
-  /** `destructive` renders red text on the gray capsule; `cancel` is a plain secondary action. Default `default`. */
+  /** destructive 红字，cancel 为普通次要动作，默认 default。 */
   role?: AlertActionRole;
-  /** Preferred action: semibold, like `preferredAction` in UIKit. */
+  /** 首选动作：半粗，如 UIKit 的 preferredAction。 */
   preferred?: boolean;
-  /** Called on tap, before the alert closes. */
+  /** 点击回调，在弹窗关闭前触发。 */
   onClick?: () => void;
 }
 
-/** Props for {@link Alert}. */
+/** Alert 内输入框（kit Input Field x 1 / x 2）。 */
+export interface AlertInput {
+  /** 占位文字。 */
+  placeholder?: string;
+  /** 受控值。 */
+  value?: string;
+  /** 非受控初始值。 */
+  defaultValue?: string;
+  /** 输入类型，如 text / password。 */
+  type?: string;
+  /** 值变化回调，参数为新文本。 */
+  onChange?: (value: string) => void;
+}
+
+/** Alert 属性。 */
 export interface AlertProps {
-  /** Whether the alert is presented. */
+  /** 是否呈现。 */
   open: boolean;
-  /** Headline, 17 semibold, left-aligned. */
+  /** 标题，左对齐。 */
   title: ReactNode;
-  /** Optional body text, 17 regular, #999999, left-aligned. */
+  /** 可选正文，左对齐。 */
   message?: ReactNode;
-  /** Buttons. Exactly two render side by side; otherwise stacked. */
+  /** 按钮数组；恰好两个时并排，否则竖排。 */
   actions: AlertAction[];
-  /** Called when the alert should dismiss (action tap, Esc, scrim). */
+  /** 输入框数组（kit Input Field x 1 / x 2），渲染在文案与按钮之间。 */
+  inputs?: AlertInput[];
+  /** Alert 应关闭时回调（点按钮、Esc、点遮罩）。 */
   onClose: () => void;
-  /**
-   * Whether tapping the dimmed scrim dismisses. iOS alerts do not, so the
-   * default is `false`; Esc always dismisses.
-   */
+  /** 点遮罩是否关闭，默认 false；Esc 始终关闭。 */
   maskClosable?: boolean;
-  /** Extra class on the card. */
+  /** 卡片附加 className。 */
   className?: string;
   /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
   container?: HTMLElement | null;
 }
 
-/** Modal alert presented in a portal on `document.body`. */
+/** 模态警告弹窗，经 portal 渲染到 document.body。 */
 export function Alert({
   open,
   title,
   message,
   actions,
+  inputs,
   onClose,
   maskClosable = false,
   className,
@@ -82,6 +97,13 @@ export function Alert({
           <div className="ad-alert-title">{title}</div>
           {message != null && <div className="ad-alert-message">{message}</div>}
         </div>
+        {inputs != null && inputs.length > 0 && (
+          <div className="ad-alert-inputs">
+            {inputs.map((input, i) => (
+              <AlertInputField key={i} input={input} />
+            ))}
+          </div>
+        )}
         <div
           className={`ad-alert-actions${sideBySide ? " ad-alert-actions-row" : ""}`}
         >
@@ -92,8 +114,8 @@ export function Alert({
               className={[
                 "ad-alert-button",
                 action.role === "destructive" ? "ad-alert-button-destructive" : "",
-                // Kit: only the preferred action is Primary (tinted glass,
-                // semibold); Cancel is Secondary like any default action.
+                // kit：只有首选动作是 Primary（tint 玻璃、
+                // 半粗）；Cancel 与普通动作同为 Secondary。
                 action.preferred && action.role !== "destructive"
                   ? "ad-alert-button-emphasis"
                   : "",
@@ -112,5 +134,23 @@ export function Alert({
       </div>
     </div>,
     container ?? document.body,
+  );
+}
+
+/** 单个 Alert 输入框，本地状态（局部更新）。 */
+function AlertInputField({ input }: { input: AlertInput }) {
+  const [inner, setInner] = useState(input.defaultValue ?? "");
+  const text = input.value ?? inner;
+  return (
+    <input
+      className="ad-alert-input"
+      type={input.type ?? "text"}
+      value={text}
+      placeholder={input.placeholder}
+      onChange={(event) => {
+        if (input.value === undefined) setInner(event.target.value);
+        input.onChange?.(event.target.value);
+      }}
+    />
   );
 }

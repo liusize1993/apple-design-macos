@@ -1,60 +1,59 @@
 /**
- * TextField — iOS 26 single-line text input.
+ * TextField — 单行文本输入，桌面密度见 CSS。
  * 52pt tall, 12pt radius, 17pt text, tint caret, no focus ring (as on iOS).
  */
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import "./TextField.css";
 
-/** Background style of a {@link TextField}. */
+/** TextField 背景形态。 */
 export type TextFieldStyle = "filled" | "plain";
 
-/** Props for {@link TextField}. */
-export interface TextFieldProps {
-  /**
-   * `"filled"` (default) sits on a tertiary-fill background;
-   * `"plain"` has no background, for use inside a grouped white card.
-   */
-  variant?: TextFieldStyle;
-  /** Leading label inside the field, e.g. 名称 in a form row. */
-  label?: ReactNode;
-  /** Placeholder shown while empty, in the placeholder color. */
-  placeholder?: string;
-  /** Controlled value. Omit for uncontrolled use with `defaultValue`. */
-  value?: string;
-  /** Initial value when uncontrolled. */
-  defaultValue?: string;
-  /** Called with the new text on every change, including clear. */
-  onChange?: (value: string) => void;
-  /** Input type, e.g. `"text"`, `"password"`, `"email"`, `"tel"`, `"number"`. */
+/** 原生 input 属性组（合并为一个对象 prop，守 12 prop 上限）。 */
+export interface TextFieldInput {
+  /** 输入类型，如 "text" / "password" / "email" / "tel" / "number"。 */
   type?: string;
-  /** Grays the field out and blocks editing. */
-  disabled?: boolean;
-  /** Shows a gray clear button while the field has text. */
-  clearButton?: boolean;
-  /** Icon node rendered before the input, in secondary label color. */
-  leadingIcon?: ReactNode;
-  /** Focuses the input on mount. */
-  autoFocus?: boolean;
-  /** Form field name. */
+  /** 表单字段名。 */
   name?: string;
-  /** Autocomplete hint passed to the input. */
+  /** 传给 input 的自动完成提示。 */
   autoComplete?: string;
-  /** Virtual keyboard hint passed to the input. */
+  /** 传给 input 的虚拟键盘提示。 */
   inputMode?: "none" | "text" | "decimal" | "numeric" | "tel" | "search" | "email" | "url";
-  /** Maximum character count. */
+  /** 最大字符数。 */
   maxLength?: number;
-  /** Called when the input gains focus. */
-  onFocus?: () => void;
-  /** Called when the input loses focus. */
-  onBlur?: () => void;
-  /** Called when Enter is pressed. */
+  /** 挂载时自动聚焦。 */
+  autoFocus?: boolean;
+}
+
+/** TextField 属性。 */
+export interface TextFieldProps {
+  /** filled 为三级填充底，plain（默认）无底。 */
+  variant?: TextFieldStyle;
+  /** 字段内前导标签。 */
+  label?: ReactNode;
+  /** 为空时显示的占位文字。 */
+  placeholder?: string;
+  /** 受控值；不传走非受控（配 defaultValue）。 */
+  value?: string;
+  /** 非受控初始值。 */
+  defaultValue?: string;
+  /** 文字变化回调（含清除），参数为新文本。 */
+  onChange?: (value: string) => void;
+  /** 禁用变灰且不可编辑。 */
+  disabled?: boolean;
+  /** 有文字时显示灰色清除按钮。 */
+  clearButton?: boolean;
+  /** 输入框前的图标节点。 */
+  leadingIcon?: ReactNode;
+  /** 原生 input 属性组：type/name/autoComplete/inputMode/maxLength/autoFocus。 */
+  input?: TextFieldInput;
+  /** 按 Enter 时回调。 */
   onSubmit?: (value: string) => void;
-  /** Extra class name merged onto the root element. */
+  /** 附加 className，落在根元素。 */
   className?: string;
 }
 
-/** An iOS text field, controlled or uncontrolled. */
+/** 文本输入框，受控或非受控。 */
 export function TextField({
   variant = "plain",
   label,
@@ -62,22 +61,24 @@ export function TextField({
   value,
   defaultValue,
   onChange,
-  type = "text",
   disabled = false,
   clearButton = false,
   leadingIcon,
-  autoFocus = false,
-  name,
-  autoComplete,
-  inputMode,
-  maxLength,
-  onFocus,
-  onBlur,
+  input,
   onSubmit,
   className,
 }: TextFieldProps) {
   const [innerValue, setInnerValue] = useState(defaultValue ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
+  /* 键盘避让：visualViewport 缩小后把聚焦输入框滚入可见区（局部更新，不触发整页重渲染）。 */
+  const keepAboveKeyboard = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => {
+      inputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    vv.addEventListener("resize", onResize, { once: true });
+  };
   const text = value ?? innerValue;
 
   const setText = (next: string) => {
@@ -105,18 +106,17 @@ export function TextField({
       <input
         ref={inputRef}
         className="ad-text-field__input"
-        type={type}
+        type={input?.type ?? "text"}
         value={text}
         placeholder={placeholder}
         disabled={disabled}
-        autoFocus={autoFocus}
-        name={name}
-        autoComplete={autoComplete}
-        inputMode={inputMode}
-        maxLength={maxLength}
+        autoFocus={input?.autoFocus}
+        name={input?.name}
+        autoComplete={input?.autoComplete}
+        inputMode={input?.inputMode}
+        maxLength={input?.maxLength}
         onChange={(event) => setText(event.target.value)}
-        onFocus={onFocus}
-        onBlur={onBlur}
+        onFocus={keepAboveKeyboard}
         onKeyDown={(event) => {
           if (event.key === "Enter") onSubmit?.(text);
         }}

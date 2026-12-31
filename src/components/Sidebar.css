@@ -222,3 +222,6 @@
   transition: transform 0.15s ease;
 }
 .ad-sidebar-switch.is-on .ad-sidebar-switch__knob { transform: translateX(14px); }
+
+/* variant：fullscreen 贴边全高；floating 为浮动窗口（边距、圆角、阴影，桌面量值）。 */
+.ad-sidebar--floating { margin: 8px; border-radius: 12px; box-shadow: 0 18px 46px rgb(0 0 0 / 0.25); overflow: hidden; }

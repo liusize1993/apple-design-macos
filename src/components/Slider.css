@@ -122,3 +122,8 @@ Sketch Regular track 120x6 fill #0000001A; knob 20x16, pressed 25x20. */
 .ad-slider--dragging .ad-slider__thumb { width: 25px; height: 20px; box-shadow: inset 0 0 0 1px #d9d9d9, 0 0.5px 6px rgb(0 0 0 / 0.12); }
 [data-ad-appearance="dark"] .ad-slider__thumb { background: #dedede; }
 @media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-slider__thumb { background: #dedede; } }
+
+/* Glyphs 变体：两端符号 + 中间轨道区（桌面高 24 不变）。 */
+.ad-slider { display: flex; align-items: center; gap: 8px; }
+.ad-slider__control { position: relative; flex: 1 1 auto; min-width: 0; height: 100%; cursor: pointer; touch-action: none; }
+.ad-slider__glyph { flex: none; display: inline-flex; align-items: center; justify-content: center; line-height: 0; color: var(--ad-label); font-size: 13px; }

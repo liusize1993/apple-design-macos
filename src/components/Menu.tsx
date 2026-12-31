@@ -1,10 +1,10 @@
+/** Menu 菜单：锚点弹出，条目数组驱动，结果 {action, reason}。 */
 /**
- * Menu — iOS 27 menu (UIMenu). Liquid Glass card, radius 32, 250 wide
- * on iPhone (238 on iPad), 42pt rows with the symbol leading and the
- * label after it, 1pt separators, destructive rows in red text,
- * optional checkmarks and section titles. Anchor it with a `trigger`
- * element (self-managed open state) or control it with `open` +
- * `anchorRect`.
+ * Menu — iOS 27 菜单（UIMenu）。Liquid Glass 卡片，半径 32，
+ * iPhone 宽 250 / iPad 宽 238，行高 42（iPad 38；带副标题 60 / iPad 54），
+ * 图标在前、文字在后，1pt 分隔线，destructive 红字，
+ * 可选勾选标记、分组标题、副标题、快捷键、子菜单指示与顶部快捷操作行。
+ * 用 trigger 锚定（自管开合）或 open + anchorRect 受控。
  */
 import {
   useCallback,
@@ -16,30 +16,50 @@ import {
 import { createPortal } from "react-dom";
 import "./Menu.css";
 
-/** Semantic role of a menu item. */
+/** 菜单条目语义角色。 */
 export type MenuItemRole = "default" | "destructive";
 
-/** One row (or section header / separator) in a {@link Menu}. */
+/** Menu 的一行（或分组标题 / 分隔线）。 */
 export interface MenuItem {
-  /** Row label, leading. Omit with `sectionTitle` for a pure header. */
+  /** 行文字；纯分组标题时与 sectionTitle 配合可不传。 */
   label?: ReactNode;
-  /** Leading symbol, as in iOS 27 menus (28pt slot at x=10). */
+  /** 前导图标（28 宽槽位）。 */
   icon?: ReactNode;
-  /** `destructive` renders label and icon red. Default `default`. */
+  /** destructive 时文字与图标红字，默认 default。 */
   role?: MenuItemRole;
-  /** Shows a leading checkmark when true; reserves the slot when set. */
+  /** 可选条目（kit Menu Item - Selectable）：true 显示前导勾，传了即预留槽位。 */
   checked?: boolean;
-  /** Greys the row out and ignores taps. */
+  /** 禁用行变灰且不可点。 */
   disabled?: boolean;
-  /** Renders a hairline below this row (or alone, without a label). */
+  /** 在本行下方渲染发丝分隔线（或无 label 时单独一条）。 */
   separator?: boolean;
-  /** Section title above this row (or alone, without a label). */
+  /** 本行上方的分组标题（或单独一行）。 */
   sectionTitle?: string;
-  /** Called on tap, before the menu closes. */
+  /** 点击回调，在菜单关闭前触发。 */
+  onClick?: () => void;
+  /** 副标题（kit Title + Subtitle）：标题下方第二行，行高 60（iPad 54）。 */
+  subtitle?: string;
+  /** 右侧快捷键文字（kit Right Accessory / Shortcuts），如 "⌘C"，由调用方给原文。 */
+  shortcut?: string;
+  /** 子菜单指示（kit Right Accessory / Submenu）：右侧 chevron；嵌套菜单由调用方在 onClick 里打开。 */
+  submenu?: boolean;
+}
+
+/** Menu 顶部快捷操作（kit Quick Action 68×50 / iPhone Control Group Button 68×57）。 */
+export interface MenuQuickAction {
+  /** 操作文字。 */
+  label: string;
+  /** 操作图标，显示在文字上方。 */
+  icon?: ReactNode;
+  /** destructive 红字，默认 default。 */
+  role?: MenuItemRole;
+  /** 禁用变灰且不可点。 */
+  disabled?: boolean;
+  /** 点击回调，在菜单关闭前触发。 */
   onClick?: () => void;
 }
 
-/** Viewport rect the menu anchors to (e.g. from `getBoundingClientRect`). */
+/** 菜单锚定的视口矩形（如 getBoundingClientRect 的结果）。 */
 export interface MenuAnchorRect {
   top: number;
   left: number;
@@ -49,27 +69,26 @@ export interface MenuAnchorRect {
   height: number;
 }
 
-/** Props for {@link Menu}. */
+/** Menu 属性。 */
 export interface MenuProps {
-  /** Rows, section headers and separators, in order. */
+  /** 行、分组标题与分隔线，按顺序排列。 */
   items: MenuItem[];
-  /**
-   * Trigger element; tapping it toggles the menu anchored to it.
-   * When given, the menu manages its own open state unless `open` is set.
-   */
+  /** 触发元素；点击切换锚定于它的菜单。传了且未传 open 时自管开合。 */
   trigger?: ReactNode;
-  /** Controlled open state. Omit to let `trigger` manage it. */
+  /** 受控开合；不传由 trigger 自管。 */
   open?: boolean;
-  /** Called when the menu should close (item tap, Esc, outside tap). */
+  /** 菜单应关闭时回调（点条目、Esc、点外部）。 */
   onClose?: () => void;
-  /** Anchor rect for controlled use without a trigger. */
+  /** 无 trigger 受控时的锚点矩形。 */
   anchorRect?: MenuAnchorRect;
-  /** Card width. Default 244 (macOS kit Menus Regular). */
+  /** 卡片宽，默认 244（macOS kit Menus Regular）。 */
   width?: number;
-  /** Extra class on the card. */
+  /** 卡片附加 className。 */
   className?: string;
-  /** Portal 目标，默认 document.body（函数式浮层传入槽位）。 */
+  /** Portal 目标，默认 document.body；命令式 show* 传其挂载槽以继承外观属性与层级。 */
   container?: HTMLElement | null;
+  /** 顶部快捷操作行（kit Quick Action / Control Group），横排在条目上方。 */
+  quickActions?: MenuQuickAction[];
 }
 
 interface Placement {
@@ -78,7 +97,7 @@ interface Placement {
   above: boolean;
 }
 
-/** Anchored dropdown menu presented in a portal on `document.body`. */
+/** 锚点下拉菜单，经 portal 渲染到 document.body。 */
 export function Menu({
   items,
   trigger,
@@ -88,10 +107,11 @@ export function Menu({
   width: widthProp,
   className,
   container,
+  quickActions,
 }: MenuProps) {
   const baseWidth =
     widthProp ??
-    244; // macOS kit Menus Regular container width
+    (typeof window !== "undefined" && window.innerWidth >= 768 ? 238 : 250);
   const width =
     typeof window !== "undefined"
       ? Math.min(baseWidth, window.innerWidth - 16)
@@ -111,7 +131,10 @@ export function Menu({
       anchorRect ?? triggerRef.current?.getBoundingClientRect() ?? null;
     if (!rect) return;
     const estHeight =
-      items.length * (window.innerWidth >= 768 ? 38 : 42) + 20;
+      // 桌面行高 24、副标题行 36、快捷操作行 48（见 Menu.css 桌面档）。
+      items.reduce((sum, item) => sum + (item.subtitle ? 36 : 24), 0) +
+      (quickActions?.length ? 48 : 0) +
+      20;
     const above =
       rect.bottom + 8 + estHeight > window.innerHeight &&
       rect.top > estHeight;
@@ -123,7 +146,7 @@ export function Menu({
       ),
       above,
     });
-  }, [anchorRect, items.length, width]);
+  }, [anchorRect, items, quickActions, width]);
 
   useEffect(() => {
     if (!open) return;
@@ -164,6 +187,35 @@ export function Menu({
               style={{ top: placement.top, left: placement.left, width }}
               onClick={(e) => e.stopPropagation()}
             >
+              {quickActions != null && quickActions.length > 0 && (
+                <div className="ad-menu-quick-actions">
+                  {quickActions.map((action, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      disabled={action.disabled}
+                      className={`ad-menu-quick-action${
+                        action.role === "destructive"
+                          ? " ad-menu-item-destructive"
+                          : ""
+                      }`}
+                      onClick={() => {
+                        action.onClick?.();
+                        close();
+                      }}
+                    >
+                      {action.icon != null && (
+                        <span className="ad-menu-quick-action-icon">
+                          {action.icon}
+                        </span>
+                      )}
+                      <span className="ad-menu-quick-action-label">
+                        {action.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
               {items.map((item, i) => (
                 <div key={i}>
                   {item.sectionTitle != null && (
@@ -175,6 +227,7 @@ export function Menu({
                       disabled={item.disabled}
                       className={[
                         "ad-menu-item",
+                        item.subtitle ? "ad-menu-item-subtitle-row" : "",
                         item.role === "destructive"
                           ? "ad-menu-item-destructive"
                           : "",
@@ -209,7 +262,33 @@ export function Menu({
                           {item.icon}
                         </span>
                       )}
-                      <span className="ad-menu-label">{item.label}</span>
+                      <span className="ad-menu-label">
+                        <span className="ad-menu-title">{item.label}</span>
+                        {item.subtitle != null && (
+                          <span className="ad-menu-subtitle">
+                            {item.subtitle}
+                          </span>
+                        )}
+                      </span>
+                      {item.shortcut != null && (
+                        <span className="ad-menu-shortcut">{item.shortcut}</span>
+                      )}
+                      {item.submenu && (
+                        <span className="ad-menu-submenu">
+                          <svg
+                            viewBox="0 0 8 14"
+                            width="8"
+                            height="14"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="m1.5 1.5 5 5.5-5 5.5" />
+                          </svg>
+                        </span>
+                      )}
                     </button>
                   )}
                   {item.separator && <div className="ad-menu-separator" />}

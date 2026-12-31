@@ -22,27 +22,15 @@ const PLATFORM_ONLY = {
 };
 
 // 共享组件属性差异例外：{ Props名: { iosOnly: [...], macosOnly: [...], 理由 } }
-// 理由分两类：平台差异（长期）/ 待同步（iOS 2026-12-31 新口径，macOS 未跟）
+// 理由只剩平台差异（长期）；2026-12-31 待同步项已全部同步到 macOS
 const PROP_EXCEPTIONS = {
-  AlertProps: { iosOnly: ["inputs"], macosOnly: [], 理由: "待同步：iOS Alert 文本输入框，macOS 未加" },
   CheckboxProps: { iosOnly: [], macosOnly: ["indeterminate"], 理由: "平台差异：macOS 半选状态，iOS 无此形态" },
   ListRowProps: { iosOnly: ["swipe"], macosOnly: [], 理由: "平台差异：触摸滑动操作组，桌面不用" },
-  MenuProps: { iosOnly: ["quickActions"], macosOnly: [], 理由: "待同步：iOS Menu 快捷操作行，macOS 未加" },
-  PopoverProps: { iosOnly: ["variant"], macosOnly: [], 理由: "待同步：iOS Popover 箭头方向 variant，macOS 未加" },
-  SearchFieldProps: { iosOnly: ["cancel"], macosOnly: ["showCancel", "cancelLabel", "onCancel", "onFocus", "onBlur"], 理由: "待同步：iOS cancel 对象收拢，macOS 仍平铺（13 prop 超限）" },
-  SheetProps: { iosOnly: ["actions", "chrome", "variant"], macosOnly: ["initialDetent", "leadingAction", "trailingAction", "showGrabber", "showCloseButton", "presentation"], 理由: "待同步：iOS Sheet actions/chrome/variant 收拢，macOS 仍平铺（15 prop 超限）" },
-  SidebarProps: { iosOnly: ["search", "variant"], macosOnly: ["searchPlaceholder", "onSearchChange", "size"], 理由: "待同步：iOS search 对象/variant；size 为桌面行高档（平台差异）" },
-  SliderProps: { iosOnly: ["leadingGlyph", "trailingGlyph"], macosOnly: [], 理由: "待同步：iOS Slider 两端符号，macOS 未加" },
-  TextFieldProps: { iosOnly: ["input"], macosOnly: ["type", "autoFocus", "name", "autoComplete", "inputMode", "maxLength", "onFocus", "onBlur"], 理由: "待同步：iOS input 对象收拢，macOS 仍平铺（19 prop 超限）" },
-  ToolbarProps: { iosOnly: ["orientation", "size", "inactive"], macosOnly: [], 理由: "待同步：iOS Toolbar 方向/尺寸，macOS 未加" },
+  SidebarProps: { iosOnly: [], macosOnly: ["size"], 理由: "平台差异：macOS 桌面行高档 Small 24 / Medium 32" },
 };
 
-// prop 上限 12 的既有超限（与上方待同步项对应，收拢后删除）
-const PROP_LIMIT_EXCEPTIONS = {
-  SearchFieldProps: "macOS 13，待 cancel 对象收拢",
-  SheetProps: "macOS 15，待 actions/chrome 收拢",
-  TextFieldProps: "macOS 19，待 input 对象收拢",
-};
+// prop 上限 12 的既有超限（2026-12-31 同步后无超限，保留空表）
+const PROP_LIMIT_EXCEPTIONS = {};
 
 function exportsOf(root) {
   const text = readFileSync(join(root, "src/index.ts"), "utf8");
