@@ -40,7 +40,6 @@ export interface LayoutProps {
  * @example
  * ```tsx
  * <Layout>
- *   <Navbar title="Window Title" size="large" />
  *   <List>…</List>
  * </Layout>
  * ```

@@ -64,4 +64,31 @@ describe("ColorPicker", () => {
     expect(root.classList.contains("cp-extra")).toBe(true);
     expect(root.style.zIndex).toBe("4");
   });
+
+  it("无 onEyedropper/onClose 时不渲染死按钮，有回调才出现", () => {
+    const none = render(<ColorPicker />);
+    expect(none.container.querySelectorAll(".ad-colorpicker__nav-button")).toHaveLength(0);
+    const both = render(<ColorPicker onEyedropper={() => {}} onClose={() => {}} />);
+    expect(both.container.querySelectorAll(".ad-colorpicker__nav-button")).toHaveLength(2);
+  });
+
+  it("点添加色点把当前色追加进色点行", () => {
+    const { container } = render(<ColorPicker defaultValue="#112233" />);
+    const before = container.querySelectorAll(".ad-colorpicker__swatch:not(.ad-colorpicker__swatch--add)").length;
+    fireEvent.click(container.querySelector(".ad-colorpicker__swatch--add") as HTMLElement);
+    const swatches = container.querySelectorAll(".ad-colorpicker__swatch:not(.ad-colorpicker__swatch--add)");
+    expect(swatches).toHaveLength(before + 1);
+    expect((swatches[swatches.length - 1] as HTMLElement).style.background).toContain("rgb(17, 34, 51)");
+  });
+
+  it("spectrum 按下时捕获指针", () => {
+    const capture = vi.fn();
+    const { container } = render(<ColorPicker variant="spectrum" />);
+    const spectrum = container.querySelector(".ad-colorpicker__spectrum") as HTMLElement;
+    spectrum.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 100, height: 100, right: 100, bottom: 100, x: 0, y: 0, toJSON: () => {} }) as DOMRect;
+    spectrum.setPointerCapture = capture;
+    fireEvent.pointerDown(spectrum, { pointerId: 7, clientX: 50, clientY: 50 });
+    expect(capture).toHaveBeenCalledWith(7);
+  });
 });

@@ -94,3 +94,15 @@
 .ad-combo-box__item { height: 24px; min-height: 24px; padding: 0; font-size: 13px; line-height: 15px; font-weight: 500; letter-spacing: -0.2px; color: var(--ad-mac-vibrant-label-primary); border-radius: 8px; }
 .ad-combo-box__item:hover:not(:disabled) { background: var(--ad-mac-menu-hover); color: #ffffff; }
 .ad-combo-box__item:disabled { color: var(--ad-mac-vibrant-label-tertiary); }
+
+/* 备注: 菜单半透明底加背景模糊；入场动画与 PopUpButton 菜单一致。 */
+.ad-combo-box__menu {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  animation: ad-combo-box-menu-in 0.18s ease;
+  transform-origin: top right;
+}
+@keyframes ad-combo-box-menu-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}

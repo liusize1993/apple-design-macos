@@ -105,6 +105,8 @@ export function ColorPicker({
   const [internalOpacity, setInternalOpacity] = useState(defaultOpacity);
   const alpha = opacity ?? internalOpacity;
   const [mode, setMode] = useState(variant);
+  // 备注: 点「+」追加的色点，拼在第二行末尾（添加钮之前）
+  const [extraSwatches, setExtraSwatches] = useState<string[]>([]);
 
   const commit = (next: string) => {
     if (value === undefined) setInternal(next);
@@ -131,6 +133,7 @@ export function ColorPicker({
       style={style}
     >
       <div className="ad-colorpicker__nav">
+        {onEyedropper ? (
         <button type="button" className="ad-colorpicker__nav-button" onClick={onEyedropper}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
             <path
@@ -142,13 +145,20 @@ export function ColorPicker({
             />
           </svg>
         </button>
+        ) : (
+          <span className="ad-colorpicker__nav-spacer" />
+        )}
         <span className="ad-colorpicker__title">{title ?? t("colors")}</span>
+        {onClose ? (
         <button type="button" className="ad-colorpicker__nav-button" onClick={onClose}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
             <circle cx="12" cy="12" r="9" fill="currentColor" opacity="0.14" />
             <path d="m9 9 6 6m0-6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
         </button>
+        ) : (
+          <span className="ad-colorpicker__nav-spacer" />
+        )}
       </div>
 
       <div className="ad-colorpicker__segmented">
@@ -182,7 +192,11 @@ export function ColorPicker({
         <div
           className="ad-colorpicker__spectrum"
           tabIndex={0}
-          onPointerDown={pickSpectrum}
+          onPointerDown={(e) => {
+            // 备注: 捕获指针，拖出色谱区也能连续取色（松手自动释放）
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* 备注: 个别环境无此 API，忽略 */ }
+            pickSpectrum(e);
+          }}
           onPointerMove={(e) => e.buttons === 1 && pickSpectrum(e)}
         />
       )}
@@ -251,7 +265,7 @@ export function ColorPicker({
         <div className="ad-colorpicker__swatch-rows">
           {SWATCH_ROWS.map((row, ri) => (
             <div key={ri} className="ad-colorpicker__swatch-row">
-              {row.map((swatch, i) => (
+              {(ri === 1 ? [...row, ...extraSwatches] : row).map((swatch, i) => (
                 <button
                   key={i}
                   type="button"
@@ -264,7 +278,7 @@ export function ColorPicker({
                 <button
                   type="button"
                   className="ad-colorpicker__swatch ad-colorpicker__swatch--add"
-                  onClick={() => commit(color)}
+                  onClick={() => setExtraSwatches((prev) => [...prev, color])}
                 >
                   <svg viewBox="0 0 15 15" width="15" height="15" fill="none">
                     <path d="M7.5 1v13M1 7.5h13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

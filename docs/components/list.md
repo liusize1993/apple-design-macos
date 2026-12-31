@@ -7,11 +7,11 @@ group:
 
 # List 列表
 
-分组列表行，支持左滑操作与全滑删除。
+分组列表行（macOS 无滑动操作 API，行点击走 onClick）。
 
 ## 何时使用
 
-分组列表行，支持左滑操作与全滑删除。
+分组列表行（macOS 无滑动操作 API，行点击走 onClick）。
 
 ## 示例
 
@@ -22,7 +22,7 @@ import { List, ListGroup, ListItem } from "@apple-design/macos";
 
 export default () => (
   <List>
-    <ListGroup title="Header">
+    <ListGroup header="Header">
       <ListItem title="Title" value="Value" accessory="chevron" />
       <ListItem title="Title" value="Value" />
     </ListGroup>

@@ -26,7 +26,7 @@
   font: var(--ad-text-body);
   font-weight: 600;
   color: var(--ad-label);
-  pointer-events: auto;
+  pointer-events: none; /* Toast 不挡点击，根与胶囊都不接指针 */
   overflow-wrap: anywhere;
 }
 
@@ -55,5 +55,22 @@
   to {
     opacity: 1;
     transform: translate(-50%, 0);
+  }
+}
+
+/* 退出：200ms 下滑淡出（照 Konsta UI（MIT）浮层 duration 口径），
+   播完由组件卸载；根元素居中位移在 keyframes 内保留。 */
+.ad-toast-closed {
+  animation: ad-toast-exit 200ms ease-in both;
+}
+
+@keyframes ad-toast-exit {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, 8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-toast-closed {
+    animation: none;
   }
 }

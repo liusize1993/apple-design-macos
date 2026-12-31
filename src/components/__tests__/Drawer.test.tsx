@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Drawer, DrawerSection, DrawerItem } from "../Drawer";
 
 describe("Drawer", () => {
@@ -112,8 +112,14 @@ it("弹出模式：open 渲染浮层，遮罩与 Esc 关闭回调 onChange(false
   expect(screen.getByText("弹出项")).toBeTruthy();
   fireEvent.click(document.querySelector(".ad-drawer__mask")!);
   expect(onChange).toHaveBeenCalledWith(false);
+  vi.useFakeTimers();
   rerender(<Drawer open={false} onChange={onChange}><DrawerItem title="弹出项" /></Drawer>);
+  // 退出动画中仍挂载，400ms 后才卸载。
+  expect(screen.getByText("弹出项")).toBeTruthy();
+  expect(document.querySelector(".ad-drawer-overlay--closed")).toBeTruthy();
+  act(() => { vi.advanceTimersByTime(400); });
   expect(screen.queryByText("弹出项")).toBeNull();
+  vi.useRealTimers();
   rerender(<Drawer open onChange={onChange}><DrawerItem title="弹出项" /></Drawer>);
   fireEvent.keyDown(window, { key: "Escape" });
   expect(onChange).toHaveBeenCalledTimes(2);

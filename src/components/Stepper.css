@@ -103,3 +103,9 @@ Sketch Regular stepper 20x24 (two 20x12 buttons), radius 6. */
 .ad-stepper__button:active:not(:disabled) { background: var(--ad-mac-bordered-clicked); }
 .ad-stepper__button:disabled { background: var(--ad-mac-bordered-disabled); color: rgb(0 0 0 / 0.25); }
 .ad-stepper__divider { display: none; }
+
+/* 备注: 禁用符号深色改白色透明层（浅色黑 25% 在深底上看不见）。 */
+[data-ad-appearance="dark"] .ad-stepper__button:disabled { color: rgb(255 255 255 / 0.25); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-stepper__button:disabled { color: rgb(255 255 255 / 0.25); }
+}

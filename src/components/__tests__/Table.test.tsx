@@ -10,6 +10,12 @@ describe("Table", () => {
     expect(screen.getByText("名称")).toBeTruthy();
     expect(screen.getByText("乙")).toBeTruthy();
   });
+  it("传 onRowClick 时表格带可点击类名，不传则不带", () => {
+    const { container, rerender } = render(<Table columns={[{ id: "name", label: "名称", render: (r: typeof rows[0]) => r.name }]} rows={rows} rowKey={(r) => r.id} />);
+    expect(container.querySelector(".ad-table--clickable")).toBeNull();
+    rerender(<Table columns={[{ id: "name", label: "名称", render: (r: typeof rows[0]) => r.name }]} rows={rows} rowKey={(r) => r.id} onRowClick={() => {}} />);
+    expect(container.querySelector(".ad-table--clickable")).toBeTruthy();
+  });
   it("点击行触发 onRowClick", () => {
     const onRowClick = vi.fn();
     render(<Table columns={[{ id: "name", label: "名称", render: (r: typeof rows[0]) => r.name }]} rows={rows} rowKey={(r) => r.id} onRowClick={onRowClick} />);

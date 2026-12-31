@@ -65,6 +65,10 @@ export function DateTimePicker({
   const [viewMonth, setViewMonth] = useState(current.getMonth());
   const [open, setOpen] = useState(variant === "inline");
   const [openPart, setOpenPart] = useState<"date" | "time">("date");
+  // 备注: 时/分输入本地文本草稿，null 表示未编辑、显示当前值；
+  // 输入合法值即提交，清空/非法只留在草稿里，失焦回退显示。
+  const [hourDraft, setHourDraft] = useState<string | null>(null);
+  const [minuteDraft, setMinuteDraft] = useState<string | null>(null);
 
   const commit = (next: Date) => {
     if (value === undefined) setInternal(next);
@@ -102,12 +106,7 @@ export function DateTimePicker({
   const calendar = (
     <>
       <div className="ad-datetime__header">
-        <button type="button" className="ad-datetime__title">
-          {monthYearLabel(viewYear, viewMonth)}
-          <span className="ad-datetime__title-chevron">
-            <Chevron dir="down" size={13} />
-          </span>
-        </button>
+        <h2 className="ad-datetime__title">{monthYearLabel(viewYear, viewMonth)}</h2>
         <div className="ad-datetime__arrows">
           <button type="button" onClick={() => moveMonth(-1)}>
             <Chevron dir="left" />
@@ -162,24 +161,30 @@ export function DateTimePicker({
         <div className="ad-datetime__time-field">
           <input
             inputMode="numeric"
-            value={hour12}
+            value={hourDraft ?? String(hour12)}
             onChange={(e) => {
-              const h = parseInt(e.target.value, 10);
-              if (h >= 1 && h <= 12) setHour12(h, isPM);
+              setHourDraft(e.target.value);
+              const h = Number(e.target.value);
+              if (/^\d+$/.test(e.target.value) && h >= 1 && h <= 12) setHour12(h, isPM);
             }}
+            onBlur={() => setHourDraft(null)}
+            onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
           />
           <span>:</span>
           <input
             inputMode="numeric"
-            value={String(current.getMinutes()).padStart(2, "0")}
+            value={minuteDraft ?? String(current.getMinutes()).padStart(2, "0")}
             onChange={(e) => {
-              const m = parseInt(e.target.value, 10);
-              if (m >= 0 && m <= 59) {
+              setMinuteDraft(e.target.value);
+              const m = Number(e.target.value);
+              if (/^\d+$/.test(e.target.value) && m >= 0 && m <= 59) {
                 const next = new Date(current);
                 next.setMinutes(m);
                 commit(next);
               }
             }}
+            onBlur={() => setMinuteDraft(null)}
+            onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
           />
         </div>
         <div className="ad-datetime__ampm">

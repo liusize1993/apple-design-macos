@@ -5,16 +5,16 @@ import {
   type DialogProps,
   type DialogAction,
 } from "../components/Dialog";
-import { Sheet, type SheetProps } from "../components/Sheet";
-import { Menu, type MenuProps, type MenuItem, type MenuAnchorRect } from "../components/Menu";
+import { Sheet, SHEET_EXIT_MS, type SheetProps } from "../components/Sheet";
+import { Menu, MENU_EXIT_MS, type MenuProps, type MenuItem, type MenuAnchorRect } from "../components/Menu";
 import {
   Popover,
   POPOVER_EXIT_MS,
   type PopoverProps,
   type PopoverAnchorRect,
 } from "../components/Popover";
-import { Notification, type NotificationProps } from "../components/Notification";
-import { Toast, type ToastProps } from "../components/Toast";
+import { Notification, NOTIFICATION_EXIT_MS, type NotificationProps } from "../components/Notification";
+import { Toast, TOAST_EXIT_MS, type ToastProps } from "../components/Toast";
 import { mountOverlay, type OverlayHandle } from "./mount";
 
 // 弹出层关闭原因。
@@ -174,10 +174,10 @@ export function showSheet(
 ): OverlayHandle<void> {
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
   return mountOverlay<void>(
-    (close, container) => (
+    (close, container, closing) => (
       <Sheet
         {...rest}
-        open
+        open={!closing}
         container={container}
         onClose={() => close()}
       />
@@ -188,6 +188,7 @@ export function showSheet(
       onWillDismiss,
       onDidDismiss,
       escapeClosable: true,
+      exitDurationMs: SHEET_EXIT_MS,
     },
   );
 }
@@ -198,10 +199,10 @@ export function notify(
 ): OverlayHandle<void> {
   const { anchor, canDismiss, onWillDismiss, onDidDismiss, ...rest } = options;
   return mountOverlay<void>(
-    (close, container) => (
+    (close, container, closing) => (
       <Notification
         {...rest}
-        open
+        open={!closing}
         container={container}
         onClose={() => close()}
       />
@@ -212,6 +213,7 @@ export function notify(
       onWillDismiss,
       onDidDismiss,
       escapeClosable: false,
+      exitDurationMs: NOTIFICATION_EXIT_MS,
     },
   );
 }
@@ -244,10 +246,10 @@ export function showMenu(options: ShowMenuOptions): CloseablePromise<OverlayResu
   });
 
   const handle = mountOverlay<OverlayResult<MenuItem>>(
-    (close, container) => (
+    (close, container, closing) => (
       <Menu
         items={items}
-        open
+        open={!closing}
         anchorRect={anchorRect}
         width={options.width}
         className={options.className}
@@ -266,6 +268,7 @@ export function showMenu(options: ShowMenuOptions): CloseablePromise<OverlayResu
         : null,
       escapeClosable: true,
       escapeResult: { action: null, reason: "escape" },
+      exitDurationMs: MENU_EXIT_MS,
     },
   );
 
@@ -349,10 +352,10 @@ function processToastQueue(): void {
 
   const { anchor: toastAnchor, ...toastRest } = task.options ?? {};
   const handle = mountOverlay<void>(
-    (close, container) => (
+    (close, container, closing) => (
       <Toast
         {...toastRest}
-        open
+        open={!closing}
         container={container}
         onClose={() => close()}
       >
@@ -362,6 +365,7 @@ function processToastQueue(): void {
     {
       anchor: toastAnchor,
       escapeClosable: false,
+      exitDurationMs: TOAST_EXIT_MS,
     },
   );
 

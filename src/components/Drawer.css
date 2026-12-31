@@ -242,7 +242,7 @@
   position: absolute;
   inset-block: 0;
   max-inline-size: 85vw;
-  background: #f2f2f7; /* 弹出层实底，避免透出下层 */
+  background: var(--ad-grouped-background); /* 弹出层实底，避免透出下层 */
   box-shadow: 0 0 40px rgb(0 0 0 / 0.18);
 }
 .ad-drawer--side-left {
@@ -263,4 +263,35 @@
 }
 @keyframes ad-drawer-slide-right {
   from { transform: translateX(100%); }
+}
+
+/* 退出：400ms 滑出 + 遮罩淡出（照 Konsta UI（MIT）浮层 duration-400），
+   播完由组件卸载；退出中不接点击。 */
+.ad-drawer-overlay--closed {
+  pointer-events: none;
+}
+.ad-drawer-overlay--closed .ad-drawer__mask {
+  animation: ad-drawer-fade-out 400ms ease-in both;
+}
+.ad-drawer-overlay--closed .ad-drawer--side-left {
+  animation: ad-drawer-slide-out-left 400ms cubic-bezier(0.32, 0.72, 0.35, 1) both;
+}
+.ad-drawer-overlay--closed .ad-drawer--side-right {
+  animation: ad-drawer-slide-out-right 400ms cubic-bezier(0.32, 0.72, 0.35, 1) both;
+}
+@keyframes ad-drawer-fade-out {
+  to { opacity: 0; }
+}
+@keyframes ad-drawer-slide-out-left {
+  to { transform: translateX(-100%); }
+}
+@keyframes ad-drawer-slide-out-right {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-drawer-overlay--closed .ad-drawer__mask,
+  .ad-drawer-overlay--closed .ad-drawer--side-left,
+  .ad-drawer-overlay--closed .ad-drawer--side-right {
+    animation: none;
+  }
 }

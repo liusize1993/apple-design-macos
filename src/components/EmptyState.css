@@ -49,19 +49,21 @@
   padding: 0 20px;
   border: 0;
   border-radius: var(--ad-radius-capsule);
-  background:
-    linear-gradient(rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.96)),
-    linear-gradient(var(--ad-tint), var(--ad-tint));
-  background-blend-mode: overlay, normal;
+  /* 与 Button glassProminent 同配方：tint 86% 混白渐变 + 玻璃阴影，
+     不用白 96% overlay（浅底上会泛青）。 */
+  background: linear-gradient(color-mix(in srgb, var(--ad-tint) 86%, white), var(--ad-tint));
   -webkit-backdrop-filter: blur(6px) saturate(100%);
   backdrop-filter: blur(6px) saturate(100%);
+  box-shadow: var(--ad-glass-inset-shadow), var(--ad-glass-shadow);
   font: 600 17px/18px var(--ad-font);
   color: var(--ad-on-tint);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s ease;
 }
 
-.ad-emptystate-action:active { opacity: 0.6; }
+.ad-emptystate-action:active:not(:disabled) { opacity: 0.6; }
+.ad-emptystate-action:disabled { cursor: default; }
 @media (max-width: 370px) {
   .ad-emptystate { padding-inline: 24px; }
 }

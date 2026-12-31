@@ -284,3 +284,15 @@
 .ad-list-group__footer { padding: 2px 10px; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--ad-secondary-label); }
 .ad-list-item--button .ad-list-item__button-title { font-size: 13px; line-height: 16px; font-weight: 500; }
 .ad-list-item--interactive:active { background: var(--ad-mac-bordered-fill); }
+/* 暗色卡片填充：--ad-mac-form-fill 只有浅色值（黑 3%），暗底上看不见，
+   在组件内覆写为白 6%（与 mac 进度轨道暗色同档），plain 仍透明。 */
+[data-ad-appearance="dark"] .ad-list-group__card,
+[data-ad-appearance="dark"] .ad-list--grouped .ad-list-group__card,
+[data-ad-appearance="dark"] .ad-list--insetGrouped .ad-list-group__card { background: rgb(255 255 255 / 0.06); }
+[data-ad-appearance="dark"] .ad-list--plain .ad-list-group__card { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-list-group__card,
+  [data-ad-appearance="auto"] .ad-list--grouped .ad-list-group__card,
+  [data-ad-appearance="auto"] .ad-list--insetGrouped .ad-list-group__card { background: rgb(255 255 255 / 0.06); }
+  [data-ad-appearance="auto"] .ad-list--plain .ad-list-group__card { background: transparent; }
+}

@@ -49,8 +49,13 @@
 .ad-window-light-minimize { background: #febc2e; }
 .ad-window-light-zoom { background: #28c840; }
 
-.ad-window-light:active {
+.ad-window-light:active:not(:disabled) {
   filter: brightness(0.88);
+}
+
+/* 无回调或非激活窗口的灯禁用：默认光标、不响应按压。 */
+.ad-window-light:disabled {
+  cursor: default;
 }
 
 .ad-window-light:focus-visible {
@@ -69,7 +74,7 @@
   pointer-events: none;
 }
 
-.ad-window-lights:hover .ad-window-light-glyph,
+.ad-window-lights:hover .ad-window-light:not(:disabled) .ad-window-light-glyph,
 .ad-window-light:focus-visible .ad-window-light-glyph {
   opacity: 1;
 }

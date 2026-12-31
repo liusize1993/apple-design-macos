@@ -18,6 +18,12 @@ describe("Progressbar", () => {
     expect(empty.container.innerHTML).not.toBe(full.container.innerHTML);
   });
 
+  it("value 为 NaN 时按不定态渲染，不出现 NaN 宽度", () => {
+    const { container } = render(<Progressbar variant="linear" value={Number.NaN} />);
+    expect(container.innerHTML).not.toContain("NaN");
+    expect(container.querySelector(".ad-progress--indeterminate")).toBeTruthy();
+  });
+
   it("circular 支持 label 文案，未传 label 时无文本", () => {
     const plain = render(<Progressbar variant="circular" />);
     expect((plain.container.textContent ?? "").trim()).toBe("");

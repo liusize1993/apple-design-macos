@@ -51,8 +51,9 @@
   height: 13px;
   margin-left: -28px;
   background: var(--ad-material-thick);
-  -webkit-backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
-  backdrop-filter: blur(var(--ad-material-thick-blur)) saturate(var(--ad-material-thick-saturate));
+  /* 箭头不做 backdrop-filter：与卡片同色填充即可，二次模糊会在接缝处叠深。 */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   clip-path: path("M0 13 C14 13 20 0 28 0 C36 0 42 13 56 13 Z");
 }
 

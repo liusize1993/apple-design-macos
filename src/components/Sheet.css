@@ -300,3 +300,69 @@
 @media (prefers-color-scheme: dark) {
   [data-ad-appearance="auto"] .ad-sheet-grabber { background: #333333; }
 }
+
+/* 退出：400ms 下滑 + 遮罩淡出（照 Konsta UI（MIT）浮层 duration-400），
+   播完由组件卸载；退出中不接点击。居中档只小幅下移淡出，
+   强制 sheet 档仍整幅下滑。 */
+.ad-sheet-scrim-closed {
+  pointer-events: none;
+  animation: ad-sheet-fade-out 400ms ease-in both;
+}
+
+.ad-sheet-closed {
+  pointer-events: none;
+  animation: ad-sheet-out 400ms cubic-bezier(0.32, 0.72, 0.35, 1) both;
+}
+
+@keyframes ad-sheet-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes ad-sheet-out {
+  to { transform: translateY(100%); }
+}
+
+@keyframes ad-sheet-out-centered {
+  to { opacity: 0; transform: translateY(24px); }
+}
+
+@media (min-width: 768px) {
+  .ad-sheet-closed {
+    animation-name: ad-sheet-out-centered;
+  }
+  .ad-sheet-scrim--sheet .ad-sheet-closed {
+    animation-name: ad-sheet-out;
+  }
+}
+
+/* 玻璃停靠（medium/inspector）的 footer 不垫不透明底带，
+   让玻璃材质透出来；large 白底档保留原底色。 */
+.ad-sheet--medium .ad-sheet-footer,
+.ad-sheet--inspector .ad-sheet-footer {
+  background: transparent;
+}
+
+/* inspector 深色：原填充写死浅色白 70%，深色改走大玻璃 token；
+   关闭钮字形色深色走 label token（浅色 kit #1a1a1a 不变）。 */
+[data-ad-appearance="dark"] .ad-sheet--inspector {
+  background: var(--ad-glass-regular-large);
+  background-blend-mode: var(--ad-glass-large-blend);
+}
+[data-ad-appearance="dark"] .ad-sheet-action {
+  color: var(--ad-label);
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-sheet--inspector {
+    background: var(--ad-glass-regular-large);
+    background-blend-mode: var(--ad-glass-large-blend);
+  }
+  [data-ad-appearance="auto"] .ad-sheet-action {
+    color: var(--ad-label);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-sheet-scrim-closed, .ad-sheet-closed {
+    animation: none;
+  }
+}

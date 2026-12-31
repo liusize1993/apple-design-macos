@@ -67,12 +67,6 @@
   color: inherit;
   font: 600 17px/22px var(--ad-font);
   letter-spacing: -0.43px;
-  cursor: pointer;
-}
-
-.ad-datetime__title-chevron {
-  display: inline-flex;
-  color: var(--ad-blue);
 }
 
 .ad-datetime__arrows {

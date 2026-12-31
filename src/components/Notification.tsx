@@ -15,6 +15,18 @@ import {
 import { createPortal } from "react-dom";
 import "./Notification.css";
 
+/** Notification 退出动画时长（ms）：照 Konsta UI（MIT）浮层 duration 口径取 450。 */
+export const NOTIFICATION_EXIT_MS = 450;
+
+/** 是否要求减少动态效果（此时退出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /** Props for {@link Notification}. */
 export interface NotificationProps {
   /** Whether the banner is shown. */
@@ -61,6 +73,24 @@ export function Notification({
   /** Upward drag offset while flicking the banner away. */
   const [dragY, setDragY] = useState(0);
   const drag = useRef<{ startY: number; moved: boolean } | null>(null);
+  // 退出保留挂载：open 变 false 后先播 450ms 上滑淡出再卸载；
+  // 退出中重开取消卸载计时。
+  const [rendered, setRendered] = useState(open);
+  const exiting = rendered && !open;
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    const timer = setTimeout(
+      () => setRendered(false),
+      prefersReducedMotion() ? 0 : NOTIFICATION_EXIT_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作门闩，不参与依赖重跑。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -70,9 +100,10 @@ export function Notification({
     return () => clearTimeout(timer);
   }, [open, autoDismiss, onClose]);
 
-  if (!open) return null;
+  if (!rendered) return null;
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!open) return;
     drag.current = { startY: e.clientY, moved: false };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -100,12 +131,14 @@ export function Notification({
 
   return createPortal(
     <div
-      className={`ad-notification ad-glass${className ? ` ${className}` : ""}`}
+      className={`ad-notification ad-glass${exiting ? " ad-notification-closed" : ""}${className ? ` ${className}` : ""}`}
       style={{
         transform: dragY ? `translateY(${dragY}px)` : undefined,
-        transition: drag.current
-          ? "none"
-          : "transform 0.3s cubic-bezier(0.32, 0.72, 0.35, 1)",
+        // 退出时由 keyframes 接管 transform，不再叠 transition。
+        transition:
+          drag.current || exiting
+            ? "none"
+            : "transform 0.3s cubic-bezier(0.32, 0.72, 0.35, 1)",
       }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

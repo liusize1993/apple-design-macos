@@ -19,6 +19,18 @@ import {
 import { createPortal } from "react-dom";
 import "./Sheet.css";
 
+/** Sheet 退出动画时长（ms）：照 Konsta UI（MIT）浮层 duration-400 口径。 */
+export const SHEET_EXIT_MS = 400;
+
+/** 是否要求减少动态效果（此时退出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /** Sheet 停靠高度。 */
 export type SheetDetent = "inspector" | "medium" | "large";
 
@@ -103,6 +115,24 @@ export function Sheet({
   const drag = useRef<{ startY: number; startHeight: number } | null>(null);
   /* 键盘避让：visualViewport 底部遮挡高度，局部状态只影响本 Sheet。 */
   const [keyboardInset, setKeyboardInset] = useState(0);
+  // 退出保留挂载：open 变 false 后先播 400ms 下滑+遮罩淡出再卸载；
+  // 退出中重开取消卸载计时。
+  const [rendered, setRendered] = useState(open);
+  const exiting = rendered && !open;
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    const timer = setTimeout(
+      () => setRendered(false),
+      prefersReducedMotion() ? 0 : SHEET_EXIT_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作门闩，不参与依赖重跑。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const vv = window.visualViewport;
@@ -139,6 +169,15 @@ export function Sheet({
 
   const onGrabberDown = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
+      // 工具栏按钮/链接/输入框上按下不启动拖拽、不抢指针捕获，
+      // 否则捕获到抓手区后按钮 click 可能收不到、点不动。
+      if (
+        (e.target as Element).closest(
+          "button, a, input, select, textarea",
+        )
+      ) {
+        return;
+      }
       drag.current = {
         startY: e.clientY,
         startHeight: detentHeight(detent),
@@ -182,7 +221,7 @@ export function Sheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dragHeight, onClose, sorted.join(",")]);
 
-  if (!open) return null;
+  if (!rendered) return null;
 
   // 固定遮罩的百分比即可见区域百分比。
   const height =
@@ -196,12 +235,12 @@ export function Sheet({
 
   return createPortal(
     <div
-      className={`ad-sheet-scrim${container ? " ad-sheet-scrim--contained" : ""}${variant === "sheet" ? " ad-sheet-scrim--sheet" : ""}`}
+      className={`ad-sheet-scrim${exiting ? " ad-sheet-scrim-closed" : ""}${container ? " ad-sheet-scrim--contained" : ""}${variant === "sheet" ? " ad-sheet-scrim--sheet" : ""}`}
       style={keyboardInset > 0 ? { paddingBottom: keyboardInset } : undefined}
-      onClick={maskClosable ? onClose : undefined}
+      onClick={open && maskClosable ? onClose : undefined}
     >
       <div
-        className={`ad-sheet${detent === "medium" ? " ad-sheet--medium" : ""}${detent === "inspector" ? " ad-sheet--inspector" : ""}${footer != null ? " ad-sheet--has-footer" : ""}${scrolled ? " ad-sheet--scrolled" : ""}${moreBelow ? " ad-sheet--more-below" : ""}${className ? ` ${className}` : ""}`}
+        className={`ad-sheet${exiting ? " ad-sheet-closed" : ""}${detent === "medium" ? " ad-sheet--medium" : ""}${detent === "inspector" ? " ad-sheet--inspector" : ""}${footer != null ? " ad-sheet--has-footer" : ""}${scrolled ? " ad-sheet--scrolled" : ""}${moreBelow ? " ad-sheet--more-below" : ""}${className ? ` ${className}` : ""}`}
         style={{
           height,
           transition:
@@ -220,7 +259,7 @@ export function Sheet({
         >
           {showGrabber && <div className="ad-sheet-grabber" />}
           {(leadingAction != null || showCloseButton) && (
-            <div className="ad-sheet-toolbar-action ad-sheet-toolbar-action--leading">
+            <div className="ad-sheet-toolbar-action ad-sheet-toolbar-action--leading" onPointerDown={(e) => e.stopPropagation()}>
               {leadingAction ?? (
                 <button
                   type="button"
@@ -242,7 +281,7 @@ export function Sheet({
           )}
           {title != null && <div className="ad-sheet-title">{title}</div>}
           {trailingAction != null && (
-            <div className="ad-sheet-toolbar-action ad-sheet-toolbar-action--trailing">
+            <div className="ad-sheet-toolbar-action ad-sheet-toolbar-action--trailing" onPointerDown={(e) => e.stopPropagation()}>
               {trailingAction}
             </div>
           )}

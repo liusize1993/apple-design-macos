@@ -18,11 +18,28 @@ group:
 ### 基本用法
 
 ```tsx
+import { useState } from "react";
 import { Table } from "@apple-design/macos";
 
-export default () => (
-  <Table columns={[{ id: "a", label: "Title", render: (r) => r.a }]} rows={[{ a: "Label" }, { a: "Label" }]} rowKey={(r) => r.a} />
-);
+// rowKey 必须每行唯一：用数据 id，不要用可重复的显示文案当键。
+const rows = [
+  { id: "1", name: "Label" },
+  { id: "2", name: "Label" },
+];
+
+export default () => {
+  // 选中态受控：selectedKey + onRowClick 一起用，点击后更新选中行。
+  const [selectedKey, setSelectedKey] = useState<string>();
+  return (
+    <Table
+      columns={[{ id: "name", label: "Title", render: (r) => r.name }]}
+      rows={rows}
+      rowKey={(r) => r.id}
+      selectedKey={selectedKey}
+      onRowClick={(r) => setSelectedKey(r.id)}
+    />
+  );
+};
 ```
 
 ## 属性

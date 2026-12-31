@@ -60,4 +60,38 @@ describe("DateTimePicker", () => {
     expect(root.classList.contains("dtp-extra")).toBe(true);
     expect(root.style.zIndex).toBe("6");
   });
+
+  it("月份标题是标题不是死按钮", () => {
+    render(<DateTimePicker defaultValue={new Date(2026, 3, 1, 8, 0)} />);
+    const title = screen.getByRole("heading");
+    expect(title.tagName).toBe("H2");
+    expect(title.closest("button")).toBeNull();
+  });
+
+  it("时/分输入可清空改写，合法即提交，失焦回退非法草稿", () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <DateTimePicker defaultValue={new Date(2026, 3, 1, 8, 5)} onChange={onChange} />,
+    );
+    const [hour, minute] = container.querySelectorAll(".ad-datetime__time-field input");
+    // 备注: 清空小时不提交、草稿保留，失焦恢复当前值
+    fireEvent.change(hour, { target: { value: "" } });
+    expect((hour as HTMLInputElement).value).toBe("");
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.blur(hour);
+    expect((hour as HTMLInputElement).value).toBe("8");
+    // 备注: 分钟先输 5 再补成 59，两步都提交且草稿不被补零顶掉
+    fireEvent.change(minute, { target: { value: "5" } });
+    expect((minute as HTMLInputElement).value).toBe("5");
+    fireEvent.change(minute, { target: { value: "59" } });
+    expect(onChange.mock.calls.at(-1)?.[0].getMinutes()).toBe(59);
+    fireEvent.blur(minute);
+    expect((minute as HTMLInputElement).value).toBe("59");
+    // 备注: 非法分钟不提交，失焦回退
+    onChange.mockClear();
+    fireEvent.change(minute, { target: { value: "99" } });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.blur(minute);
+    expect((minute as HTMLInputElement).value).toBe("59");
+  });
 });

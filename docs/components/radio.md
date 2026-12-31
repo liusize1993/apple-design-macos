@@ -21,7 +21,10 @@ iOS 打勾圈样式的单选框。
 import { Radio } from "@apple-design/macos";
 
 export default () => (
-  <Radio defaultChecked>Label</Radio>
+  <>
+    <Radio name="radio-demo" value="a" defaultChecked>Label</Radio>
+    <Radio name="radio-demo" value="b">Label</Radio>
+  </>
 );
 ```
 

@@ -58,4 +58,32 @@ describe("Picker", () => {
     // 备注：无选项时不崩溃，根节点保持存在
     expect(container.firstChild).toBeTruthy();
   });
+
+  it("非受控：不传 value/onChange 也能点选切换（文档示例口径）", () => {
+    const { container } = render(
+      <Picker options={[{ label: "甲", value: "a" }, { label: "乙", value: "b" }]} />,
+    );
+    fireEvent.click(screen.getByText("乙"));
+    expect(container.querySelector(".ad-picker__row--selected")?.textContent).toBe("乙");
+  });
+
+  it("非受控 defaultValue 定初始选中，点选回调 onChange", () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <Picker defaultValue="b" onChange={onChange} options={[{ label: "甲", value: "a" }, { label: "乙", value: "b" }]} />,
+    );
+    expect(container.querySelector(".ad-picker__row--selected")?.textContent).toBe("乙");
+    fireEvent.click(screen.getByText("甲"));
+    expect(onChange).toHaveBeenCalledWith("a");
+    expect(container.querySelector(".ad-picker__row--selected")?.textContent).toBe("甲");
+  });
+
+  it("上下方向键移动选中", () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <Picker onChange={onChange} options={[{ label: "甲", value: "a" }, { label: "乙", value: "b" }]} />,
+    );
+    fireEvent.keyDown(container.firstChild as HTMLElement, { key: "ArrowDown" });
+    expect(onChange).toHaveBeenCalledWith("b");
+  });
 });

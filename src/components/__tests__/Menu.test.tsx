@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Menu } from "../Menu";
 
 describe("Menu", () => {
@@ -131,4 +131,31 @@ expect(onClose).toHaveBeenCalled();
 document.body.removeChild(portalRoot);
 
 });
+
+  it("退出动画：open 变 false 后保留关闭态，180ms 后卸载", () => {
+    vi.useFakeTimers();
+    try {
+      const { rerender } = render(<Menu open anchorRect={{ top: 0, left: 0, bottom: 40, right: 100, width: 100, height: 40 }} items={[{ label: "退出项" }]} />);
+      rerender(<Menu open={false} anchorRect={{ top: 0, left: 0, bottom: 40, right: 100, width: 100, height: 40 }} items={[{ label: "退出项" }]} />);
+      expect(screen.getByText("退出项")).toBeTruthy();
+      expect(document.querySelector(".ad-menu-closed")).toBeTruthy();
+      act(() => { vi.advanceTimersByTime(180); });
+      expect(screen.queryByText("退出项")).toBeNull();
+    } finally { vi.useRealTimers(); }
+  });
+
+  it("缩放原点对准锚点中心（卡片被视口夹住时夹回卡片内）", () => {
+    render(
+      <Menu
+        open
+        anchorRect={{ top: 0, left: 900, bottom: 40, right: 1000, width: 100, height: 40 }}
+        items={[{ label: "原点项" }]}
+      />,
+    );
+    const menu = document.querySelector(".ad-menu") as HTMLElement;
+    // jsdom 视口宽 1024：left 夹到 1024-宽-8，原点 = 锚点中心 950-left。
+    const left = parseFloat(menu.style.left);
+    expect(menu.style.transformOrigin).toBe(`${950 - left}px 0px`);
+  });
+
 });

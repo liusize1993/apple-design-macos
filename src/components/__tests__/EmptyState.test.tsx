@@ -33,6 +33,17 @@ describe("EmptyState", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("未传 onClick 时动作按钮禁用，传了才可点", () => {
+    const { rerender } = render(
+      <EmptyState title="No results" actionLabel="Try again" />,
+    );
+    expect((screen.getByText("Try again") as HTMLButtonElement).disabled).toBe(true);
+    rerender(
+      <EmptyState title="No results" actionLabel="Try again" onClick={() => {}} />,
+    );
+    expect((screen.getByText("Try again") as HTMLButtonElement).disabled).toBe(false);
+  });
+
   it("supports the symbolInCircle variant", () => {
     const { container } = render(
       <EmptyState title="Empty" variant="symbolInCircle" />,

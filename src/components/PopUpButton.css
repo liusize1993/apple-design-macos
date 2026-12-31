@@ -153,3 +153,13 @@ Global 高24 字号13 圆角6、Popup Inset-Left 12；菜单项 Menu 高24 字�
 .ad-pop-up-button__item:hover, .ad-pop-up-button__item:active { background: var(--ad-mac-menu-hover); color: #ffffff; }
 .ad-pop-up-button__item:disabled { color: var(--ad-mac-vibrant-label-tertiary); }
 .ad-pop-up-button__check { color: inherit; }
+
+/* 备注: 菜单半透明底加背景模糊；禁用字色深色改白色透明层。 */
+.ad-pop-up-button__menu {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+[data-ad-appearance="dark"] .ad-pop-up-button__button:disabled { color: rgb(255 255 255 / 0.25); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-pop-up-button__button:disabled { color: rgb(255 255 255 / 0.25); }
+}

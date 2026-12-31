@@ -44,3 +44,29 @@
 .ad-radio:disabled .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(0 0 0 / 0.05); }
 .ad-radio:disabled .ad-radio__circle--on { opacity: 0.45; }
 .ad-radio:disabled .ad-radio__label { color: var(--ad-mac-vibrant-label-tertiary); }
+
+/* 备注: 原生 input 承载同 name 分组互斥，视觉隐藏；根改为 label 后
+   禁用/按压/焦点态改挂 is-disabled 与 focus-within。 */
+.ad-radio { position: relative; }
+.ad-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+.ad-radio:focus-within { outline: 2px solid var(--ad-tint); outline-offset: 2px; border-radius: 4px; }
+.ad-radio.is-disabled { cursor: default; pointer-events: none; }
+.ad-radio.is-disabled .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(0 0 0 / 0.05); }
+.ad-radio.is-disabled .ad-radio__circle--on { opacity: 0.45; }
+.ad-radio.is-disabled .ad-radio__label { color: var(--ad-mac-vibrant-label-tertiary); }
+.ad-radio:active:not(.is-disabled) .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(0 0 0 / 0.19); }
+
+/* 备注: 深色下按压/禁用未选中改白色透明层，黑层在深底上看不见。 */
+[data-ad-appearance="dark"] .ad-radio:active:not(.is-disabled) .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(255 255 255 / 0.19); }
+[data-ad-appearance="dark"] .ad-radio.is-disabled .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(255 255 255 / 0.05); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-radio:active:not(.is-disabled) .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(255 255 255 / 0.19); }
+  [data-ad-appearance="auto"] .ad-radio.is-disabled .ad-radio__circle:not(.ad-radio__circle--on) { background: rgb(255 255 255 / 0.05); }
+}

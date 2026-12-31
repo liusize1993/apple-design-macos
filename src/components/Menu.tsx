@@ -16,6 +16,18 @@ import {
 import { createPortal } from "react-dom";
 import "./Menu.css";
 
+/** Menu 退出动画时长（ms）：照 Konsta UI（MIT）浮层短时 duration 口径。 */
+export const MENU_EXIT_MS = 180;
+
+/** 是否要求减少动态效果（此时退出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /** 菜单条目语义角色。 */
 export type MenuItemRole = "default" | "destructive";
 
@@ -95,6 +107,8 @@ interface Placement {
   top: number;
   left: number;
   above: boolean;
+  /** 缩放原点 x（px，相对卡片左缘）：锚点中心夹到卡片范围内。 */
+  originX: number;
 }
 
 /** 锚点下拉菜单，经 portal 渲染到 document.body。 */
@@ -118,6 +132,24 @@ export function Menu({
       : baseWidth;
   const [openState, setOpenState] = useState(false);
   const open = openProp ?? openState;
+  // 退出保留挂载：open 变 false 后先播 180ms 缩放淡出再卸载；
+  // 退出中重开取消卸载计时。初始受控 open 时直接挂载。
+  const [rendered, setRendered] = useState(open);
+  const exiting = rendered && !open;
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    const timer = setTimeout(
+      () => setRendered(false),
+      prefersReducedMotion() ? 0 : MENU_EXIT_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作门闩，不参与依赖重跑。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
   const triggerRef = useRef<HTMLSpanElement>(null);
   const [placement, setPlacement] = useState<Placement | null>(null);
 
@@ -138,13 +170,19 @@ export function Menu({
     const above =
       rect.bottom + 8 + estHeight > window.innerHeight &&
       rect.top > estHeight;
+    const left = Math.max(
+      8,
+      Math.min(rect.left, window.innerWidth - width - 8),
+    );
     setPlacement({
       top: above ? rect.top - 8 - estHeight : rect.bottom + 8,
-      left: Math.max(
-        8,
-        Math.min(rect.left, window.innerWidth - width - 8),
-      ),
+      left,
       above,
+      // 原点对准锚点中心；卡片被视口夹住时把原点夹回卡片内。
+      originX: Math.max(
+        0,
+        Math.min(rect.left + rect.width / 2 - left, width),
+      ),
     });
   }, [anchorRect, items, quickActions, width]);
 
@@ -178,13 +216,19 @@ export function Menu({
           {trigger}
         </span>
       )}
-      {open &&
+      {rendered &&
         placement &&
         createPortal(
-          <div className="ad-menu-scrim" onClick={close}>
+          <div className={`ad-menu-scrim${exiting ? " ad-menu-scrim-closed" : ""}`} onClick={open ? close : undefined}>
             <div
-              className={`ad-menu ad-glass${placement.above ? " ad-menu-above" : ""}${className ? ` ${className}` : ""}`}
-              style={{ top: placement.top, left: placement.left, width }}
+              className={`ad-menu ad-glass${placement.above ? " ad-menu-above" : ""}${exiting ? " ad-menu-closed" : ""}${className ? ` ${className}` : ""}`}
+              style={{
+                top: placement.top,
+                left: placement.left,
+                width,
+                // 缩放原点落在锚点一侧：下方弹出贴上缘，上方弹出贴下缘。
+                transformOrigin: `${placement.originX}px ${placement.above ? "100%" : "0px"}`,
+              }}
               onClick={(e) => e.stopPropagation()}
             >
               {quickActions != null && quickActions.length > 0 && (

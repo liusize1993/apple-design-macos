@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, act } from "@testing-library/react";
 import { Toast } from "../Toast";
 
 describe("Toast", () => {
@@ -49,4 +49,17 @@ describe("Toast", () => {
     expect(screen.getByText("Something went wrong")).toBeTruthy();
     expect(document.querySelector(".ad-toast--destructive")).toBeTruthy();
   });
+
+  it("退出动画：open 变 false 后保留关闭态，200ms 后卸载", () => {
+    vi.useFakeTimers();
+    try {
+      const { rerender } = render(<Toast open duration={0}>退出提示</Toast>);
+      rerender(<Toast open={false} duration={0}>退出提示</Toast>);
+      expect(screen.getByText("退出提示")).toBeTruthy();
+      expect(document.querySelector(".ad-toast-closed")).toBeTruthy();
+      act(() => { vi.advanceTimersByTime(200); });
+      expect(screen.queryByText("退出提示")).toBeNull();
+    } finally { vi.useRealTimers(); }
+  });
+
 });

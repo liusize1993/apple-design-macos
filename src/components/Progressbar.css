@@ -92,9 +92,16 @@
    tint; indeterminate fill 60% wide. Circular 32x32, spokes 4x10
    with kit alpha ramp. */
 .ad-progress--linear { height: 10px; border-radius: var(--ad-radius-capsule); background: var(--ad-mac-progress-track); border: 0.5px solid rgb(0 0 0 / 0.07); }
-.ad-progress__fill { background: var(--ad-tint); border-radius: var(--ad-radius-capsule); }
+/* 填充走 --ad-progress-tint，tint prop 才生效（此前写死 --ad-tint 把它盖掉）。 */
+.ad-progress__fill { background: var(--ad-progress-tint); border-radius: var(--ad-radius-capsule); }
+/* 暗色下黑 7% 描边看不见，换白 12%。 */
+[data-ad-appearance="dark"] .ad-progress--linear { border-color: rgb(255 255 255 / 0.12); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-progress--linear { border-color: rgb(255 255 255 / 0.12); }
+}
 .ad-progress--indeterminate .ad-progress__fill { width: 60%; }
-.ad-progress--circular { width: 32px; height: 32px; color: #000000; }
+/* 圆形尺寸由内联 style 给（size prop），CSS 不再写死 32 盖掉它。 */
+.ad-progress--circular { color: #000000; }
 [data-ad-appearance="dark"] .ad-progress--circular { color: #ffffff; }
 @media (prefers-color-scheme: dark) { [data-ad-appearance="auto"] .ad-progress--circular { color: #ffffff; } }
 

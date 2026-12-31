@@ -9,6 +9,18 @@ describe("Window", () => {
     expect(screen.getByText("设置")).toBeTruthy();
     expect(screen.getByText("正文")).toBeTruthy();
   });
+  it("红绿灯中文提示，无回调或非激活时禁用", () => {
+    const { container, rerender } = render(<Window title="设置" onClose={() => {}} />);
+    const buttons = container.querySelectorAll("button");
+    expect(buttons[0].title).toBe("关闭");
+    expect(buttons[1].title).toBe("最小化");
+    expect(buttons[2].title).toBe("缩放");
+    expect(buttons[0].disabled).toBe(false);
+    expect(buttons[1].disabled).toBe(true);
+    expect(buttons[2].disabled).toBe(true);
+    rerender(<Window title="设置" active={false} onClose={() => {}} onMinimize={() => {}} onZoom={() => {}} />);
+    container.querySelectorAll("button").forEach((b) => expect(b.disabled).toBe(true));
+  });
   it("点击关闭按钮触发 onClose", () => {
     const onClose = vi.fn();
     const { container } = render(<Window title="设置" onClose={onClose} />);

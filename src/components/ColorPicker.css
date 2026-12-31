@@ -312,3 +312,8 @@
     background: rgb(118 118 128 / 0.24);
   }
 }
+
+/* 备注: 无取色/关闭回调时按钮隐藏，占位同宽保标题居中。 */
+.ad-colorpicker__nav-spacer { flex: none; width: 24px; height: 24px; }
+/* 备注: 追加色点多了自动换行，不挤压原有色点。 */
+.ad-colorpicker__swatch-row { flex-wrap: wrap; row-gap: 8px; }

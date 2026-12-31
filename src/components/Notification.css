@@ -123,3 +123,41 @@
 .ad-notification-title { font-size: 13px; line-height: 16px; font-weight: 700; color: var(--ad-mac-vibrant-label-primary); }
 .ad-notification-message { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--ad-mac-vibrant-label-primary); }
 .ad-notification-time { font-size: 11px; line-height: 14px; font-weight: 400; color: var(--ad-mac-vibrant-label-secondary); }
+
+/* 退出：450ms 上滑淡出（照 Konsta UI（MIT）浮层 duration 口径），
+   从当前拖拽位置起播；播完由组件卸载，退出中不接点击。 */
+.ad-notification {
+  background-blend-mode: normal;
+}
+
+.ad-notification-closed {
+  pointer-events: none;
+  animation: ad-notification-out 450ms cubic-bezier(0.32, 0.72, 0.35, 1) both;
+}
+
+@keyframes ad-notification-out {
+  to {
+    opacity: 0;
+    transform: translateY(-130%);
+  }
+}
+
+/* 深色横幅：黑 40% 底 + 更强模糊，浅色玻璃底在深色下太亮。 */
+[data-ad-appearance="dark"] .ad-notification {
+  background: rgb(0 0 0 / 0.4);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-notification {
+    background: rgb(0 0 0 / 0.4);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-notification-closed {
+    animation: none;
+  }
+}

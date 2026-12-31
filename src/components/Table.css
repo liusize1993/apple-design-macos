@@ -17,6 +17,8 @@
 .ad-table td { height: 20px; padding: 0 10px; white-space: nowrap; }
 .ad-table--alternating tbody tr:nth-child(even) { background: var(--ad-quaternary-fill); }
 .ad-table tbody tr { cursor: default; }
+/* 传了 onRowClick 的行可点，手型光标提示。 */
+.ad-table--clickable tbody tr { cursor: pointer; }
 .ad-table-row--selected td { background: var(--ad-tint); color: var(--ad-on-tint); }
 .ad-table--center { text-align: center; }
 .ad-table--end { text-align: right; }

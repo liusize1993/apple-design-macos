@@ -2,9 +2,21 @@
  * 苹果套件无此组件，量值为非 kit 取值。
  */
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import "./Toast.css";
+
+/** Toast 退出动画时长（ms）：照 Konsta UI（MIT）浮层 duration 口径。 */
+export const TOAST_EXIT_MS = 200;
+
+/** 是否要求减少动态效果（此时退出动画直接跳过）。 */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 /** Toast 属性。 */
 export interface ToastProps {
@@ -41,6 +53,23 @@ export function Toast({
   style,
 }: ToastProps) {
   const onCloseRef = useRef(onClose);
+  // 退出保留挂载：open 变 false 后先播退出动画再卸载；重开取消计时。
+  const [rendered, setRendered] = useState(open);
+  const exiting = rendered && !open;
+  useEffect(() => {
+    if (open) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    const timer = setTimeout(
+      () => setRendered(false),
+      prefersReducedMotion() ? 0 : TOAST_EXIT_MS,
+    );
+    return () => clearTimeout(timer);
+    // rendered 只作门闩，不参与依赖重跑。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // 更新回调引用，不重置自动关闭计时器。
   useEffect(() => {
@@ -60,7 +89,7 @@ export function Toast({
     return () => window.clearTimeout(timer);
   }, [open, duration]);
 
-  if (!open || typeof document === "undefined") {
+  if (!rendered || typeof document === "undefined") {
     return null;
   }
 
@@ -68,6 +97,7 @@ export function Toast({
 
   const rootClassName = [
     "ad-toast",
+    exiting && "ad-toast-closed",
     variant === "destructive" && "ad-toast--destructive",
     className,
   ]

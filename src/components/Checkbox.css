@@ -48,3 +48,11 @@
 .ad-checkbox:disabled .ad-checkbox__box:not(.ad-checkbox__box--on) { background: rgb(0 0 0 / 0.05); }
 .ad-checkbox:disabled .ad-checkbox__box--on { opacity: 0.45; }
 .ad-checkbox:disabled .ad-checkbox__label { color: var(--ad-mac-vibrant-label-tertiary); }
+
+/* 备注: 深色下按压/禁用未选中改白色透明层，黑层在深底上看不见。 */
+[data-ad-appearance="dark"] .ad-checkbox:active:not(:disabled) .ad-checkbox__box:not(.ad-checkbox__box--on) { background: rgb(255 255 255 / 0.19); }
+[data-ad-appearance="dark"] .ad-checkbox:disabled .ad-checkbox__box:not(.ad-checkbox__box--on) { background: rgb(255 255 255 / 0.05); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-checkbox:active:not(:disabled) .ad-checkbox__box:not(.ad-checkbox__box--on) { background: rgb(255 255 255 / 0.19); }
+  [data-ad-appearance="auto"] .ad-checkbox:disabled .ad-checkbox__box:not(.ad-checkbox__box--on) { background: rgb(255 255 255 / 0.05); }
+}

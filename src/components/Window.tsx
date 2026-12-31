@@ -16,11 +16,11 @@ export interface WindowProps {
   title: string;
   /** Window content, below the title bar. */
   children?: ReactNode;
-  /** Called when the red close button is clicked. */
+  /** 红色关闭按钮点击回调；未传时该按钮禁用。 */
   onClose?: () => void;
-  /** Called when the yellow minimize button is clicked. */
+  /** 黄色最小化按钮点击回调；未传时该按钮禁用。 */
   onMinimize?: () => void;
-  /** Called when the green zoom button is clicked. */
+  /** 绿色缩放按钮点击回调；未传时该按钮禁用。 */
   onZoom?: () => void;
   /** Fixed width in points, or any CSS width. Defaults to filling its parent. */
   width?: number | string;
@@ -45,20 +45,24 @@ function TrafficLight({
   label,
   glyph,
   onClick,
+  disabled,
 }: {
-  /** Which light this is; picks its color. */
+  /** 哪颗灯，决定颜色。 */
   kind: "close" | "minimize" | "zoom";
-  /** Accessible name. */
+  /** 悬停提示文案（中文）。 */
   label: string;
-  /** Glyph shown while hovering the group. */
+  /** 悬停灯组时显示的符号。 */
   glyph: string;
-  /** Click handler; the button is inert without one. */
+  /** 点击回调；没有回调时按钮禁用。 */
   onClick?: () => void;
+  /** 非激活窗口时整组禁用。 */
+  disabled?: boolean;
 }): ReactNode {
   return (
     <button
       type="button"
       title={label}
+      disabled={disabled || onClick == null}
       className={`ad-window-light ad-window-light-${kind}`}
       onClick={onClick}
     >
@@ -90,16 +94,19 @@ export function Window({
       }`}
       style={{ width, height, ...style }}
     >
-      <header className="ad-window-titlebar ad-material-regular">
+      {/* 标题栏不挂 ad-material-regular：其 backdrop-filter 会把窗口外/
+          滚动内容糊进标题栏（涂抹感）；标题栏透明、透出窗口实底即可。 */}
+      <header className="ad-window-titlebar">
         <div className="ad-window-lights">
-          <TrafficLight kind="close" label="Close" glyph="×" onClick={onClose} />
+          <TrafficLight kind="close" label="关闭" glyph="×" onClick={onClose} disabled={!active} />
           <TrafficLight
             kind="minimize"
-            label="Minimize"
+            label="最小化"
             glyph="−"
             onClick={onMinimize}
+            disabled={!active}
           />
-          <TrafficLight kind="zoom" label="Zoom" glyph="+" onClick={onZoom} />
+          <TrafficLight kind="zoom" label="缩放" glyph="+" onClick={onZoom} disabled={!active} />
         </div>
         <h2
           className={`ad-window-title${
@@ -108,7 +115,7 @@ export function Window({
         >
           {title}
         </h2>
-        {/* Balances the lights so a centered title stays truly centered. */}
+        {/* 与红绿灯等宽占位，保证居中标题真正居中。 */}
         <div className="ad-window-titlebar-spacer" />
       </header>
       <div className="ad-window-content">{children}</div>

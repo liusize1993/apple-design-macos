@@ -14,4 +14,24 @@ describe("ComboBox", () => {
     render(<ComboBox options={[]} disabled placeholder="水果" />);
     expect(screen.getByPlaceholderText("水果")).toBeDisabled();
   });
+
+  it("聚焦/展开显示全部候选，只有打字时才过滤", () => {
+    const { container } = render(
+      <ComboBox options={[{ label: "苹果", value: "apple" }, { label: "香蕉", value: "banana" }]} placeholder="水果" />,
+    );
+    const input = screen.getByPlaceholderText("水果");
+    fireEvent.focus(input);
+    expect(screen.getByText("苹果")).toBeTruthy();
+    expect(screen.getByText("香蕉")).toBeTruthy();
+    // 备注: 打字后按文本过滤
+    fireEvent.change(input, { target: { value: "苹" } });
+    expect(screen.getByText("苹果")).toBeTruthy();
+    expect(screen.queryByText("香蕉")).toBeNull();
+    // 备注: 关掉再点展开钮，恢复全部候选（文本仍在）
+    const toggle = container.querySelector(".ad-combo-box__toggle") as HTMLElement;
+    fireEvent.click(toggle);
+    fireEvent.click(toggle);
+    expect(screen.getByText("苹果")).toBeTruthy();
+    expect(screen.getByText("香蕉")).toBeTruthy();
+  });
 });

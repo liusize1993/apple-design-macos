@@ -12,8 +12,12 @@
   padding: calc(24px + var(--ad-host-top-inset, 0px)) 24px
     calc(24px + var(--ad-host-bottom-inset, 0px));
   background: var(--ad-scrim);
-  /* 遮罩淡入淡出：照 Konsta UI（MIT）Dialog backdrop duration-400。 */
-  transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* 遮罩淡入淡出：照 Konsta UI（MIT）Dialog backdrop duration-400。
+     visibility 进场立即翻转，退场由关闭态延迟 400ms 再隐藏，
+     否则 visibility:hidden 即时生效、退出动画看不见。 */
+  transition:
+    opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s;
 }
 
 .ad-dialog {
@@ -27,10 +31,13 @@
   -webkit-backdrop-filter: blur(30px) saturate(140%);
   backdrop-filter: blur(30px) saturate(140%);
   color: var(--ad-label);
+  /* 清掉 .ad-glass 残留阴影（kit 卡片无 inset 阴影）；blend 已用 large 档覆盖。 */
+  box-shadow: none;
   /* 卡片缩放淡入淡出：照 Konsta UI（MIT）Dialog duration-400，关闭态 scale(0.85)。 */
   transition:
     opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+    transform 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s;
 }
 
 .ad-dialog-text {
@@ -107,6 +114,10 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  /* 退场：visibility 延迟到 400ms 淡出播完再翻转。 */
+  transition:
+    opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 400ms;
 }
 
 .ad-dialog-closed {
@@ -114,6 +125,11 @@
   transform: scale(0.85);
   visibility: hidden;
   pointer-events: none;
+  /* 退场：visibility 延迟到 400ms 缩放淡出播完再翻转。 */
+  transition:
+    opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 400ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -152,6 +168,12 @@
 @media (prefers-color-scheme: dark) {
   [data-ad-appearance="auto"] .ad-dialog-button { background: rgb(255 255 255 / 0.08); color: #ffffff; }
   [data-ad-appearance="auto"] .ad-dialog-button-destructive { background: rgb(255 71 71 / 0.25); color: #ff4747; }
+}
+/* 深色强调按钮：须排在深色普通按钮规则之后同权重覆盖，
+   否则 tint 底被深色灰底盖掉。 */
+[data-ad-appearance="dark"] .ad-dialog-button-emphasis { background: var(--ad-tint); color: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-dialog-button-emphasis { background: var(--ad-tint); color: #ffffff; }
 }
 
 /* 输入框组（kit Input Field x1/x2）：桌面密度 13px，高度 28、圆角走 mac token。 */

@@ -23,13 +23,14 @@ import { Button, Drawer, DrawerSection, DrawerItem } from "@apple-design/macos";
 
 export default () => {
   const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState(0);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Play</Button>
       <Drawer open={open} onChange={setOpen}>
         <DrawerSection title="Header">
-          <DrawerItem title="Title" selected />
-          <DrawerItem title="Title" />
+          <DrawerItem title="Title" selected={selected === 0} onClick={() => setSelected(0)} />
+          <DrawerItem title="Title" selected={selected === 1} onClick={() => setSelected(1)} />
         </DrawerSection>
       </Drawer>
     </>

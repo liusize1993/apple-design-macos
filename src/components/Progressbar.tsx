@@ -82,7 +82,13 @@ export function Progressbar({
     return (
       <span
         className={classes}
-        style={label != null ? { color: tint, ...style } : { width: size, height: size, color: tint, ...style }}
+        /* 尺寸恒走内联：带 label 时容器宽随 size、高随内容（菊花+文字），
+           不被 CSS 里写死的 32 盖掉 size。 */
+        style={
+          label != null
+            ? { width: size, color: tint, ...style }
+            : { width: size, height: size, color: tint, ...style }
+        }
       >
         <svg
           className="ad-progress__spinner"
@@ -98,8 +104,9 @@ export function Progressbar({
     );
   }
 
-  const indeterminate = value === undefined;
-  const clamped = indeterminate ? 0 : Math.min(1, Math.max(0, value));
+  /* NaN 按不定态处理，避免宽度算出 NaN% 把填充条弄没。 */
+  const indeterminate = value === undefined || Number.isNaN(value);
+  const clamped = indeterminate ? 0 : Math.min(1, Math.max(0, value as number));
   const classes = [
     "ad-progress",
     "ad-progress--linear",

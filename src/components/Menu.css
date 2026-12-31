@@ -192,3 +192,27 @@
 
 /* µã»÷ºó²»Áôä¯ÀÀÆ÷Ä¬ÈÏºÚ¿ò£¨macOS ²Ëµ¥Ö»ÓĞÀ¶µ×¸ßÁÁ£© */
 .ad-menu-item, .ad-menu-quick-action { outline: none; }
+
+/* é€€å‡ºï¼š180ms ç¼©æ”¾æ·¡å‡ºï¼ˆç…§ Konsta UIï¼ˆMITï¼‰æµ®å±‚çŸ­æ—¶ duration å£å¾„ï¼‰ï¼Œ
+   åŸç‚¹ç”± JS å®šåœ¨é”šç‚¹å¤„ï¼›æ’­å®Œç”±ç»„ä»¶å¸è½½ï¼Œé€€å‡ºä¸­ä¸æ¥ç‚¹å‡»ã€‚ */
+.ad-menu-scrim-closed {
+  pointer-events: none;
+}
+
+.ad-menu-closed {
+  pointer-events: none;
+  animation: ad-menu-out 180ms ease-in both;
+}
+
+@keyframes ad-menu-out {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-menu-closed {
+    animation: none;
+  }
+}

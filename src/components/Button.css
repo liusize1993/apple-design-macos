@@ -252,3 +252,11 @@
 
 /* 异步 pending：禁用点击（disabled 已置），光标默认，spinner 在图标槽内。 */
 .ad-button--pending { cursor: default; }
+
+/* 备注: glass 深色改白色透明层（浅色黑 12%/19% 在深底上发脏）。 */
+[data-ad-appearance="dark"] .ad-button--glass { background: rgb(255 255 255 / 0.12); }
+[data-ad-appearance="dark"] .ad-button--glass:active:not(:disabled) { background: rgb(255 255 255 / 0.19); }
+@media (prefers-color-scheme: dark) {
+  [data-ad-appearance="auto"] .ad-button--glass { background: rgb(255 255 255 / 0.12); }
+  [data-ad-appearance="auto"] .ad-button--glass:active:not(:disabled) { background: rgb(255 255 255 / 0.19); }
+}

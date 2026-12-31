@@ -32,8 +32,9 @@ export default () => (
 | 属性 | 必填 | 类型 |
 |---|---|---|
 | options | 是 | `PickerOption<T>[]` |
-| value | 是 | `T` |
-| onChange | 是 | `(value: T) => void` |
+| value | 否 | `T` |
+| defaultValue | 否 | `T` |
+| onChange | 否 | `(value: T) => void` |
 | visibleCount | 否 | `number` |
 | rowHeight | 否 | `number` |
 | disabled | 否 | `boolean` |

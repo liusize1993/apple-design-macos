@@ -22,10 +22,12 @@ export interface PickerOption<T extends string | number = string> {
 export interface PickerProps<T extends string | number = string> {
   /** Entries on the wheel, top to bottom. */
   options: PickerOption<T>[];
-  /** Currently selected value. */
-  value: T;
-  /** Called with the new value once the wheel settles on an entry. */
-  onChange: (value: T) => void;
+  /** 受控选中值；传了即受控，不传走内部状态。 */
+  value?: T;
+  /** 非受控初始值，默认取第一个可用选项。 */
+  defaultValue?: T;
+  /** 滚轮停稳后回调新值。 */
+  onChange?: (value: T) => void;
   /** Rows visible at once. Should be odd so one row sits in the band. Default 5. */
   visibleCount?: number;
   /** Height of one row in px. Default 34. */
@@ -42,7 +44,8 @@ export interface PickerProps<T extends string | number = string> {
  */
 export function Picker<T extends string | number = string>({
   options,
-  value,
+  value: valueProp,
+  defaultValue,
   onChange,
   visibleCount = 5,
   rowHeight = 34,
@@ -58,6 +61,11 @@ export function Picker<T extends string | number = string>({
     moved: boolean;
   } | null>(null);
   const suppressClick = useRef(false);
+  // 备注: 非受控内部值，初始取 defaultValue 或第一个可用选项
+  const [innerValue, setInnerValue] = useState<T | undefined>(
+    () => defaultValue ?? options.find((option) => !option.disabled)?.value ?? options[0]?.value,
+  );
+  const value = valueProp ?? innerValue;
 
   const selectedIndex = Math.max(
     0,
@@ -107,10 +115,11 @@ export function Picker<T extends string | number = string>({
     (index: number) => {
       const option = options[clampIndex(index)];
       if (option && !option.disabled && option.value !== value) {
-        onChange(option.value);
+        if (valueProp === undefined) setInnerValue(option.value);
+        onChange?.(option.value);
       }
     },
-    [options, clampIndex, value, onChange],
+    [options, clampIndex, value, valueProp, onChange],
   );
 
   const handleScroll = () => {

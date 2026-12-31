@@ -17,9 +17,9 @@ export interface EmptyStateProps {
   title: ReactNode;
   /** Optional explanation, Medium 22 secondary. */
   message?: ReactNode;
-  /** Optional action button title (Glass Prominent capsule). */
+  /** 可选动作按钮文案（Glass Prominent 胶囊）。 */
   actionLabel?: string;
-  /** Called when the action button is tapped. */
+  /** 动作按钮点击回调；未传时按钮禁用、不可点。 */
   onClick?: () => void;
   /** Extra class on the container. */
   className?: string;
@@ -50,6 +50,7 @@ export function EmptyState({
         <button
           type="button"
           className="ad-emptystate-action"
+          disabled={onClick == null}
           onClick={onClick}
         >
           {actionLabel}

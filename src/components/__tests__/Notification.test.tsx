@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Notification } from "../Notification";
 
 describe("Notification", () => {
@@ -67,4 +67,17 @@ describe("Notification", () => {
 
     expect(document.querySelector(".custom-notification")).toBeTruthy();
   });
+
+  it("退出动画：open 变 false 后保留关闭态，450ms 后卸载", () => {
+    vi.useFakeTimers();
+    try {
+      const { rerender } = render(<Notification open title="退出通知" autoDismiss={0} />);
+      rerender(<Notification open={false} title="退出通知" autoDismiss={0} />);
+      expect(screen.getByText("退出通知")).toBeTruthy();
+      expect(document.querySelector(".ad-notification-closed")).toBeTruthy();
+      act(() => { vi.advanceTimersByTime(450); });
+      expect(screen.queryByText("退出通知")).toBeNull();
+    } finally { vi.useRealTimers(); }
+  });
+
 });

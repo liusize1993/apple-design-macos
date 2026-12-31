@@ -42,9 +42,11 @@ export function ComboBox({
 }: ComboBoxProps): ReactNode {
   const [internal, setInternal] = useState("");
   const [open, setOpen] = useState(false);
+  // 备注: 只有打字时才按文本过滤；聚焦/点展开钮打开时显示全部候选
+  const [filtering, setFiltering] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const text = value ?? internal;
-  const shown = options.filter((o) => !text || o.label.includes(text));
+  const shown = filtering ? options.filter((o) => !text || o.label.includes(text)) : options;
 
   useEffect(() => {
     if (!open) return;
@@ -76,14 +78,14 @@ export function ComboBox({
           value={text}
           placeholder={placeholder}
           disabled={disabled}
-          onChange={(e) => { setText(e.target.value); setOpen(true); }}
-          onFocus={() => setOpen(true)}
+          onChange={(e) => { setText(e.target.value); setFiltering(true); setOpen(true); }}
+          onFocus={() => { setFiltering(false); setOpen(true); }}
         />
         <button
           type="button"
           className="ad-combo-box__toggle"
           disabled={disabled}
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => { setFiltering(false); setOpen((o) => !o); }}
         >
           <svg width="9" height="12" viewBox="0 0 11 14" fill="none">
             <path d="M2 5.2 5.5 1.8 9 5.2M2 8.8l3.5 3.4L9 8.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -98,7 +100,7 @@ export function ComboBox({
               type="button"
               disabled={option.disabled}
               className="ad-combo-box__item"
-              onClick={() => { setText(option.label); setOpen(false); }}
+              onClick={() => { setText(option.label); setFiltering(false); setOpen(false); }}
             >
               {option.label}
             </button>
